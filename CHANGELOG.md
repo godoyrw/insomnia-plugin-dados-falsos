@@ -19,12 +19,12 @@ e este projeto segue Semantic Versioning.
 
 ### Security
 
-## [3.0.9] - 2026-07-31
+## [3.1.0] - 2026-07-31
 ### Added
-- Nenhuma
+- Utilitários HTTP/API: 10 novas template tags — `statusHttp`, `metodoHttp`, `contentType`, `accept`, `acceptLanguage`, `cacheControl`, `userAgent`, `authorizationBearer`, `correlationId` e `idempotencyKey`
 ### Changed
 - Documentação: Atualização dos contadores de template tags (98→108) e testes (172→182) em AGENTS.md, DEVELOPMENT.md, TESTING.md e README.md
-- Changelog: Adição das entradas faltantes para versões v1.0.0, v1.0.1, v3.0.6, v3.0.7 e v3.1.0
+- Changelog: Adição das entradas faltantes para versões v1.0.0, v1.0.1, v3.0.6 e v3.0.7
 - Validação: Verificação de que todos os geradores têm template tags e testes correspondentes
 ### Deprecated
 - Nenhuma

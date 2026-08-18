@@ -49,9 +49,10 @@
 ├── dist/                            # Código compilado (gerado pelo build)
 ├── .github/workflows/
 │   ├── test.yml                     # CI — executa testes em todo push/PR
-│   └── publish-npm.yml              # CD — publica no npm ao criar tag v*
+│   ├── publish-npm.yml              # CD — publica no npm ao criar tag v*
+│   └── publish-release.yml          # CD — release automatizado
 ├── .dev/
-│   ├── implementations.md           # Backlog de funcionalidades planejadas
+│   ├── FEATURES.md                  # Backlog de funcionalidades planejadas
 │   └── management_branches.sh       # Scripts de gestão de branches
 ├── assets/
 │   └── images/

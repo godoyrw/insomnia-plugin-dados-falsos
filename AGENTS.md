@@ -76,9 +76,10 @@
 ├── .github/
 │   └── workflows/
 │       ├── test.yml                 # CI: roda testes em push/PR
-│       └── publish-npm.yml          # CD: publica no npm ao criar tag v*
+│       ├── publish-npm.yml          # CD: publica no npm ao criar tag v*
+│       └── publish-release.yml      # CD: release automatizado
 ├── .dev/
-│   ├── implementations.md           # Backlog de funcionalidades planejadas
+│   ├── FEATURES.md                  # Backlog de funcionalidades planejadas
 │   ├── management_branches.sh       # Gerenciamento de branches Git
 │   ├── publish_release.sh           # Script de release automatizado
 │   └── rename_file.sh               # Renomear arquivo com git mv
@@ -363,12 +364,12 @@ Toda alteração deve manter estes arquivos sincronizados:
 | Métrica | Valor |
 |---|---|
 | Template Tags | 108 |
-| Generators | 27 |
-| Validadores exportados | 13 |
+| Generators | 28 |
+| Validadores exportados | 14 |
 | Listas via Environment | 15 |
 | Testes | 182 |
 | Taxa de aprovação | 100% |
 | Dependências de produção | 0 |
 | Performance média por gerador | < 0,01 ms |
 
-**Última atualização:** 2026-07-31
+**Última atualização:** 2026-08-18

@@ -302,6 +302,21 @@ Todos os geradores completam em **menos de 0,01 ms** — sem I/O, sem rede, sem 
 | `{% senha %}` | Senha forte (12+ chars) | Xy!9pQ#2mL@z |
 | `{% hashSha256 %}` | Hash SHA-256 (64 hex) | a94a8fe5... |
 
+### HTTP e APIs
+
+| Tag | Descrição | Exemplo |
+|---|---|---|
+| `{% statusHttp %}` | Status HTTP comum | 201 |
+| `{% metodoHttp %}` | Método HTTP | POST |
+| `{% contentType %}` | Valor comum para Content-Type | application/json |
+| `{% accept %}` | Valor comum para Accept | application/json |
+| `{% acceptLanguage %}` | Valor comum para Accept-Language | pt-BR |
+| `{% cacheControl %}` | Valor comum para Cache-Control | no-cache |
+| `{% userAgent %}` | User-Agent de navegador ou cliente HTTP | curl/8.16.0 |
+| `{% authorizationBearer %}` | Cabeçalho Authorization Bearer sintético | Bearer eyJhbGciOiJIUzI1NiIs... |
+| `{% correlationId %}` | ID de correlação UUID v4 | 550e8400-e29b-41d4-a716-446655440000 |
+| `{% idempotencyKey %}` | Chave de idempotência UUID v4 | 9f1c2c2e-... |
+
 ### Conteúdo
 
 | Tag | Descrição | Exemplo |
@@ -473,9 +488,10 @@ Administração
 ├── .github/
 │   └── workflows/
 │       ├── test.yml                 # CI
-│       └── publish-npm.yml          # Publicação no npm
+│       ├── publish-npm.yml          # Publicação no npm
+│       └── publish-release.yml      # Release automatizado
 ├── .dev/
-│   ├── implementations.md           # Backlog de funcionalidades
+│   ├── FEATURES.md                  # Backlog de funcionalidades
 │   ├── management_branches.sh       # Gerenciamento de branches
 │   ├── publish_release.sh           # Release automatizado
 │   └── rename_file.sh              # Renomeação de arquivos
@@ -510,7 +526,7 @@ Contribuições são bem-vindas. Funcionalidades planejadas para próximas vers�
 
 | # | Feature | Esforço | Razão da ordem | Realizado? |
 |---|---|---|---|---|
-| 1 | **Utilitários HTTP/API** | Muito baixo | Sem validação, só listas estáticas — ganho rápido, e é o diferencial mais alinhado ao produto (Insomnia) | Não |
+| 1 | **Utilitários HTTP/API** | Muito baixo | Sem validação, só listas estáticas — ganho rápido, e é o diferencial mais alinhado ao produto (Insomnia) | v3.1.0 |
 | 2 | **Idade** | Trivial | Reaproveita gerador existente, zero risco | Não |
 | 3 | **Bancário Expandido** (banco, tipo conta, Pix por tipo) | Baixo | Reaproveita geradores existentes (CPF/email/celular), completa categoria já existente | v3.0.5 
 | 4 | **Cartão de Crédito** | Médio | Reaproveita algoritmo de Luhn (família dos validadores de CPF/CNPJ), alta demanda de mercado | v3.0.4 |

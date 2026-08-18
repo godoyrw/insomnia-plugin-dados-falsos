@@ -27,6 +27,7 @@ A suite cobre as 108 template tags do plugin com 182 testes organizados por cate
 | Bancário | Agência, conta, bancos, tipos de conta e chaves Pix |
 | Veicular | Placas antigas e Mercosul |
 | Cartão de Crédito | Número, bandeira, CVV e validade |
+| HTTP e APIs | Status, método, headers comuns, Bearer token e IDs de correlação/idempotência |
 
 ## Executando os Testes
 
@@ -74,6 +75,7 @@ Os testes estão em `test/generators.test.ts` e cobrem as 108 template tags com 
 - **Bancário**: agencia, conta, pixAleatoria, codigoBanco, tipoConta, chavePixCpf, chavePixEmail e chavePixTelefone (incluindo 1000 iterações para agência, conta e Pix aleatória)
 - **Veicular**: placa, placaAntiga e placaMercosul
 - **Cartão de Crédito**: numeroCartao, bandeiraCartao, cvv, validadeCartao, cartaoCompleto
+- **HTTP e APIs**: statusHttp, metodoHttp, contentType, accept, acceptLanguage, cacheControl, userAgent, authorizationBearer, correlationId, idempotencyKey
 
 ## Resultado dos Testes
 
@@ -145,6 +147,10 @@ Os testes estão em `test/generators.test.ts` e cobrem as 108 template tags com 
 **Cartão de Crédito (9 testes)**
 - numeroCartao (3), bandeiraCartao (1), cvv (2), validadeCartao (1), cartaoCompleto (1), validarCartao (1)
 
+**HTTP e APIs (10 testes)**
+- statusHttp (1), metodoHttp (1), contentType (1), accept (1), acceptLanguage (1)
+- cacheControl (1), userAgent (1), authorizationBearer (1), correlationId (1), idempotencyKey (1)
+
 ## Cobertura de Testes
 
 A suite valida:
@@ -161,6 +167,7 @@ A suite valida:
 - ✅ E-commerce (SKU, EAN, pedidos)
 - ✅ Dados de saúde e conselhos profissionais
 - ✅ Cartões de crédito sintéticos com validação por Luhn
+- ✅ Utilitários HTTP e APIs (status, método, headers comuns, Bearer token, correlação/idempotência)
 
 ## Adicionando Novos Testes
 
