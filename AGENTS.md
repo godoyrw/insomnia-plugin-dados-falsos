@@ -78,11 +78,7 @@
 │       ├── test.yml                 # CI: roda testes em push/PR
 │       ├── publish-npm.yml          # CD: publica no npm ao criar tag v*
 │       └── publish-release.yml      # CD: release automatizado
-├── .dev/
-│   ├── FEATURES.md                  # Backlog de funcionalidades planejadas
-│   ├── management_branches.sh       # Gerenciamento de branches Git
-│   ├── publish_release.sh           # Script de release automatizado
-│   └── rename_file.sh               # Renomear arquivo com git mv
+├── check_consistency.js             # Valida consistência do pacote e documentação
 ├── AGENTS.md                            # Contexto para agentes de IA (lido automaticamente)
 ├── assets/
 │   └── images/
@@ -353,9 +349,7 @@ Toda alteração deve manter estes arquivos sincronizados:
 - **Push para `main`/PR** → `test.yml`: `npx tsx test/generators.test.ts`
   - Falha se `Score   100%` não aparecer no output
 - **Tag `v*`** → `publish-npm.yml`: build + `npm publish`
-- **Release local**: `.dev/publish_release.sh [patch|minor|major]`
-  - Valida branch (exige main/master), repo limpo, dependências
-  - Incrementa versão, atualiza docs, commit, tag, push
+- **Release**: publicar uma tag `v*` dispara os workflows de release e publicação npm
 
 ---
 

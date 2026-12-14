@@ -498,11 +498,7 @@ Administração
 │       ├── test.yml                 # CI
 │       ├── publish-npm.yml          # Publicação no npm
 │       └── publish-release.yml      # Release automatizado
-├── .dev/
-│   ├── FEATURES.md                  # Backlog de funcionalidades
-│   ├── management_branches.sh       # Gerenciamento de branches
-│   ├── publish_release.sh           # Release automatizado
-│   └── rename_file.sh              # Renomeação de arquivos
+├── check_consistency.js             # Valida consistência do pacote e documentação
 ├── assets/
 │   └── images/
 │       └── insomnia-plugin-dados-falsos.jpg
