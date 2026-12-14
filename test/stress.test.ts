@@ -98,7 +98,7 @@ for (let i = 1; i <= max; i++) {
     const percent = ((i / max) * 100).toFixed(0);
 
     process.stdout.write(
-        `\r🧪 ${i}/${max} (${percent}%) | ETA ${remaining}s`
+        `\r🧪 ${i}/${max} (${percent}%) | Tempo Estimado: ${remaining}s`
     );
 
     try {
