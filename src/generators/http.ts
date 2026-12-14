@@ -86,6 +86,8 @@ export function genUserAgent(): string {
 
 /**
  * Gera um cabeçalho Authorization Bearer sintético.
+ * Contém um JWT estrutural sem assinatura criptográfica válida.
+ * Não utilizar para autenticação ou autorização.
  *
  * @returns {string} Cabeçalho Authorization com JWT estrutural
  * @example

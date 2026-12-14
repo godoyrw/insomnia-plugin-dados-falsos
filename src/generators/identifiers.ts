@@ -26,7 +26,7 @@ export function genUuid(context?: InsomniaContext): string {
     if (values.length > 0) return pickRandom(values);
   }
   return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
-    const r = Math.random() * 16 | 0;
+    const r = randInt(0, 15);
     const v = c === 'x' ? r : (r & 0x3 | 0x8);
     return v.toString(16);
   });
@@ -44,7 +44,7 @@ export function genUuid(context?: InsomniaContext): string {
 export function genUlid(): string {
   const chars = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
   let ulid = '';
-  for (let i = 0; i < 26; i++) ulid += chars[Math.floor(Math.random() * chars.length)];
+  for (let i = 0; i < 26; i++) ulid += chars[randInt(0, chars.length - 1)];
   return ulid;
 }
 
@@ -72,15 +72,15 @@ export function genApiKey(): string {
   const prefix = 'sk_test_';
   const chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
   let key = '';
-  for (let i = 0; i < 32; i++) key += chars[Math.floor(Math.random() * chars.length)];
+  for (let i = 0; i < 32; i++) key += chars[randInt(0, chars.length - 1)];
   return prefix + key;
 }
 
 /**
- * Gera token JWT
- * Formato: header.payload.signature (não é um JWT válido)
- * Útil para testes de parsing e validação de estrutura
- * AVISO: Não é um JWT real, apenas segue a estrutura
+ * Gera um token JWT estruturalmente válido para testes de parsing.
+ * Formato: header.payload.signature.
+ * AVISO: não possui assinatura criptográfica válida e não deve ser usado
+ * para autenticação ou autorização.
  *
  * @returns {string} Token JWT no formato header.payload.signature
  * @example
@@ -109,13 +109,20 @@ export function genPassword(): string {
   const numbers = '0123456789';
   const special = '!@#$%^&*';
   const all = upper + lower + numbers + special;
-  let pwd = '';
-  pwd += upper[Math.floor(Math.random() * upper.length)];
-  pwd += lower[Math.floor(Math.random() * lower.length)];
-  pwd += numbers[Math.floor(Math.random() * numbers.length)];
-  pwd += special[Math.floor(Math.random() * special.length)];
-  for (let i = 0; i < 8; i++) pwd += all[Math.floor(Math.random() * all.length)];
-  return pwd.split('').sort(() => Math.random() - 0.5).join('');
+  const characters = [
+    upper[randInt(0, upper.length - 1)],
+    lower[randInt(0, lower.length - 1)],
+    numbers[randInt(0, numbers.length - 1)],
+    special[randInt(0, special.length - 1)]
+  ];
+  while (characters.length < 12) {
+    characters.push(all[randInt(0, all.length - 1)]);
+  }
+  for (let i = characters.length - 1; i > 0; i--) {
+    const j = randInt(0, i);
+    [characters[i], characters[j]] = [characters[j], characters[i]];
+  }
+  return characters.join('');
 }
 
 /**
@@ -131,6 +138,6 @@ export function genPassword(): string {
 export function genSha256Hash(): string {
   const chars = '0123456789abcdef';
   let hash = '';
-  for (let i = 0; i < 64; i++) hash += chars[Math.floor(Math.random() * chars.length)];
+  for (let i = 0; i < 64; i++) hash += chars[randInt(0, chars.length - 1)];
   return hash;
 }

@@ -59,12 +59,15 @@ if (!Number.isInteger(max) || max <= 0) {
  * Comando responsável por compilar e executar a suíte de testes.
  *
  * Observação:
- * Atualmente o TypeScript é recompilado a cada execução.
- * Caso a performance seja um problema, recomenda-se compilar apenas uma vez
- * antes do loop e executar somente o JavaScript gerado.
+ * O TypeScript é compilado uma única vez antes do loop.
  */
 const TEST_COMMAND =
-    'tsc test/generators.test.ts --outDir dist/insomnia-plugin-dados-falsos && node dist/insomnia-plugin-dados-falsos/test/generators.test.js';
+    'node dist/insomnia-plugin-dados-falsos/test/generators.test.js';
+
+execSync(
+    'tsc test/generators.test.ts --outDir dist/insomnia-plugin-dados-falsos',
+    { stdio: 'ignore' }
+);
 
 /**
  * Quantidade de execuções concluídas com sucesso.

@@ -18,7 +18,7 @@
   ![Zero Dependencies](https://img.shields.io/badge/0-Production%20Dependencies-2ea44f)
   ![Official Algorithms](https://img.shields.io/badge/Algorithms-Official-6f42c1)
   ![108 Template Tags](https://img.shields.io/badge/Template%20Tags-108-orange)
-  ![182 Tests](https://img.shields.io/badge/Tests-182%20Passing-success)
+  ![185 Tests](https://img.shields.io/badge/Tests-185%20Passing-success)
   [![Known Vulnerabilities](https://snyk.io/test/github/godoyrw/insomnia-plugin-dados-falsos/badge.svg)](https://snyk.io/test/github/godoyrw/insomnia-plugin-dados-falsos)
   [![Tests](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/test.yml/badge.svg)](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/test.yml)
   [![Publish NPM](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/publish-npm.yml/badge.svg)](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/publish-npm.yml)
@@ -32,9 +32,17 @@
 
 ## Segurança e LGPD
 
-Este plugin gera dados de forma local, a partir de constantes e algoritmos internos; nenhuma informação é obtida da internet nem de bases de dados externas. Documentos e identificadores podem ser matematicamente válidos, mas são destinados exclusivamente a testes. Como todo identificador gerado aleatoriamente pode coincidir com um valor existente, não os use para representar pessoas, empresas ou contas reais.
+Este plugin gera dados de forma local, a partir de constantes e algoritmos internos; nenhuma informação é obtida da internet nem de bases de dados externas. Documentos e identificadores podem ser matematicamente válidos para testes, mas podem coincidir com valores reais. Não os utilize para representar pessoas, empresas ou contas reais, e não os considere identificadores oficialmente emitidos.
+
+Cada tag gera seu valor de forma independente. Nome, CPF, endereço, CEP, cidade e demais campos não formam automaticamente um cadastro coerente. As tags compostas já existentes preservam coerência internamente; as tags simples não estabelecem relações entre execuções.
 
 ### Não há comunicação com APIs externas durante a geração dos dados.
+
+### Limites dos identificadores estruturais
+
+O `{% tokenJwt %}` gera um JWT estrutural sem assinatura criptográfica válida. Ele serve apenas para testes de parsing e estrutura; não é utilizável para autenticação ou autorização.
+
+O `{% authorizationBearer %}` também contém esse JWT estrutural. Não o envie a sistemas que exijam credenciais reais.
 
 ## Diferenciais
 
@@ -298,7 +306,7 @@ Todos os geradores completam em **menos de 0,01 ms** — sem I/O, sem rede, sem 
 | `{% ulid %}` | ULID (Crockford Base32) | 01ARZ3NDEKTSV4RRFFQ69G5FAV |
 | `{% chaveIdempotencia %}` | Chave idempotente (UUID) | 9f1c2c2e-... |
 | `{% chaveApi %}` | API Key | sk_test_abc123... |
-| `{% tokenJwt %}` | JWT estruturado | eyJhbGciOiJIUzI1NiIs... |
+| `{% tokenJwt %}` | JWT estrutural sintético — sem assinatura válida | eyJhbGciOiJIUzI1NiIs... |
 | `{% senha %}` | Senha forte (12+ chars) | Xy!9pQ#2mL@z |
 | `{% hashSha256 %}` | Hash SHA-256 (64 hex) | a94a8fe5... |
 
@@ -313,7 +321,7 @@ Todos os geradores completam em **menos de 0,01 ms** — sem I/O, sem rede, sem 
 | `{% acceptLanguage %}` | Valor comum para Accept-Language | pt-BR |
 | `{% cacheControl %}` | Valor comum para Cache-Control | no-cache |
 | `{% userAgent %}` | User-Agent de navegador ou cliente HTTP | curl/8.16.0 |
-| `{% authorizationBearer %}` | Cabeçalho Authorization Bearer sintético | Bearer eyJhbGciOiJIUzI1NiIs... |
+| `{% authorizationBearer %}` | Authorization Bearer com JWT estrutural — não usar para autenticação | Bearer eyJhbGciOiJIUzI1NiIs... |
 | `{% correlationId %}` | ID de correlação UUID v4 | 550e8400-e29b-41d4-a716-446655440000 |
 | `{% idempotencyKey %}` | Chave de idempotência UUID v4 | 9f1c2c2e-... |
 
@@ -345,8 +353,8 @@ Todos os geradores completam em **menos de 0,01 ms** — sem I/O, sem rede, sem 
 |---|---|---|
 | `{% latitude %}` | Latitude | -23.5505 |
 | `{% longitude %}` | Longitude | -46.6333 |
-| `{% ipv4 %}` | IPv4 RFC 5737 | 203.0.113.42 |
-| `{% ipv6 %}` | IPv6 RFC 3849 | 2001:db8::a1b2 |
+| `{% ipv4 %}` | IPv4 reservado para documentação — RFC 5737 | 203.0.113.42 |
+| `{% ipv6 %}` | IPv6 reservado para documentação — RFC 3849 | 2001:db8::a1b2 |
 
 ### Países do Mundo
 
@@ -484,7 +492,7 @@ Administração
 │       ├── tituloEleitor.ts         # Título de Eleitor
 │       └── vehicle.ts               # Placas veiculares e listas de placas
 ├── test/
-│   └── generators.test.ts           # Suite de 182 testes (100%)
+│   └── generators.test.ts           # Suite de 185 testes (100%)
 ├── .github/
 │   └── workflows/
 │       ├── test.yml                 # CI

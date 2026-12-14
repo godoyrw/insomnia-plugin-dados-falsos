@@ -45,7 +45,7 @@
 │       ├── education.ts             # Dados acadêmicos (instituição, curso, nível, status)
 │       └── creditCard.ts            # Cartões de crédito sintéticos (Luhn, bandeira, CVV, validade)
 ├── test/
-│   └── generators.test.ts           # Suite de 182 testes (100%)
+│   └── generators.test.ts           # Suite de 185 testes (100%)
 ├── dist/                            # Código compilado (gerado pelo build)
 ├── .github/workflows/
 │   ├── test.yml                     # CI — executa testes em todo push/PR
@@ -80,7 +80,7 @@
 ```bash
 npm install    # instala devDependencies (typescript, tsx, @types/node)
 npm run build  # compila para dist/
-npm test       # executa os 182 testes
+npm test       # executa os 185 testes
 ```
 
 ## Comandos disponíveis

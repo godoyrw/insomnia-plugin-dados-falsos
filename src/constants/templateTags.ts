@@ -307,7 +307,7 @@ export const templateTags: TemplateTag[] = [
         defaultValue: 'YYYY-MM-DD'
       }
     ],
-    run: async (_context, format) => genBirthdate(format)
+    run: async (_context, format) => genBirthdate(typeof format === 'string' ? format : undefined)
   },
   {
     name: 'genero',
@@ -392,7 +392,7 @@ export const templateTags: TemplateTag[] = [
     displayName: 'dados-falsos → email',
     description: 'Email aleatório',
     args: [{ displayName: 'Domínio', type: 'string', defaultValue: '' }],
-    run: async (context, domain) => genEmail(domain, context)
+    run: async (context, domain) => genEmail(typeof domain === 'string' ? domain : undefined, context)
   },
   {
     name: 'emailExemplo',
@@ -640,7 +640,7 @@ export const templateTags: TemplateTag[] = [
   {
     name: 'tokenJwt',
     displayName: 'dados-falsos → tokenJwt',
-    description: 'Token JWT',
+    description: 'JWT estrutural sintético — sem assinatura criptográfica válida',
     args: [],
     run: async () => genJwtToken()
   },
@@ -714,7 +714,7 @@ export const templateTags: TemplateTag[] = [
   {
     name: 'authorizationBearer',
     displayName: 'dados-falsos → authorizationBearer',
-    description: 'Cabeçalho Authorization Bearer sintético',
+    description: 'Authorization Bearer com JWT estrutural sintético — não utilizar para autenticação',
     args: [],
     run: async () => genAuthorizationBearer()
   },
@@ -987,7 +987,7 @@ export const templateTags: TemplateTag[] = [
         defaultValue: ''
       }
     ],
-    run: async (_context, tipo) => genProfessionalRegistration(tipo)
+    run: async (_context, tipo) => genProfessionalRegistration(typeof tipo === 'string' ? tipo : undefined)
   },
 
   // ========================================================================
@@ -1109,7 +1109,7 @@ export const templateTags: TemplateTag[] = [
         defaultValue: ''
       }
     ],
-    run: async (_context, bandeira) => genNumeroCartao(bandeira || undefined)
+    run: async (_context, bandeira) => genNumeroCartao(typeof bandeira === 'string' ? bandeira : undefined)
   },
   {
     name: 'bandeiraCartao',

@@ -39,7 +39,7 @@ import { InsomniaContext } from '../types';
 export function generateValidCnpj(alphanumeric = true): string {
   let base = '';
   for (let i = 0; i < 12; i++) {
-    if (alphanumeric && Math.random() < 0.5) {
+    if (alphanumeric && randInt(0, 1) === 1) {
       base += String.fromCharCode(randInt(65, 90)); // A-Z
     } else {
       base += String(randInt(0, 9)); // 0-9

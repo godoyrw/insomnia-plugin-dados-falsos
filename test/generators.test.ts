@@ -152,6 +152,7 @@ import {
 
 import { templateTags } from '../src/constants/templateTags';
 import { validarUuid, validarData, validarEmail, validarSenha, validarEan13 } from '../src/utils';
+import { randInt, pickRandom } from '../src/utils';
 
 // ============================================================================
 // FRAMEWORK DE TESTES
@@ -193,6 +194,21 @@ function test(name: string, fn: () => void): void {
     console.log(`    \x1b[31m→ ${error}\x1b[0m`);
   }
 }
+
+// ============================================================================
+// UTILITÁRIOS
+// ============================================================================
+
+test('randInt: deve respeitar limites inclusivos em 1000 iterações', () => {
+  for (let i = 0; i < 1000; i++) {
+    const value = randInt(-5, 5);
+    assert(value >= -5 && value <= 5, `Limite inválido na iteração ${i}: "${value}"`);
+  }
+});
+
+test('pickRandom: deve lançar erro para lista vazia', () => {
+  assert.throws(() => pickRandom([]), RangeError);
+});
 
 // ============================================================================
 // IDENTIDADE
@@ -919,6 +935,16 @@ test('ipv4: não deve ser IP privado (deve ser documentação RFC 5737)', () => 
     v.startsWith('192.0.2.') || v.startsWith('198.51.100.') || v.startsWith('203.0.113.'),
     `IPv4 fora da faixa de documentação: "${v}"`
   );
+});
+
+test('ipv4: deve permanecer em faixa RFC 5737 em 1000 iterações', () => {
+  for (let i = 0; i < 1000; i++) {
+    const v = genIpv4();
+    assert(
+      v.startsWith('192.0.2.') || v.startsWith('198.51.100.') || v.startsWith('203.0.113.'),
+      `IPv4 fora da faixa de documentação na iteração ${i}: "${v}"`
+    );
+  }
 });
 
 test('ipv6: deve ter formato válido com dois pontos', () => {

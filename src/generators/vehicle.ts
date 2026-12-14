@@ -97,7 +97,7 @@ export function genPlaca(context?: InsomniaContext): string {
     const values = list.trim().split(/\s+/).filter(Boolean);
     if (values.length > 0) return pickRandom(values);
   }
-  return Math.random() < 0.5 ? genPlacaAntiga() : genPlacaMercosul();
+  return randInt(0, 1) === 1 ? genPlacaAntiga() : genPlacaMercosul();
 }
 
 /**

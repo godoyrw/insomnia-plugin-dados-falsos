@@ -156,9 +156,8 @@ TAG="v$NEW"
 # Substitui ocorrências de "v1.2.3" pela nova versão em todos os arquivos
 # listados. package.json é tratado separadamente (npm version já o atualizou).
 #
-# Observação: main.ts NÃO entra mais nessa lista — a versão do plugin agora
-# é lida diretamente do package.json via `import { version } from '../package.json'`,
-# então não há mais um "@version X.X.X" fixo para substituir ali.
+# Observação: src/main.ts também entra na atualização para manter o JSDoc da
+# versão sincronizado com package.json e com os metadados do Insomnia.
 ###############################################################################
 
 FILES=(
@@ -170,6 +169,7 @@ FILES=(
     SECURITY.md
     CHANGELOG.md
     AGENTS.md
+    src/main.ts
 )
 
 OLD_ESC="${OLD//./\\.}"

@@ -1,4 +1,4 @@
-import { pickRandom } from '../utils';
+import { pickRandom, randInt } from '../utils';
 
 /**
  * Tipos de conselhos profissionais suportados
@@ -51,7 +51,7 @@ export function genProfessionalRegistration(tipo?: string): string {
   }
 
   const uf = pickRandom(conselho.ufs);
-  const numeroBase = Math.floor(Math.random() * 90000) + 10000; // 5 dígitos
+  const numeroBase = randInt(10000, 99999); // 5 dígitos
 
   // Formato varia por conselho
   switch (conselho.sigla) {
@@ -61,14 +61,14 @@ export function genProfessionalRegistration(tipo?: string): string {
       return `${conselho.sigla}-${uf} ${numeroBase}-${digitoVerificador}`;
     case 'CRO':
       // CRO às vezes usa hífen
-      if (Math.random() > 0.5) {
+      if (randInt(0, 1) === 1) {
         return `${conselho.sigla}/${uf} ${numeroBase}`;
       } else {
         return `${conselho.sigla}-${uf} ${numeroBase}`;
       }
     default:
       // CRM, OAB, COREN geralmente usam barra ou hífen seguido do número
-      if (Math.random() > 0.5) {
+      if (randInt(0, 1) === 1) {
         return `${conselho.sigla}/${uf} ${numeroBase}`;
       } else {
         return `${conselho.sigla}-${uf} ${numeroBase}`;

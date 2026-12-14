@@ -23,11 +23,14 @@ export interface TemplateTagArg {
   defaultValue?: string;
 }
 
+/** Valores aceitos nos argumentos de uma template tag. */
+export type TemplateTagArgValue = string | number | boolean | null | undefined;
+
 /** Template tag do Insomnia - contrato que o plugin implementa */
 export interface TemplateTag {
   name: string;
   displayName: string;
   description: string;
   args: TemplateTagArg[];
-  run: (context?: InsomniaContext, ...args: any[]) => Promise<string | number>;
+  run: (context?: InsomniaContext, ...args: TemplateTagArgValue[]) => Promise<string | number>;
 }

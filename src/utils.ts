@@ -8,6 +8,7 @@
  */
 
 import { InsomniaContext } from './types';
+import { randomInt } from 'node:crypto';
 
 /**
  * Extrai valor de variável de ambiente do contexto Insomnia
@@ -25,7 +26,7 @@ export function getEnvValue(context: InsomniaContext | undefined, name: string):
 
 /**
  * Gera número inteiro aleatório entre min e max (inclusive)
- * Usa Math.random() com distribuição uniforme
+ * Usa geração criptograficamente segura por meio de node:crypto
  *
  * @param {number} min - Valor mínimo (inclusive)
  * @param {number} max - Valor máximo (inclusive)
@@ -34,7 +35,10 @@ export function getEnvValue(context: InsomniaContext | undefined, name: string):
  * randInt(1, 10) // 7
  */
 export function randInt(min: number, max: number): number {
-  return Math.floor(Math.random() * (max - min + 1)) + min;
+  if (!Number.isInteger(min) || !Number.isInteger(max) || min > max) {
+    throw new RangeError('randInt exige limites inteiros válidos');
+  }
+  return randomInt(min, max + 1);
 }
 
 /**
@@ -48,7 +52,9 @@ export function randInt(min: number, max: number): number {
  * pickRandom(['a', 'b', 'c']) // "b"
  */
 export function pickRandom<T>(arr: readonly T[]): T {
-  if (!arr || arr.length === 0) return '' as any;
+  if (!arr || arr.length === 0) {
+    throw new RangeError('pickRandom exige uma lista não vazia');
+  }
   return arr[randInt(0, arr.length - 1)];
 }
 

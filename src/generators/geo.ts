@@ -25,7 +25,7 @@ import { randInt } from '../utils';
  * genLatitude() // "-23.5617"
  */
 export function genLatitude(): string {
-  return (Math.random() * 180 - 90).toFixed(4);
+  return (randInt(-900000, 900000) / 10000).toFixed(4);
 }
 
 /**
@@ -38,7 +38,7 @@ export function genLatitude(): string {
  * genLongitude() // "-46.6559"
  */
 export function genLongitude(): string {
-  return (Math.random() * 360 - 180).toFixed(4);
+  return (randInt(-1800000, 1800000) / 10000).toFixed(4);
 }
 
 /**

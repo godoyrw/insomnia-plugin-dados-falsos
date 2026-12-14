@@ -97,7 +97,8 @@
     "build": "npm run clean && tsc",
     "typecheck": "tsc --noEmit",
     "dev": "tsc --watch",
-    "test": "tsc test/generators.test.ts --outDir dist/insomnia-plugin-dados-falsos && node dist/insomnia-plugin-dados-falsos/test/generators.test.js",
+    "check:consistency": "node .dev/check_consistency.js",
+    "test": "npm run check:consistency && tsc test/generators.test.ts --outDir dist/insomnia-plugin-dados-falsos && node dist/insomnia-plugin-dados-falsos/test/generators.test.js",
     "test:watch": "tsc test/generators.test.ts --outDir dist/insomnia-plugin-dados-falsos --watch",
     "test:stress": "tsx test/stress.test.ts"
   },

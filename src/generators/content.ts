@@ -14,7 +14,7 @@
  * @module generators/content
  */
 
-import { pickRandom } from '../utils';
+import { pickRandom, randInt } from '../utils';
 import { CONTENT_TITLES, CONTENT_DESCRIPTIONS, EMOJIS } from '../constants/enums';
 
 /**
@@ -27,7 +27,7 @@ import { CONTENT_TITLES, CONTENT_DESCRIPTIONS, EMOJIS } from '../constants/enums
  * genHexColor() // "#a3c2f1"
  */
 export function genHexColor(): string {
-  return '#' + Math.floor(Math.random() * 16777215).toString(16).padStart(6, '0');
+  return '#' + randInt(0, 16777215).toString(16).padStart(6, '0');
 }
 
 /**
@@ -40,7 +40,7 @@ export function genHexColor(): string {
  * genBoolean() // "true"
  */
 export function genBoolean(): string {
-  return Math.random() < 0.5 ? 'true' : 'false';
+  return randInt(0, 1) === 1 ? 'true' : 'false';
 }
 
 /**

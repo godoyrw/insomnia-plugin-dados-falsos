@@ -7,7 +7,7 @@
  * @module generators/pis
  */
 
-import { pickRandom, getEnvValue, parseNumbersByLength } from '../utils';
+import { pickRandom, getEnvValue, parseNumbersByLength, randInt } from '../utils';
 import { InsomniaContext } from '../types';
 
 /**
@@ -72,7 +72,7 @@ export function genPIS(context?: InsomniaContext): string {
   // Gera os 10 primeiros dígitos aleatoriamente
   const base = Array.from(
     { length: 10 },
-    () => Math.floor(Math.random() * 10)
+    () => randInt(0, 9)
   ).join('');
 
   return base + calculatePISDigit(base);

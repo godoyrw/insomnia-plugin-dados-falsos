@@ -46,7 +46,7 @@ export function genLastName(): string {
 export function genFullName(): string {
   const fn = genFirstName();
   const ln1 = pickRandom(LAST_NAMES);
-  const ln2 = Math.random() < 0.5 ? pickRandom(LAST_NAMES) : '';
+  const ln2 = randInt(0, 1) === 1 ? pickRandom(LAST_NAMES) : '';
   return [fn, ln1, ln2].filter(Boolean).join(' ');
 }
 
@@ -80,7 +80,7 @@ export function genUsername(): string {
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '');
   const number = randInt(100, 9999);
-  const separator = Math.random() < 0.5 ? '.' : '_';
+  const separator = randInt(0, 1) === 1 ? '.' : '_';
   return `${first}${separator}${last}${separator}${number}`;
 }
 
