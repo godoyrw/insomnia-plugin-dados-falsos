@@ -9,6 +9,7 @@ const readme = fs.readFileSync('README.md', 'utf8');
 const tagCount = (tags.match(/\n\s+\{\s*\n\s+name:/g) || []).length;
 const testCount = (tests.match(/^\s*test\(/gm) || []).length;
 const expectedVersion = pkg.version;
+const iconPath = pkg.insomnia?.images?.icon?.replace(/^\.\//, '');
 const tagNames = [...tags.matchAll(/^\s+name:\s+'([^']+)'/gm)].map(match => match[1]);
 const duplicateTags = tagNames.filter((name, index) => tagNames.indexOf(name) !== index);
 
@@ -20,6 +21,10 @@ if (pkg.insomnia.version !== expectedVersion) {
 
 if (!main.includes(`@version ${expectedVersion}`)) {
   failures.push(`src/main.ts não declara a versão ${expectedVersion}`);
+}
+
+if (!iconPath || !fs.existsSync(iconPath)) {
+  failures.push(`Ícone do Insomnia não encontrado: ${pkg.insomnia?.images?.icon ?? '(não configurado)'}`);
 }
 
 if (tagCount !== 108) {
