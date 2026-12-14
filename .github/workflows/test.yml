@@ -20,10 +20,9 @@ jobs:
       - run: npm ci
 
       - name: Run quality tests
-        run: npm test | tee /tmp/test-output.log
-
-      - name: Verify 100% pass rate
         run: |
+          set -o pipefail
+          npm test | tee /tmp/test-output.log
           if ! grep -q "Score   100%" /tmp/test-output.log; then
             echo "❌ Testes não atingiram 100% — abortando workflow."
             exit 1

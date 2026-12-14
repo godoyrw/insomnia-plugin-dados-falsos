@@ -182,12 +182,14 @@ for f in "${FILES[@]}"; do
         # GNU sed (Linux)
         sed -i \
             -e "s/v${OLD_ESC}/v${NEW}/g" \
+            -e "s/@version ${SEMVER}/@version ${NEW}/g" \
             -e "s/version: ${SEMVER}/version: ${NEW}/g" \
             "$f"
     else
         # BSD sed (macOS)
         sed -i '' \
             -e "s/v${OLD_ESC}/v${NEW}/g" \
+            -e "s/@version ${SEMVER}/@version ${NEW}/g" \
             -e "s/version: ${SEMVER}/version: ${NEW}/g" \
             "$f"
     fi
