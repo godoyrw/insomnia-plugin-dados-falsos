@@ -1,4 +1,4 @@
-<img src="./assets/images/logo.png" alt="Dados Falsos - Plugin Insomnia" width="560"> 
+<img src="./assets/images/logo.png" alt="Dados Falsos - Plugin Insomnia" width="560">
 
 # Dados Falsos — Plugin Insomnia
 
