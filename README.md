@@ -529,7 +529,7 @@ Contribuições são bem-vindas. Funcionalidades planejadas para próximas vers�
 
 | # | Feature | Esforço | Razão da ordem | Realizado? |
 |---|---|---|---|---|
-| 1 | **Utilitários HTTP/API** | Muito baixo | Sem validação, só listas estáticas — ganho rápido, e é o diferencial mais alinhado ao produto (Insomnia) | v3.1.5 |
+| 1 | **Utilitários HTTP/API** | Muito baixo | Sem validação, só listas estáticas — ganho rápido, e é o diferencial mais alinhado ao produto (Insomnia) | v3.1.4 |
 | 2 | **Idade** | Trivial | Reaproveita gerador existente, zero risco | Não |
 | 3 | **Bancário Expandido** (banco, tipo conta, Pix por tipo) | Baixo | Reaproveita geradores existentes (CPF/email/celular), completa categoria já existente | v3.0.5 
 | 4 | **Cartão de Crédito** | Médio | Reaproveita algoritmo de Luhn (família dos validadores de CPF/CNPJ), alta demanda de mercado | v3.0.4 |
