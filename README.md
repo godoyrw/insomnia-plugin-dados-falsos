@@ -1,12 +1,14 @@
-# 🇧🇷 Dados Falsos — Plugin Insomnia
+<img src="./assets/images/logo.png" alt="Dados Falsos - Plugin Insomnia" width="560"> 
 
-> Gere dados sintéticos brasileiros com validação oficial diretamente nas Template Tags do Insomnia.
+# Dados Falsos — Plugin Insomnia
+
+> ### <b>Gere dados sintéticos brasileiros com validação<br>oficial diretamente nas <i>Template Tags</i> do Insomnia.</b>
 
 ✔ CPF &nbsp;✔ CNPJ 2026 &nbsp;✔ CNH &nbsp;✔ CNS &nbsp;✔ PIS &nbsp;✔ RG &nbsp;✔ CEP &nbsp;✔ UUID &nbsp;✔ JWT &nbsp;✔ Placas Mercosul &nbsp;✔ Cartões de Crédito
 
 **108 Template Tags &nbsp;·&nbsp; 0 dependências de produção &nbsp;·&nbsp; 100% TypeScript**
 
-<div align="center">
+<div>
 
   [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
   [![npm version](https://badge.fury.io/js/insomnia-plugin-dados-falsos.svg)](https://www.npmjs.com/package/insomnia-plugin-dados-falsos)
@@ -27,7 +29,6 @@
   [![ORCID](https://img.shields.io/badge/ORCID-0009--0003--2100--4772-green.svg)](https://orcid.org/0009-0003-2100-4772)
   [![Sponsor](https://img.shields.io/badge/Patrocinador-Dados%20Falsos-pink?logo=github)](https://github.com/sponsors/godoyrw)
 
-  <img src="./assets/images/insomnia-plugin-dados-falsos.jpg" alt="Dados Falsos - Plugin Insomnia">
 </div>
 
 ## Segurança e LGPD
