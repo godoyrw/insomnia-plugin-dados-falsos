@@ -23,8 +23,7 @@
   ![185 Tests](https://img.shields.io/badge/Tests-185%20Passing-success)
   [![Known Vulnerabilities](https://snyk.io/test/github/godoyrw/insomnia-plugin-dados-falsos/badge.svg)](https://snyk.io/test/github/godoyrw/insomnia-plugin-dados-falsos)
   [![Tests](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/test.yml/badge.svg)](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/test.yml)
-  [![Publish NPM](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/publish-npm.yml/badge.svg)](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/publish-npm.yml)
-  [![Release](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/publish-release.yml/badge.svg)](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/publish-release.yml)
+  [![Release](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/release.yml/badge.svg)](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/release.yml)
   ![Static Badge](https://img.shields.io/badge/Godah-Code-blue?logo=github) 
   [![ORCID](https://img.shields.io/badge/ORCID-0009--0003--2100--4772-green.svg)](https://orcid.org/0009-0003-2100-4772)
   [![Sponsor](https://img.shields.io/badge/Patrocinador-Dados%20Falsos-pink?logo=github)](https://github.com/sponsors/godoyrw)
@@ -497,8 +496,7 @@ Administração
 ├── .github/
 │   └── workflows/
 │       ├── test.yml                 # CI
-│       ├── publish-npm.yml          # Publicação no npm
-│       └── publish-release.yml      # Release automatizado
+│       └── release.yml              # Publicação npm e release GitHub via tag
 ├── check_consistency.js             # Valida consistência do pacote e documentação
 ├── assets/
 │   └── images/
@@ -531,7 +529,7 @@ Contribuições são bem-vindas. Funcionalidades planejadas para próximas vers�
 
 | # | Feature | Esforço | Razão da ordem | Realizado? |
 |---|---|---|---|---|
-| 1 | **Utilitários HTTP/API** | Muito baixo | Sem validação, só listas estáticas — ganho rápido, e é o diferencial mais alinhado ao produto (Insomnia) | v3.1.2 |
+| 1 | **Utilitários HTTP/API** | Muito baixo | Sem validação, só listas estáticas — ganho rápido, e é o diferencial mais alinhado ao produto (Insomnia) | v3.1.3 |
 | 2 | **Idade** | Trivial | Reaproveita gerador existente, zero risco | Não |
 | 3 | **Bancário Expandido** (banco, tipo conta, Pix por tipo) | Baixo | Reaproveita geradores existentes (CPF/email/celular), completa categoria já existente | v3.0.5 
 | 4 | **Cartão de Crédito** | Médio | Reaproveita algoritmo de Luhn (família dos validadores de CPF/CNPJ), alta demanda de mercado | v3.0.4 |

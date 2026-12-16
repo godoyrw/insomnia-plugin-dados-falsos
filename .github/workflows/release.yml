@@ -1,4 +1,4 @@
-name: github-release
+name: release
 
 on:
   push:
@@ -6,17 +6,38 @@ on:
       - "v*"
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   test:
     uses: ./.github/workflows/test.yml
 
-  release:
+  publish-npm:
     needs: test
     runs-on: ubuntu-latest
+    environment: npm
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org/
+
+      - run: npm ci
+      - run: npm run build
+
+      - run: npm publish --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+  create-github-release:
+    needs: publish-npm
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 0
 
@@ -29,21 +50,13 @@ jobs:
         run: |
           PREV_TAG=$(git describe --tags --abbrev=0 "${GITHUB_REF_NAME}^" 2>/dev/null || echo "")
           if [ -n "$PREV_TAG" ]; then
-            echo "range=${PREV_TAG}..${GITHUB_REF_NAME}" >> "$GITHUB_OUTPUT"
             git log "${PREV_TAG}..${GITHUB_REF_NAME}" --pretty=format:"- %s (%h)" --no-merges > /tmp/changelog.md
           else
-            echo "range=${GITHUB_REF_NAME}" >> "$GITHUB_OUTPUT"
             git log "${GITHUB_REF_NAME}" --pretty=format:"- %s (%h)" --no-merges > /tmp/changelog.md
           fi
           echo "" >> /tmp/changelog.md
 
-      - name: Delete existing release for this tag (if any)
-        run: |
-          gh release delete "${GITHUB_REF_NAME}" --yes --cleanup-tag=false 2>/dev/null || echo "Nenhuma release existente para ${GITHUB_REF_NAME}"
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Create GitHub Release
+      - name: Create or update GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.ref_name }}
