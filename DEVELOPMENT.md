@@ -49,8 +49,7 @@
 ├── dist/                            # Código compilado (gerado pelo build)
 ├── .github/workflows/
 │   ├── test.yml                     # CI — executa testes em todo push/PR
-│   ├── publish-npm.yml              # CD — publica no npm ao criar tag v*
-│   └── publish-release.yml          # CD — release automatizado
+│   └── release.yml                  # CD — publica no npm e cria release ao criar tag v*
 ├── check_consistency.js             # Valida consistência do pacote e documentação
 ├── assets/
 │   └── images/
@@ -246,7 +245,7 @@ export function genMeuDado() { ... }
 ## CI/CD
 
 - **Push para `main` ou PR** → `test.yml` executa `npx tsx test/generators.test.ts`
-- **Tag `v*`** → `publish-npm.yml` executa build + `npm publish`
+- **Tag `v*`** → `release.yml` executa testes, build, publicação npm e criação da release GitHub em sequência
 - O CI falha se `Score 100%` não aparecer no output dos testes
 
 ## Licença

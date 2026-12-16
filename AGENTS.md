@@ -1,6 +1,6 @@
 # PROJETO: insomnia-plugin-dados-falsos
 
-**VERSÃO:** v3.1.4
+**VERSÃO:** v3.1.3
 **OBJETIVO:** Plugin Insomnia para gerar dados falsos realistas em português brasileiro com 108 template tags, cobrindo identidade, documentos, saúde, veicular, contato, endereço, empresa, financeiro, e-commerce, geolocalização, educação, cartão de crédito e mais.
 
 ---
@@ -76,8 +76,7 @@
 ├── .github/
 │   └── workflows/
 │       ├── test.yml                 # CI: roda testes em push/PR
-│       ├── publish-npm.yml          # CD: publica no npm ao criar tag v*
-│       └── publish-release.yml      # CD: release automatizado
+│       └── release.yml              # CD: publica no npm e cria release via tag
 ├── check_consistency.js             # Valida consistência do pacote e documentação
 ├── AGENTS.md                            # Contexto para agentes de IA (lido automaticamente)
 ├── assets/
@@ -348,8 +347,7 @@ Toda alteração deve manter estes arquivos sincronizados:
 
 - **Push para `main`/PR** → `test.yml`: `npx tsx test/generators.test.ts`
   - Falha se `Score   100%` não aparecer no output
-- **Tag `v*`** → `publish-npm.yml`: build + `npm publish`
-- **Release**: publicar uma tag `v*` dispara os workflows de release e publicação npm
+- **Tag `v*`** → `release.yml`: testes, build, publicação npm e criação da release GitHub em sequência
 
 ---
 
