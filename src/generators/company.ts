@@ -7,6 +7,7 @@
  * - Email corporativo
  * - Cargo profissional
  * - Departamento
+ * - Salário, carga horária, tipo de contrato, matrícula e data de admissão sintéticos
  *
  * Todos os geradores seguem padrões realistas de empresas brasileiras
  * e são úteis para testes de APIs de RH, CRM e sistemas corporativos.
@@ -14,7 +15,7 @@
  * @module generators/company
  */
 
-import { pickRandom, slugifyEmailPart } from '../utils';
+import { pickRandom, randInt, slugifyEmailPart } from '../utils';
 import { DEPARTMENTS, POSITIONS, COMPANY_SUFFIXES, CORPORATE_DOMAINS } from '../constants/business';
 import { genFirstName, genLastName } from './identity';
 
@@ -85,4 +86,60 @@ export function genPosition(): string {
  */
 export function genDepartment(): string {
   return pickRandom(DEPARTMENTS);
+}
+
+/**
+ * Gera um salário mensal sintético em reais, entre R$ 1.500,00 e R$ 30.000,00.
+ *
+ * @returns {number} Valor mensal em reais com duas casas decimais
+ * @example
+ * genSalary() // 6500.75
+ */
+export function genSalary(): number {
+  return randInt(150000, 3000000) / 100;
+}
+
+/**
+ * Gera uma carga horária semanal comum em cenários de trabalho.
+ *
+ * @returns {number} Horas de trabalho por semana
+ * @example
+ * genWorkHours() // 40
+ */
+export function genWorkHours(): number {
+  return pickRandom([20, 30, 36, 40, 44]);
+}
+
+/**
+ * Gera uma modalidade sintética de contrato de trabalho.
+ *
+ * @returns {string} Tipo de contrato
+ * @example
+ * genContractType() // "CLT"
+ */
+export function genContractType(): string {
+  return pickRandom(['CLT', 'PJ', 'Estágio', 'Temporário', 'Aprendiz', 'Autônomo']);
+}
+
+/**
+ * Gera uma matrícula funcional sintética no formato MAT- seguido de seis dígitos.
+ *
+ * @returns {string} Identificador funcional sintético
+ * @example
+ * genEmployeeId() // "MAT-042781"
+ */
+export function genEmployeeId(): string {
+  return `MAT-${String(randInt(1, 999999)).padStart(6, '0')}`;
+}
+
+/**
+ * Gera uma data de admissão sintética nos últimos 20 anos.
+ *
+ * @returns {string} Data no formato ISO YYYY-MM-DD
+ * @example
+ * genAdmissionDate() // "2022-08-14"
+ */
+export function genAdmissionDate(): string {
+  const daysAgo = randInt(0, 20 * 365);
+  return new Date(Date.now() - daysAgo * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
 }

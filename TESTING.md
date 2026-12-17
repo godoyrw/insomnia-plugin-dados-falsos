@@ -6,7 +6,7 @@ Documentação completa sobre os testes de qualidade do plugin Dados Falsos.
 
 O projeto inclui uma suite de testes de qualidade que valida todos os geradores de dados. Os testes garantem que os dados gerados seguem os padrões brasileiros e formatos esperados.
 
-A suite cobre as 116 template tags do plugin com 210 testes de geradores, além de 6 testes HTTP para o endpoint local de integração. Os testes dos geradores verificam formato, regras de negócio e cenários de stress.
+A suite cobre as 121 template tags do plugin com 216 testes de geradores, além de 6 testes HTTP para o endpoint local de integração. Os testes dos geradores verificam formato, regras de negócio e cenários de stress.
 
 | Categoria | Escopo |
 |-----------|--------|
@@ -14,7 +14,7 @@ A suite cobre as 116 template tags do plugin com 210 testes de geradores, além 
 | Identidade | Nomes, documentos, gênero e datas |
 | Contato | Emails, telefones, celulares e WhatsApp |
 | Endereço BR | CEP, logradouro, número, bairro, cidade e UF |
-| Empresa | Razão social, nome fantasia, email corporativo e cargos |
+| Empresa e RH | Dados corporativos, cargos, departamento, remuneração e vínculo sintético |
 | Financeiro | Moeda, valores, planos, status e cupons |
 | Datas e Tempo | Datetime ISO e timezone |
 | Identificadores | UUID, ULID, API Key, JWT, senha e hash |
@@ -69,7 +69,7 @@ Após executar o gerador, o runner usa o validador semântico existente quando d
 
 ### Endpoint local de integração das tags
 
-O servidor recebe o body renderizado pelo Insomnia e confere a presença das 116 tags, valores vazios, campos inesperados e objetos JSON. A resposta inclui o relatório e os valores recebidos em `values`, sem persistir o body. O endpoint não repete a validação semântica dos geradores, que permanece coberta pela suite TypeScript. Use somente dados sintéticos.
+O servidor recebe o body renderizado pelo Insomnia e confere a presença das 121 tags, valores vazios, campos inesperados e objetos JSON. A resposta inclui o relatório e os valores recebidos em `values`, sem persistir o body. O endpoint não repete a validação semântica dos geradores, que permanece coberta pela suite TypeScript. Use somente dados sintéticos.
 
 Em um terminal:
 
@@ -83,14 +83,14 @@ O servidor escuta apenas no loopback e limita o body a 64 KiB. Os testes automat
 
 ## Estrutura dos Testes
 
-Os 210 testes dos geradores estão em `test/generators.test.ts`. Os 6 testes HTTP do servidor local estão em `test/server/server.test.ts`.
+Os 216 testes dos geradores estão em `test/generators.test.ts`. Os 6 testes HTTP do servidor local estão em `test/server/server.test.ts`.
 
 ### Categorias de Testes
 
 - **Identidade**: nomeCompleto, primeiroNome, sobrenome, nomeSocial, usuario, nomeUsuario, cpf, cnpj, cnh, rg, numeroProcesso, passaporte, ctps, cin, tituloEleitor, dataNascimento, idade, genero
 - **Contato**: email, emailExemplo, telefone, celular, whatsapp
 - **Endereço**: cep, logradouro, numero, complemento, endereco, enderecoNumero, bairro, cidade, estado, timezone
-- **Empresa**: razaoSocial, nomeFantasia, emailCorporativo, cargo, departamento
+- **Empresa e RH**: razaoSocial, nomeFantasia, emailCorporativo, cargo, departamento, salario, cargaHoraria, tipoContrato, matriculaFuncional, dataAdmissao
 - **Financeiro**: moeda, valor, plano, statusPagamento, cupom
 - **Datas**: datetimeIso, timezone
 - **Identificadores**: uuid, ulid, chaveIdempotencia, chaveApi, tokenJwt, senha, hashSha256
@@ -116,8 +116,8 @@ Os 210 testes dos geradores estão em `test/generators.test.ts`. Os 6 testes HTT
 ──────────────────────────────────────────────────
   Resultados
 ──────────────────────────────────────────────────
-  Total   210 testes
-  Passou  210
+  Total   216 testes
+  Passou  216
   Score   100%
 ──────────────────────────────────────────────────
 ```
@@ -141,8 +141,9 @@ Os 210 testes dos geradores estão em `test/generators.test.ts`. Os 6 testes HTT
 - cep (2), logradouro (2), numero (1), complemento (1), endereco (1), enderecoNumero (1)
 - bairro (1), cidade (1), estado (1), timezone (1)
 
-**Empresa (7 testes)**
+**Empresa e RH (13 testes)**
 - razaoSocial (2), nomeFantasia (1), emailCorporativo (2), cargo (1), departamento (1)
+- salario (1), cargaHoraria (1), tipoContrato (1), matriculaFuncional (1), dataAdmissao (1), registro das tags RH (1)
 
 **Financeiro (7 testes)**
 - moeda (1), valor (2), plano (1), statusPagamento (1), cupom (2)
