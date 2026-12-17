@@ -1,6 +1,6 @@
 {
   "name": "insomnia-plugin-dados-falsos",
-  "version": "3.2.1",
+  "version": "3.3.0",
   "description": "Gere dados sintéticos brasileiros com algoritmos oficiais (CPF, CNPJ, CNH, CNS, PIS, RG, UUID e muito mais) diretamente nas Template Tags do Insomnia.",
   "keywords": [
     "insomnia",
@@ -92,12 +92,12 @@
   },
   "packageManager": "npm@11.17.0",
   "scripts": {
-    "clean": "rm -rf dist && find src test -name '*.js' -delete -o -name '*.d.ts' -delete",
+    "clean": "rm -rf dist && find src test -name '*.js' ! -name 'check_consistency.js' -delete && find src test -name '*.d.ts' -delete",
     "prebuild": "npm run clean",
     "build": "npm run clean && tsc",
     "typecheck": "tsc --noEmit && tsc --noEmit --target ES2020 --module commonjs --types node --strict --esModuleInterop --skipLibCheck test/server/server.ts test/server/server.test.ts",
     "dev": "tsc --watch",
-    "check:consistency": "node check_consistency.js",
+    "check:consistency": "node test/check_consistency.js",
     "test": "npm run check:consistency && tsc test/generators.test.ts --outDir dist/insomnia-plugin-dados-falsos && node dist/insomnia-plugin-dados-falsos/test/generators.test.js && npm run test:server",
     "test:server": "tsx --test test/server/server.test.ts",
     "test:server:serve": "tsx test/server/server.ts",
@@ -112,7 +112,7 @@
   },
   "insomnia": {
     "name": "Dados Falsos",
-    "version": "3.2.1",
+    "version": "3.3.0",
     "displayName": "Dados Falsos",
     "description": "Gere dados sintéticos brasileiros com algoritmos oficiais (CPF, CNPJ, CNH, CNS, PIS, RG, UUID e muito mais) diretamente nas Template Tags do Insomnia.",
     "publisher": {

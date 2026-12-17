@@ -591,6 +591,7 @@ Administração
 │   ├── generators.test.ts           # Suite de 217 testes (100%)
 │   ├── stress.test.ts               # Teste de stress dos geradores
 │   ├── terminal.ts                  # Runner interativo/direto das template tags
+│   ├── check_consistency.js             # Valida consistência do pacote e documentação
 │   └── server/
 │       ├── server.ts                # Endpoint local POST /test-tags
 │       └── server.test.ts           # Testes HTTP do servidor local (6 testes)
@@ -598,7 +599,6 @@ Administração
 │   └── workflows/
 │       ├── test.yml                 # CI
 │       └── release.yml              # Publicação npm e release GitHub via tag
-├── check_consistency.js             # Valida consistência do pacote e documentação
 ├── assets/
 │   └── images/
 │       ├── icon.png

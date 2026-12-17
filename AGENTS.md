@@ -1,7 +1,21 @@
 # PROJETO: insomnia-plugin-dados-falsos
 
-**VERSÃO:** v3.2.1
-**OBJETIVO:** Plugin Insomnia para gerar dados falsos realistas em português brasileiro com 122 template tags, cobrindo identidade, documentos, saúde, veicular, contato, endereço, empresa, RH, privacidade, financeiro, e-commerce, geolocalização, educação, cartões e boletos bancários sintéticos.
+> **PROPÓSITO DESTE ARQUIVO**
+> Contexto factual e fonte de verdade sobre o produto: arquitetura, estrutura de
+> pastas, regras de negócio, convenções de código, comandos, testes e CI/CD.
+>
+> **Leia integralmente antes de qualquer alteração no repositório.**
+>
+> Este arquivo **não** define processo de trabalho, fases de auditoria, regras de
+> Git ou protocolo de comunicação com o desenvolvedor. Para isso, consulte
+> `AUDIT_PROTOCOL.md` (antigo `ABOUT.md`).
+>
+> **Fonte de verdade para:** estrutura, contagens, versão, regras de negócio,
+> comandos, checklist de documentação.
+> **Não é fonte de verdade para:** processo, priorização, regras de Git.
+
+**VERSÃO:** v3.3.0
+**OBJETIVO:** Plugin Insomnia para gerar dados falsos realistas em português brasileiro com 121 template tags, cobrindo identidade, documentos, saúde, veicular, contato, endereço, empresa, RH, financeiro, e-commerce, geolocalização, educação, cartões e boletos bancários sintéticos.
 
 ---
 
@@ -10,7 +24,7 @@
 - **Linguagem**: TypeScript 5.0+
 - **Runtime**: Node.js 18+
 - **Build**: `npx tsc` (TypeScript Compiler)
-- **Testes**: 217 testes de geradores em `test/generators.test.ts`; 6 testes HTTP com `node:test` em `test/server/`
+- **Testes**: 216 testes de geradores em `test/generators.test.ts`; 6 testes HTTP com `node:test` em `test/server/`
 - **CI**: GitHub Actions executando `npm test` (`.github/workflows/test.yml`)
 - **Gerenciador**: npm 10+
 - **Dependências de produção**: zero
@@ -37,7 +51,7 @@
 │   │   ├── enums.ts                 # Planos, status, tipos de frete, emojis, etc.
 │   │   ├── countries.ts             # Países com código ISO, DDI, moeda
 │   │   ├── http.ts                  # Status HTTP e valores comuns de headers
-│   │   └── templateTags.ts          # Definição das 122 template tags
+│   │   └── templateTags.ts          # Definição das 121 template tags
 │   └── generators/
 │       ├── identity.ts              # Nomes, username, gênero, data de nascimento
 │       ├── numeroProcesso.ts        # Processo judicial CNJ e validarNumeroProcesso
@@ -51,17 +65,16 @@
 │       ├── pis.ts                   # PIS/PASEP — genPIS(context), validarPis + PIS_LIST
 │       ├── cns.ts                   # CNS — genCNS(context), validarCns + CNS_LIST
 │       ├── vehicle.ts               # Placas — genPlaca(context), genPlacaAntiga,
-│   │                            #          genPlacaMercosul, validarPlaca + PLACA_LIST
+│       │                            #          genPlacaMercosul, validarPlaca + PLACA_LIST
 │       ├── contact.ts               # Email(+EMAIL_LIST), telefone(+PHONE_LIST),
-│   │                            #          celular(+CELULAR_LIST), WhatsApp(+WHATSAPP_LIST)
+│       │                            #          celular(+CELULAR_LIST), WhatsApp(+WHATSAPP_LIST)
 │       ├── address.ts               # CEP, logradouro, número, complemento, bairro,
-│   │                            #          cidade, estado, timezone
+│       │                            #          cidade, estado, timezone
 │       ├── company.ts               # Empresa e RH: salario, cargaHoraria, tipoContrato, matriculaFuncional, dataAdmissao
-│       ├── consentimentoLgpd.ts     # Registro de consentimento sintético para testes
 │       ├── financial.ts             # Moeda, valor, plano, status pagamento, cupom
 │       ├── datetime.ts              # DateTime ISO
 │       ├── identifiers.ts           # UUID(+UUID_LIST), ULID, chave idempotência,
-│   │                            #          API Key, JWT, senha, hash SHA256
+│       │                            #          API Key, JWT, senha, hash SHA256
 │       ├── content.ts               # Cor hex, booleano, título, descrição, texto longo, emoji
 │       ├── ecommerce.ts             # SKU, EAN, pedido, status pedido, quantidade, frete
 │       ├── geo.ts                   # Latitude, longitude, IPv4, IPv6
@@ -78,7 +91,7 @@
 │       ├── education.ts             # Instituição, curso e dados acadêmicos
 │       └── creditCard.ts            # Cartões sintéticos, testes negativos, validade e titular
 ├── test/
-│   ├── generators.test.ts           # Suite de 217 testes (100%)
+│   ├── generators.test.ts           # Suite de 216 testes (100%)
 │   ├── stress.test.ts               # Teste de stress dos geradores
 │   ├── terminal.ts                  # Runner interativo/direto das template tags
 │   └── server/
@@ -90,7 +103,8 @@
 │       ├── test.yml                 # CI: roda testes em push/PR
 │       └── release.yml              # CD: publica no npm e cria release via tag
 ├── check_consistency.js             # Valida consistência do pacote e documentação
-├── AGENTS.md                            # Contexto para agentes de IA (lido automaticamente)
+├── AGENTS.md                        # Contexto para agentes de IA (lido automaticamente)
+├── AUDIT_PROTOCOL.md                # Protocolo de auditoria e evolução (antigo ABOUT.md)
 ├── assets/
 │   └── images/
 │       ├── icon.png
@@ -216,7 +230,9 @@ As listas de documentos, contato, UUID e placa usam espaço como separador. As l
 
 ## 6. TESTES
 
-- **Execução**: `npm test` (compila com `tsc` e roda com `node`)
+- **Execução**: `npm test` = `check:consistency` + compilação de `test/generators.test.ts`
+  para `dist/insomnia-plugin-dados-falsos/` + execução dos 216 testes de geradores
+  + `test:server` (6 testes HTTP via `tsx --test`).
 - **CI**: `npm test` (consistência, compilação dos testes e execução no Node.js)
 - **Cobertura atual**: 216 testes, 100% de aprovação
 - **Padrão**:
@@ -249,12 +265,14 @@ test('minhaTag: deve ser válido em 1000 iterações', () => {
 | `npm install` | Instala devDependencies |
 | `npm run build` | Compila TypeScript para `dist/` |
 | `npm run dev` | Watch mode — recompila ao salvar |
-| `npm test` | Executa 217 testes dos geradores e 6 testes HTTP locais |
+| `npm test` | Executa 216 testes dos geradores e 6 testes HTTP locais |
 | `npm run test:terminal` | Executa e valida tags manualmente no terminal |
 | `npm run test:server` | Executa os testes HTTP do endpoint local |
 | `npm run test:server:serve` | Inicia o endpoint local em `127.0.0.1:3000` |
 | `npm run test:watch` | Recompila testes ao salvar |
 | `npm run test:stress` | 100 execuções consecutivas |
+| `npm run typecheck` | `tsc --noEmit` no projeto + checagem estrita de `test/server/` |
+| `npm run check:consistency` | Valida versão, contagem de tags e de testes contra o código |
 | `npm run clean` | Remove `dist/` e arquivos compilados |
 
 ---
@@ -355,6 +373,7 @@ Toda alteração deve manter estes arquivos sincronizados:
 | `src/main.ts` | Descrição e contagem de tags no JSDoc |
 | `package.json` | `version` e `insomnia.version` |
 | `AGENTS.md` | Este arquivo — estrutura, contagens, regras |
+| `AUDIT_PROTOCOL.md` | Processo, fases, regras de Git (só se o processo mudar) |
 
 **Checklist mínimo para qualquer nova tag:**
 - [ ] Generator + validador implementados
@@ -380,13 +399,31 @@ Toda alteração deve manter estes arquivos sincronizados:
 
 | Métrica | Valor |
 |---|---|
-| Template Tags | 122 |
-| Generators | 32 |
+| Template Tags | 121 |
+| Generators | 31 |
 | Validadores exportados | 17 |
 | Listas via Environment | 15 |
-| Testes | 217 de geradores + 6 HTTP do endpoint local |
+| Testes | 216 de geradores + 6 HTTP do endpoint local |
 | Taxa de aprovação | 100% |
 | Dependências de produção | 0 |
 | Performance média por gerador | < 0,01 ms |
 
+> **Nota:** os números desta tabela são validados por `npm run check:consistency`,
+> que lê a versão do `package.json`. Se o `package.json` estiver desatualizado
+> em relação à versão de referência do produto, o `check_consistency` passa
+> mesmo assim — ele valida consistência interna, não a versão de referência.
+> A versão de referência do produto é declarada em `AUDIT_PROTOCOL.md`.
+
 **Última atualização:** 2026-12-17
+
+---
+
+## 13. PROTOCOLO DE AUDITORIA
+
+Este arquivo é contexto factual do produto. Para processo de trabalho
+(fases de Discovery → Auditoria → Plano → Implementação → Validação),
+regras de Git, versionamento, priorização e padrão de comunicação,
+consulte `AUDIT_PROTOCOL.md`.
+
+**Não duplicar em `AUDIT_PROTOCOL.md`:** estrutura de pastas, contagens,
+versão, comandos, regras de negócio. Essas informações vivem aqui.

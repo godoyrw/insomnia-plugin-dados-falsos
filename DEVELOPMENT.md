@@ -56,6 +56,7 @@
 │   ├── generators.test.ts           # Suite de 217 testes (100%)
 │   ├── stress.test.ts               # Teste de stress dos geradores
 │   ├── terminal.ts                  # Runner interativo/direto das template tags
+│   ├── check_consistency.js             # Valida consistência do pacote e documentação
 │   └── server/
 │       ├── server.ts                # Endpoint local para testar o body com todas as tags
 │       └── server.test.ts           # Testes HTTP do endpoint local (6 testes)
@@ -63,7 +64,6 @@
 ├── .github/workflows/
 │   ├── test.yml                     # CI — executa testes em todo push/PR
 │   └── release.yml                  # CD — publica no npm e cria release ao criar tag v*
-├── check_consistency.js             # Valida consistência do pacote e documentação
 ├── assets/
 │   └── images/
 │       ├── icon.png
@@ -79,6 +79,7 @@
 ├── TESTING.md
 ├── INSTALL.md
 ├── SECURITY.md
+├── AUDIT_PROTOCOL.md                # Protocolo de auditoria e evolução (antigo ABOUT.md)
 └── LICENSE
 ```
 
@@ -93,7 +94,8 @@
 ## Setup Inicial
 
 ```bash
-npm install    # instala devDependencies (typescript, tsx, @types/node)
+npm ci         # instala devDependencies de forma reproduzível (typescript, tsx, @types/node)
+npm run typecheck
 npm run build  # compila para dist/
 npm test       # executa 217 testes de geradores e 6 testes HTTP locais
 ```
@@ -102,9 +104,11 @@ npm test       # executa 217 testes de geradores e 6 testes HTTP locais
 
 | Comando | Descrição |
 |---|---|
+| `npm run typecheck` | `tsc --noEmit` no projeto + checagem estrita de `test/server/` |
 | `npm run build` | Compila TypeScript para `dist/` |
 | `npm run dev` | Watch mode — recompila ao salvar |
-| `npm test` | Executa a suite de testes uma vez |
+| `npm test` | Executa `check:consistency`, os 216 testes de geradores e os 6 testes HTTP locais |
+| `npm run check:consistency` | Valida versão, contagem de tags e de testes contra o código |
 | `npm run test:terminal` | Explora e executa template tags no terminal |
 | `npm run test:server` | Executa os testes do endpoint local de tags |
 | `npm run test:server:serve` | Inicia o servidor local em `127.0.0.1:3000` |
@@ -208,16 +212,19 @@ import { genMeuDado } from '../generators/meuDado';
 
    - `README.md`: tabela da tag, exemplo JSON e contadores;
    - `TESTING.md`: escopo e quantidade de testes;
-   - `DEVELOPMENT.md`, `AGENTS.md` e `CONTRIBUTING.md`: estrutura, listas ou
-     regras que tenham mudado;
+   - `DEVELOPMENT.md`, `AGENTS.md`, `CONTRIBUTING.md` e `AUDIT_PROTOCOL.md`
+     (este último só se o processo mudar): estrutura, listas ou regras que
+     tenham mudado;
    - `src/main.ts` e `package.json`: contadores ou descrição pública, quando
      necessários.
 
 5. Compile e valide:
 
 ```bash
+npm run typecheck
 npm run build
 npm test
+npm run check:consistency
 ```
 
 Use `npm run test:stress` quando a feature introduzir aleatoriedade, limites ou
@@ -232,7 +239,7 @@ regras que possam gerar flakiness.
 - [ ] Tag registrada em `templateTags.ts`, com argumentos e descrição corretos
 - [ ] Testes de registro, formato e regras de negócio adicionados
 - [ ] Documentação, metadados e contadores sincronizados
-- [ ] `npm run build` e `npm test` concluídos com sucesso
+- [ ] `npm run typecheck`, `npm run build` e `npm test` concluídos com sucesso
 
 ## Padrões de Código
 

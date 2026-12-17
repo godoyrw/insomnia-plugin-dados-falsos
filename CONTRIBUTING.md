@@ -21,20 +21,30 @@ npm ci
 
 Isso instala TypeScript, `@types/node` e `tsx`, necessários para compilar e executar os testes e o runner de terminal.
 
-4. **Crie uma branch** para sua feature:
+4. **Crie uma branch** para sua feature, a partir de `development`:
 
 ```bash
+git checkout development
 git checkout -b feature/sua-feature
 ```
 
-5. **Faça suas mudanças** nos arquivos apropriados e atualize a documentação relevante em `README.md`, `DEVELOPMENT.md`, `TESTING.md` e `AGENTS.md` quando adicionar ou alterar tags
+> O fluxo do projeto é `development` → `production` direto. PRs devem apontar
+> para `development`. A branch `production` recebe apenas releases.
+
+5. **Faça suas mudanças** nos arquivos apropriados e atualize a documentação relevante em `README.md`, `DEVELOPMENT.md`, `TESTING.md`, `AGENTS.md` e `AUDIT_PROTOCOL.md` (este último só se o processo de trabalho mudar) quando adicionar ou alterar tags
 
 6. **Compile e teste**:
 
 ```bash
+npm run typecheck
 npm run build
 npm test
+npm run check:consistency
 ```
+
+> `npm test` já executa `check:consistency` internamente. Rodar
+> `npm run check:consistency` explicitamente é útil para ver a saída isolada
+> (versão, contagem de tags, contagem de testes).
 
 7. **Commit** suas mudanças com mensagens claras:
 
@@ -63,8 +73,8 @@ git push origin feature/sua-feature
 - Mantenha o código limpo e legível
 - Use TypeScript com tipos bem definidos
 - Adicione comentários JSDoc para todas as funções
-- Siga o padrão de nomenclatura camelCase
-- Compile antes de fazer commit: `npm run build`
+- Siga o padrão de nomenclatura camelCase (detalhes em `AGENTS.md` §4)
+- Compile antes de fazer commit: `npm run typecheck && npm run build`
 
 ## Dependências do Projeto
 
@@ -89,8 +99,12 @@ Use mensagens descritivas seguindo este padrão:
 Exemplo:
 
 ```bash
-git commit -m "Add: novo tag para gerar CNAE"
+git commit -m "Add: novo tag para gerar placa"
 ```
+
+> **Não altere a versão do `package.json` manualmente.** O bump de versão é
+> feito no processo de release (tag `v*` → `release.yml`). Alterações de versão
+> em PRs de feature são rejeitadas. Consulte `AUDIT_PROTOCOL.md` §10.
 
 ## Reportar Bugs
 
@@ -135,13 +149,14 @@ export function genMeuDado(): string {
 4. Adicione testes em `test/generators.test.ts` (registro, formato e regra de
    negócio; 1.000 iterações para regras formais quando aplicável)
 
-5. Atualize `README.md`, `TESTING.md`, `DEVELOPMENT.md` e `AGENTS.md` quando a
-   nova tag alterar tabelas, estrutura, listas ou contadores. Atualize também
+5. Atualize `README.md`, `TESTING.md`, `DEVELOPMENT.md`, `AGENTS.md` e
+   `AUDIT_PROTOCOL.md` (este último só se o processo mudar) quando a nova tag
+   alterar tabelas, estrutura, listas ou contadores. Atualize também
    `src/main.ts` e `package.json` se a descrição pública ou a contagem mudar.
 
-6. Compile: `npm run build`
+6. Compile: `npm run typecheck && npm run build`
 
-7. Teste: `npm test`
+7. Teste: `npm test` (inclui `check:consistency` e `test:server`)
 
 ## Licença
 

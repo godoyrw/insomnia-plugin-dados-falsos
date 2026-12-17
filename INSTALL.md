@@ -32,7 +32,8 @@ cd insomnia-plugin-dados-falsos
 **2. Instale as dependências e compile**
 
 ```bash
-npm install
+npm ci
+npm run typecheck
 npm run build
 ```
 
@@ -171,4 +172,4 @@ Reinicie o Insomnia.
 
 ---
 
-Veja também: `README.md` · `DEVELOPMENT.md` · `CONTRIBUTING.md`
+Veja também: `README.md` · `DEVELOPMENT.md` · `CONTRIBUTING.md` · `AUDIT_PROTOCOL.md`
