@@ -101,7 +101,51 @@ insomnia-plugin-dados-falsos
 git clone https://github.com/godoyrw/insomnia-plugin-dados-falsos.git
 cd insomnia-plugin-dados-falsos
 npm install && npm run build
-cp -r . ~/.config/Insomnia/plugins/insomnia-plugin-dados-falsos
+```
+
+### Instalação Local (Manual)
+
+Pasta de plugins do Insomnia:
+
+| Sistema | Caminho |
+|---|---|
+| macOS | `~/Library/Application Support/Insomnia/plugins/` |
+| Windows | `%APPDATA%\Insomnia\plugins\` |
+| Linux | `$XDG_CONFIG_HOME/Insomnia/plugins/` ou `~/.config/Insomnia/plugins/` |
+
+Clone e compile o projeto:
+
+```bash
+git clone https://github.com/godoyrw/insomnia-plugin-dados-falsos.git
+cd insomnia-plugin-dados-falsos
+npm ci
+npm run build
+```
+
+Depois, copie o plugin para a pasta do seu sistema.
+
+**macOS**
+
+```bash
+PLUGIN_DIR="$HOME/Library/Application Support/Insomnia/plugins/insomnia-plugin-dados-falsos"
+mkdir -p "$PLUGIN_DIR"
+cp -r package.json assets dist "$PLUGIN_DIR/"
+```
+
+**Linux**
+
+```bash
+PLUGIN_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/Insomnia/plugins/insomnia-plugin-dados-falsos"
+mkdir -p "$PLUGIN_DIR"
+cp -r package.json assets dist "$PLUGIN_DIR/"
+```
+
+**Windows (PowerShell)**
+
+```powershell
+$PluginDir = "$env:APPDATA\Insomnia\plugins\insomnia-plugin-dados-falsos"
+New-Item -ItemType Directory -Force -Path $PluginDir
+Copy-Item -Path package.json, assets, dist -Destination $PluginDir -Recurse -Force
 ```
 
 Reinicie o Insomnia e confirme em **Preferences → Plugins**.
