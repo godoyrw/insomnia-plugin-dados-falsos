@@ -20,7 +20,7 @@
   ![Zero Dependencies](https://img.shields.io/badge/0-Production%20Dependencies-2ea44f)
   ![Official Algorithms](https://img.shields.io/badge/Algorithms-Official-6f42c1)
   ![111 Template Tags](https://img.shields.io/badge/Template%20Tags-111-orange)
-  ![200 Tests](https://img.shields.io/badge/Tests-200%20Passing-success)
+  ![202 Tests](https://img.shields.io/badge/Tests-202%20Passing-success)
   [![Known Vulnerabilities](https://snyk.io/test/github/godoyrw/insomnia-plugin-dados-falsos/badge.svg)](https://snyk.io/test/github/godoyrw/insomnia-plugin-dados-falsos)
   [![Tests](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/test.yml/badge.svg)](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/test.yml)
   [![Release](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/release.yml/badge.svg)](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/release.yml)
@@ -559,7 +559,7 @@ Administração
 │       ├── tituloEleitor.ts         # Título de Eleitor
 │       └── vehicle.ts               # Placas veiculares e listas de placas
 ├── test/
-│   ├── generators.test.ts           # Suite de 200 testes (100%)
+│   ├── generators.test.ts           # Suite de 202 testes (100%)
 │   ├── stress.test.ts               # Teste de stress dos geradores
 │   ├── terminal.ts                  # Runner interativo/direto das template tags
 │   └── server/

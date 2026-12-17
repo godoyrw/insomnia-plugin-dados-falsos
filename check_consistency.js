@@ -77,8 +77,8 @@ for (const [label, content] of [
   }
 }
 
-if (testCount !== 200) {
-  failures.push(`generators.test.ts contém ${testCount} testes; esperado 200`);
+if (testCount !== 202) {
+  failures.push(`generators.test.ts contém ${testCount} testes; esperado 202`);
 }
 
 for (const [label, content] of [

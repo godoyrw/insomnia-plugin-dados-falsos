@@ -461,6 +461,22 @@ test('tituloEleitor: deve ter dígito verificador válido (algoritmo oficial)', 
   assert(validarTituloEleitor(v), `Título de Eleitor com DV inválido: "${v}"`);
 });
 
+test('tituloEleitor: resto zero no primeiro DV deve resultar em 1 para SP e MG', () => {
+  const titulos = ['000000000116', '000000000213'];
+  for (const titulo of titulos) {
+    assert(validarTituloEleitor(titulo), `Título com primeiro DV de resto zero inválido: "${titulo}"`);
+    assert(!validarTituloEleitor(`${titulo.slice(0, 10)}0${titulo[11]}`), `Aceitou primeiro DV 0: "${titulo}"`);
+  }
+});
+
+test('tituloEleitor: resto zero no segundo DV deve resultar em 1 para SP e MG', () => {
+  const titulos = ['200000000141', '400000000281'];
+  for (const titulo of titulos) {
+    assert(validarTituloEleitor(titulo), `Título com segundo DV de resto zero inválido: "${titulo}"`);
+    assert(!validarTituloEleitor(`${titulo.slice(0, 11)}0`), `Aceitou segundo DV 0: "${titulo}"`);
+  }
+});
+
 test('tituloEleitor: deve ser válido em 1000 iterações', () => {
   for (let i = 0; i < 1000; i++) {
     const v = genTituloEleitor();

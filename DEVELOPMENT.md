@@ -48,7 +48,7 @@
 │       ├── education.ts             # Dados acadêmicos (instituição, curso, nível, status)
 │       └── creditCard.ts            # Cartões sintéticos, testes negativos e titular
 ├── test/
-│   ├── generators.test.ts           # Suite de 200 testes (100%)
+│   ├── generators.test.ts           # Suite de 202 testes (100%)
 │   ├── stress.test.ts               # Teste de stress dos geradores
 │   ├── terminal.ts                  # Runner interativo/direto das template tags
 │   └── server/
@@ -90,7 +90,7 @@
 ```bash
 npm install    # instala devDependencies (typescript, tsx, @types/node)
 npm run build  # compila para dist/
-npm test       # executa 200 testes de geradores e 6 testes HTTP locais
+npm test       # executa 202 testes de geradores e 6 testes HTTP locais
 ```
 
 ## Comandos disponíveis

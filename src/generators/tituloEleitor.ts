@@ -14,6 +14,14 @@
 
 import { randInt } from '../utils';
 
+// Em SP e MG, resto zero resulta em DV 1; resto 10 resulta em DV 0.
+function calcularDigitoVerificador(soma: number, uf: number): number {
+  const resto = soma % 11;
+  if (resto === 10) return 0;
+  if (resto === 0 && (uf === 1 || uf === 2)) return 1;
+  return resto;
+}
+
 /**
  * Gera um número de Título de Eleitor válido.
  *
@@ -34,13 +42,11 @@ export function genTituloEleitor(): string {
   for (let i = 0; i < 8; i++) {
     sum1 += digits[i] * weights1[i];
   }
-  let dv1 = sum1 % 11;
-  if (dv1 === 10) dv1 = 0;
+  const dv1 = calcularDigitoVerificador(sum1, uf);
 
   // Segundo dígito verificador
   const sum2 = ufDigits[0] * 7 + ufDigits[1] * 8 + dv1 * 9;
-  let dv2 = sum2 % 11;
-  if (dv2 === 10) dv2 = 0;
+  const dv2 = calcularDigitoVerificador(sum2, uf);
 
   return digits.join('') + ufDigits.join('') + dv1 + dv2;
 }
@@ -61,6 +67,7 @@ export function validarTituloEleitor(value: string): boolean {
 
   const digits = titulo.substring(0, 8).split('').map(Number);
   const ufDigits = titulo.substring(8, 10).split('').map(Number);
+  const uf = Number(ufDigits.join(''));
   const dvInformado1 = Number(titulo[10]);
   const dvInformado2 = Number(titulo[11]);
 
@@ -70,13 +77,11 @@ export function validarTituloEleitor(value: string): boolean {
   for (let i = 0; i < 8; i++) {
     sum1 += digits[i] * weights1[i];
   }
-  let dv1 = sum1 % 11;
-  if (dv1 === 10) dv1 = 0;
+  const dv1 = calcularDigitoVerificador(sum1, uf);
 
   // Segundo DV
   const sum2 = ufDigits[0] * 7 + ufDigits[1] * 8 + dv1 * 9;
-  let dv2 = sum2 % 11;
-  if (dv2 === 10) dv2 = 0;
+  const dv2 = calcularDigitoVerificador(sum2, uf);
 
   return dv1 === dvInformado1 && dv2 === dvInformado2;
 }
