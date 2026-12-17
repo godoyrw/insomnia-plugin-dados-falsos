@@ -51,11 +51,14 @@ import {
 // ============================================================================
 
 // Identidade e documentos
-import { genFullName, genFirstName, genLastName, genNickname, genUsername, genBirthdate, genGender } from '../src/generators/identity';
+import { genFullName, genFirstName, genLastName, genNickname, genUsername, genBirthdate, genAge, genGender } from '../src/generators/identity';
 import { genCpf, validarCpf } from '../src/generators/cpf';
 import { genCnpj, validarCnpj } from '../src/generators/cnpj';
 import { genCnh, validarCnh } from '../src/generators/cnh';
 import { genRg, validarRg } from '../src/generators/rg';
+import { genPassaporte } from '../src/generators/passaporte';
+import { genCtps } from '../src/generators/ctps';
+import { genCin } from '../src/generators/cin';
 import { genPIS, validarPis } from '../src/generators/pis';
 import { genTituloEleitor, validarTituloEleitor } from '../src/generators/tituloEleitor';
 
@@ -360,6 +363,26 @@ test('rg: deve possuir dígito verificador válido', () => {
   assert(validarRg(v), `RG inválido: "${v}"`);
 });
 
+test('passaporte: deve seguir o formato sintético e estar registrado', () => {
+  const valor = genPassaporte();
+  assert(/^[A-Z]{2}\d{6}$/.test(valor), `Formato sintético inválido: "${valor}"`);
+  assert(templateTags.some(tag => tag.name === 'passaporte'), 'Tag passaporte não registrada');
+});
+
+test('ctps: deve usar CPF válido, aceitar CPF_LIST e estar registrada', () => {
+  const valor = genCtps();
+  assert(validarCpf(valor), `Identificador CTPS inválido: "${valor}"`);
+  assert.equal(genCtps({ env: { CPF_LIST: '52998224725' } }), '52998224725');
+  assert(templateTags.some(tag => tag.name === 'ctps'), 'Tag ctps não registrada');
+});
+
+test('cin: deve usar CPF válido, aceitar CPF_LIST e estar registrada', () => {
+  const valor = genCin();
+  assert(validarCpf(valor), `Número CIN inválido: "${valor}"`);
+  assert.equal(genCin({ env: { CPF_LIST: '52998224725' } }), '52998224725');
+  assert(templateTags.some(tag => tag.name === 'cin'), 'Tag cin não registrada');
+});
+
 test('dataNascimento: deve estar no formato YYYY-MM-DD', () => {
   const v = genBirthdate();
   assert(/^\d{4}-\d{2}-\d{2}$/.test(v), `Formato inválido: "${v}"`);
@@ -373,10 +396,22 @@ test('dataNascimento: deve ser uma data real e válida', () => {
 
 test('dataNascimento: deve ser entre 18 e 70 anos atrás', () => {
   const v = genBirthdate();
-  const anoNasc = parseInt(v.split('-')[0]);
-  const anoAtual = new Date().getFullYear();
-  const idade = anoAtual - anoNasc;
+  const [anoNasc, mesNasc, diaNasc] = v.split('-').map(Number);
+  const agora = new Date();
+  const aniversarioAindaNaoOcorreu =
+    agora.getMonth() + 1 < mesNasc ||
+    (agora.getMonth() + 1 === mesNasc && agora.getDate() < diaNasc);
+  const idade = agora.getFullYear() - anoNasc - (aniversarioAindaNaoOcorreu ? 1 : 0);
   assert(idade >= 18 && idade <= 70, `Idade fora do intervalo: ${idade} anos`);
+});
+
+test('idade: deve retornar anos completos entre 18 e 70', () => {
+  const idade = genAge();
+  assert(Number.isInteger(idade) && idade >= 18 && idade <= 70, `Idade inválida: ${idade}`);
+});
+
+test('idade: deve estar registrada como template tag', () => {
+  assert(templateTags.some(tag => tag.name === 'idade'), 'Tag idade não registrada');
 });
 
 test('genero: deve ser um dos valores válidos', () => {

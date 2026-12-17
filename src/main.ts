@@ -7,7 +7,7 @@
  * @license MIT
  * @version 3.2.1
  *
- * Este plugin fornece 111 template tags para gerar dados sintéticos em português,
+ * Este plugin fornece 115 template tags para gerar dados sintéticos em português,
  * com suporte a validação de documentos, formatação brasileira e casos de uso
  * de e-commerce, financeiro, geolocalização, educação e bancário.
  *

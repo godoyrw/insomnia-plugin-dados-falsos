@@ -23,6 +23,7 @@ import {
   genNickname,
   genGender,
   genBirthdate,
+  genAge,
   genUsername
 } from '../generators/identity';
 
@@ -31,6 +32,9 @@ import { genCpf } from '../generators/cpf';
 import { genCnpj } from '../generators/cnpj';
 import { genCnh } from '../generators/cnh';
 import { genRg } from '../generators/rg';
+import { genPassaporte } from '../generators/passaporte';
+import { genCtps } from '../generators/ctps';
+import { genCin } from '../generators/cin';
 
 // Importa geradores de contato
 import {
@@ -215,7 +219,7 @@ import {
 } from '../generators/creditCard';
 /**
  * Array de template tags exportado para o Insomnia
- * Contém todas as 111 tags organizadas por categoria
+ * Contém todas as 115 tags organizadas por categoria
  */
 export const templateTags: TemplateTag[] = [
   // ========================================================================
@@ -306,6 +310,27 @@ export const templateTags: TemplateTag[] = [
     run: async () => genRg()
   },
   {
+    name: 'passaporte',
+    displayName: 'dados-falsos → passaporte',
+    description: 'Número sintético de passaporte (apenas estrutural)',
+    args: [],
+    run: async () => genPassaporte()
+  },
+  {
+    name: 'ctps',
+    displayName: 'dados-falsos → ctps',
+    description: 'Identificador sintético da CTPS Digital (CPF)',
+    args: [],
+    run: async (context?: InsomniaContext) => genCtps(context)
+  },
+  {
+    name: 'cin',
+    displayName: 'dados-falsos → cin',
+    description: 'Número sintético da Carteira de Identidade Nacional (CPF)',
+    args: [],
+    run: async (context?: InsomniaContext) => genCin(context)
+  },
+  {
     name: 'dataNascimento',
     displayName: 'dados-falsos → dataNascimento',
     description: 'Data de nascimento',
@@ -323,6 +348,13 @@ export const templateTags: TemplateTag[] = [
       }
     ],
     run: async (_context, format) => genBirthdate(typeof format === 'string' ? format : undefined)
+  },
+  {
+    name: 'idade',
+    displayName: 'dados-falsos → idade',
+    description: 'Idade atual entre 18 e 70 anos',
+    args: [],
+    run: async () => genAge()
   },
   {
     name: 'genero',
