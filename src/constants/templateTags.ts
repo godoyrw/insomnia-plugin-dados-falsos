@@ -65,7 +65,12 @@ import {
   genCompanyFantasyName,
   genCorporateEmail,
   genPosition,
-  genDepartment
+  genDepartment,
+  genSalary,
+  genWorkHours,
+  genContractType,
+  genEmployeeId,
+  genAdmissionDate
 } from '../generators/company';
 
 // Importa geradores de financeiro
@@ -220,7 +225,7 @@ import {
 } from '../generators/creditCard';
 /**
  * Array de template tags exportado para o Insomnia
- * Contém todas as 116 tags organizadas por categoria
+ * Contém todas as 121 tags organizadas por categoria
  */
 export const templateTags: TemplateTag[] = [
   // ========================================================================
@@ -554,7 +559,7 @@ export const templateTags: TemplateTag[] = [
   // ========================================================================
   /**
    * Tags de representação e organização empresarial.
-   * Inclui razão social, nome fantasia, e-mail corporativo, cargo e departamento.
+   * Inclui dados da empresa, cargo, departamento e informações sintéticas de RH.
    */
   {
     name: 'razaoSocial',
@@ -590,6 +595,41 @@ export const templateTags: TemplateTag[] = [
     description: 'Departamento',
     args: [],
     run: async () => genDepartment()
+  },
+  {
+    name: 'salario',
+    displayName: 'dados-falsos → salario',
+    description: 'Salário mensal sintético em reais (R$ 1.500,00 a R$ 30.000,00)',
+    args: [],
+    run: async () => genSalary()
+  },
+  {
+    name: 'cargaHoraria',
+    displayName: 'dados-falsos → cargaHoraria',
+    description: 'Carga horária semanal sintética em horas',
+    args: [],
+    run: async () => genWorkHours()
+  },
+  {
+    name: 'tipoContrato',
+    displayName: 'dados-falsos → tipoContrato',
+    description: 'Tipo de contrato de trabalho sintético',
+    args: [],
+    run: async () => genContractType()
+  },
+  {
+    name: 'matriculaFuncional',
+    displayName: 'dados-falsos → matriculaFuncional',
+    description: 'Matrícula funcional sintética',
+    args: [],
+    run: async () => genEmployeeId()
+  },
+  {
+    name: 'dataAdmissao',
+    displayName: 'dados-falsos → dataAdmissao',
+    description: 'Data de admissão sintética no formato ISO',
+    args: [],
+    run: async () => genAdmissionDate()
   },
 
   // ========================================================================

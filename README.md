@@ -6,7 +6,7 @@
 
 ✔ CPF &nbsp;✔ CNPJ 2026 &nbsp;✔ CNH &nbsp;✔ CNS &nbsp;✔ PIS &nbsp;✔ RG &nbsp;✔ CEP &nbsp;✔ UUID &nbsp;✔ JWT &nbsp;✔ Placas Mercosul &nbsp;✔ Cartões de Crédito
 
-**116 Template Tags &nbsp;·&nbsp; 0 dependências de produção &nbsp;·&nbsp; Plugin em TypeScript**
+**121 Template Tags &nbsp;·&nbsp; 0 dependências de produção &nbsp;·&nbsp; Plugin em TypeScript**
 
 <div>
 
@@ -19,8 +19,8 @@
   ![LGPD Friendly](https://img.shields.io/badge/LGPD-Friendly-0052cc)
   ![Zero Dependencies](https://img.shields.io/badge/0-Production%20Dependencies-2ea44f)
   ![Official Algorithms](https://img.shields.io/badge/Algorithms-Official-6f42c1)
-  ![116 Template Tags](https://img.shields.io/badge/Template%20Tags-116-orange)
-  ![210 Tests](https://img.shields.io/badge/Tests-210%20Passing-success)
+  ![121 Template Tags](https://img.shields.io/badge/Template%20Tags-121-orange)
+  ![216 Tests](https://img.shields.io/badge/Tests-216%20Passing-success)
   [![Known Vulnerabilities](https://snyk.io/test/github/godoyrw/insomnia-plugin-dados-falsos/badge.svg)](https://snyk.io/test/github/godoyrw/insomnia-plugin-dados-falsos)
   [![Tests](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/test.yml/badge.svg)](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/test.yml)
   [![Release](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/release.yml/badge.svg)](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/release.yml)
@@ -351,6 +351,14 @@ Os números Visa gerados evitam os prefixos Elo compartilhados; Mastercard inclu
 | `{% emailCorporativo %}` | Email corporativo sintético não entregável | contato@empresa.invalid |
 | `{% cargo %}` | Cargo | Engenheiro de Software |
 | `{% departamento %}` | Departamento | Tecnologia |
+| `{% salario %}` | Salário mensal sintético em reais (R$ 1.500,00 a R$ 30.000,00) | 6500.75 |
+| `{% cargaHoraria %}` | Carga horária semanal sintética, em horas | 40 |
+| `{% tipoContrato %}` | Modalidade sintética de contrato | CLT |
+| `{% matriculaFuncional %}` | Identificador funcional sintético no formato MAT-000000 | MAT-042781 |
+| `{% dataAdmissao %}` | Data de admissão sintética em ISO (últimos 20 anos) | 2022-08-14 |
+
+Os dados de RH são sintéticos e destinam-se a testes; salário, contrato,
+matrícula e data não representam vínculo empregatício real nem regras legais.
 
 ### Financeiro
 
@@ -534,7 +542,7 @@ Administração
 │   │   ├── countries.ts             # Países, códigos ISO, telefones, moedas
 │   │   ├── http.ts                  # Status HTTP e valores comuns de headers
 │   │   ├── banking.ts                # Bancos FEBRABAN/COMPE e tipos de conta
-│   │   └── templateTags.ts           # Definição das 116 template tags
+│   │   └── templateTags.ts           # Definição das 121 template tags
 │   └── generators/
 │       ├── address.ts               # CEP, logradouro, bairro, cidade, estado
 │       ├── allergy.ts               # Alergias
@@ -544,7 +552,7 @@ Administração
 │       ├── cnh.ts                   # CNH — geração e validação
 │       ├── cnpj.ts                  # CNPJ — geração, validação e CNPJ_LIST
 │       ├── cns.ts                   # CNS — geração e validação
-│       ├── company.ts               # Razão social, cargo, departamento
+│       ├── company.ts               # Dados corporativos e informações sintéticas de RH
 │       ├── contact.ts               # Email, telefone, celular, WhatsApp
 │       ├── content.ts               # Título, texto, emoji, cor, booleano
 │       ├── countries.ts             # Países, códigos ISO, moeda
@@ -570,7 +578,7 @@ Administração
 │       ├── tituloEleitor.ts         # Título de Eleitor
 │       └── vehicle.ts               # Placas veiculares e listas de placas
 ├── test/
-│   ├── generators.test.ts           # Suite de 210 testes (100%)
+│   ├── generators.test.ts           # Suite de 216 testes (100%)
 │   ├── stress.test.ts               # Teste de stress dos geradores
 │   ├── terminal.ts                  # Runner interativo/direto das template tags
 │   └── server/
@@ -611,7 +619,7 @@ npm test
 ### Testar as tags com o servidor local
 
 O servidor local permite confirmar que o Insomnia resolveu as tags e enviou um
-JSON estruturalmente válido com todas as 116 tags.
+JSON estruturalmente válido com todas as 121 tags.
 
 1. Inicie o servidor em um terminal:
 
@@ -623,7 +631,7 @@ JSON estruturalmente válido com todas as 116 tags.
    `http://127.0.0.1:3000/test-tags`.
 3. Defina o header `Content-Type: application/json`.
 4. No body, selecione o modo **Text/Raw** e use o conteúdo completo de teste
-   com as 116 tags. O modo JSON do editor tenta validar a expressão da tag antes
+   com as 121 tags. O modo JSON do editor tenta validar a expressão da tag antes
    de ela ser renderizada e marca como erro os objetos dinâmicos sem aspas.
    Mantenha `Content-Type: application/json`. Tags que retornam objetos JSON —
    `registroAcademico`, `paisCompleto`, `boletoCompleto` e `cartaoCompleto` —
@@ -649,16 +657,16 @@ eles também fazem parte de `npm test`.
 
 Contribuições são bem-vindas. Funcionalidades planejadas para próximas versões:
 
+Já estão implementadas as tags `idade`, `numeroProcesso` e os dados de RH
+`salario`, `cargaHoraria`, `tipoContrato`, `matriculaFuncional` e `dataAdmissao`.
+
 ## Ordem de Implementação Sugerida
 
 | # | Feature pendente | Esforço | Razão da ordem |
 |---|---|---|---|
 | 1 | **Cabeçalho HTTP Comum** (`headerComum`) | Muito baixo | Aproveita os geradores de cabeçalho existentes e atende ao uso do plugin no Insomnia |
-| 2 | **Idade** | Trivial | Reaproveita o gerador de nascimento existente |
-| 3 | **Consentimento LGPD** | Baixo-médio | Não depende de outras features e atende a cenários de consentimento |
-| 4 | **RH/Trabalho** | Médio | Amplia o domínio de empresa e trabalho sem algoritmos de validação complexos |
-| 5 | **Processo Judicial (CNJ)** | Alto | Exige implementar e validar cuidadosamente o módulo 97 |
-| 6 | **Documentos adicionais** | Baixo | Menor prioridade de uso no dia a dia |
+| 2 | **Consentimento LGPD** | Baixo-médio | Não depende de outras features e atende a cenários de consentimento |
+| 3 | **Documentos adicionais** | Baixo | Menor prioridade de uso no dia a dia |
 
 ## Licença
 
