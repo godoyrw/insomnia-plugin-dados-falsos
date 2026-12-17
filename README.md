@@ -657,9 +657,6 @@ eles também fazem parte de `npm test`.
 
 Contribuições são bem-vindas. Funcionalidades planejadas para próximas versões:
 
-Já estão implementadas as tags `idade`, `numeroProcesso` e os dados de RH
-`salario`, `cargaHoraria`, `tipoContrato`, `matriculaFuncional` e `dataAdmissao`.
-
 ## Ordem de Implementação Sugerida
 
 | # | Feature pendente | Esforço | Razão da ordem |
