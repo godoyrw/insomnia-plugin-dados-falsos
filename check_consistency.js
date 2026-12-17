@@ -37,8 +37,8 @@ if (!iconPath || !fs.existsSync(iconPath)) {
   failures.push(`Ícone do Insomnia não encontrado: ${pkg.insomnia?.images?.icon ?? '(não configurado)'}`);
 }
 
-if (tagCount !== 121) {
-  failures.push(`templateTags.ts contém ${tagCount} tags; esperado 121`);
+if (tagCount !== 122) {
+  failures.push(`templateTags.ts contém ${tagCount} tags; esperado 122`);
 }
 
 if (!tags.includes(`Contém todas as ${tagCount} tags organizadas por categoria`)) {
@@ -77,8 +77,8 @@ for (const [label, content] of [
   }
 }
 
-if (testCount !== 216) {
-  failures.push(`generators.test.ts contém ${testCount} testes; esperado 216`);
+if (testCount !== 217) {
+  failures.push(`generators.test.ts contém ${testCount} testes; esperado 217`);
 }
 
 for (const [label, content] of [

@@ -62,6 +62,7 @@ import { genCin } from '../src/generators/cin';
 import { genNumeroProcesso, validarNumeroProcesso } from '../src/generators/numeroProcesso';
 import { genPIS, validarPis } from '../src/generators/pis';
 import { genTituloEleitor, validarTituloEleitor } from '../src/generators/tituloEleitor';
+import { genConsentimentoLgpd } from '../src/generators/consentimentoLgpd';
 
 // Contato
 import { genEmail, genEmailExample, genPhone, genCellphone, genWhatsapp } from '../src/generators/contact';
@@ -554,6 +555,19 @@ test('tituloEleitor: UF deve ser entre 01 e 28', () => {
   const v = genTituloEleitor();
   const uf = parseInt(v.substring(8, 10));
   assert(uf >= 1 && uf <= 28, `UF inválida: ${uf}`);
+});
+
+test('consentimentoLgpd: deve gerar registro sintético válido e estar registrada', () => {
+  const value = genConsentimentoLgpd();
+  const date = new Date(value.data);
+  const tag = templateTags.find(item => item.name === 'consentimentoLgpd');
+
+  assert(typeof value.aceito === 'boolean', 'Aceite deve ser booleano');
+  assert(Number.isFinite(date.getTime()) && date.toISOString() === value.data, `Data ISO inválida: "${value.data}"`);
+  assert(date.getTime() <= Date.now(), `Data futura: "${value.data}"`);
+  assert(/^\d+\.\d+$/.test(value.versaoPolitica), `Versão inválida: "${value.versaoPolitica}"`);
+  assert(value.finalidade.trim().length > 0, 'Finalidade não pode ser vazia');
+  assert(tag, 'Tag consentimentoLgpd não registrada');
 });
 
 // ============================================================================

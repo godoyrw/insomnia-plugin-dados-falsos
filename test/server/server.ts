@@ -8,7 +8,8 @@ export const JSON_OUTPUT_TAGS: ReadonlySet<string> = new Set([
   'registroAcademico',
   'paisCompleto',
   'boletoCompleto',
-  'cartaoCompleto'
+  'cartaoCompleto',
+  'consentimentoLgpd'
 ]);
 
 interface ValidationReport {

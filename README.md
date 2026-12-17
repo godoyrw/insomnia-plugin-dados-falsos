@@ -6,7 +6,7 @@
 
 ✔ CPF &nbsp;✔ CNPJ 2026 &nbsp;✔ CNH &nbsp;✔ CNS &nbsp;✔ PIS &nbsp;✔ RG &nbsp;✔ CEP &nbsp;✔ UUID &nbsp;✔ JWT &nbsp;✔ Placas Mercosul &nbsp;✔ Cartões de Crédito
 
-**121 Template Tags &nbsp;·&nbsp; 0 dependências de produção &nbsp;·&nbsp; Plugin em TypeScript**
+**122 Template Tags &nbsp;·&nbsp; 0 dependências de produção &nbsp;·&nbsp; Plugin em TypeScript**
 
 <div>
 
@@ -19,8 +19,8 @@
   ![LGPD Friendly](https://img.shields.io/badge/LGPD-Friendly-0052cc)
   ![Zero Dependencies](https://img.shields.io/badge/0-Production%20Dependencies-2ea44f)
   ![Official Algorithms](https://img.shields.io/badge/Algorithms-Official-6f42c1)
-  ![121 Template Tags](https://img.shields.io/badge/Template%20Tags-121-orange)
-  ![216 Tests](https://img.shields.io/badge/Tests-216%20Passing-success)
+  ![122 Template Tags](https://img.shields.io/badge/Template%20Tags-122-orange)
+  ![217 Tests](https://img.shields.io/badge/Tests-217%20Passing-success)
   [![Known Vulnerabilities](https://snyk.io/test/github/godoyrw/insomnia-plugin-dados-falsos/badge.svg)](https://snyk.io/test/github/godoyrw/insomnia-plugin-dados-falsos)
   [![Tests](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/test.yml/badge.svg)](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/test.yml)
   [![Release](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/release.yml/badge.svg)](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/release.yml)
@@ -242,6 +242,15 @@ Todos os geradores da tabela completam em **menos de 0,01 ms em regime aquecido*
 | `{% genero %}` | masculino / feminino / nao_binario | masculino |
 
 `ctps` e `cin` usam a geração de CPF, mas cada tag é independente. Para obter o mesmo valor nas chamadas, defina um único CPF em `CPF_LIST`.
+
+### Privacidade e LGPD
+
+| Tag | Descrição | Exemplo |
+|---|---|---|
+| `{% consentimentoLgpd %}` | Registro JSON sintético com aceite, data, versão da política e finalidade | `{"aceito":true,"data":"2026-03-04T12:30:00.000Z","versaoPolitica":"1.0","finalidade":"Receber newsletter"}` |
+
+O registro é fictício e serve apenas para testes. Não representa consentimento real
+nem garante conformidade com a LGPD.
 
 ### Saúde
 
@@ -542,7 +551,7 @@ Administração
 │   │   ├── countries.ts             # Países, códigos ISO, telefones, moedas
 │   │   ├── http.ts                  # Status HTTP e valores comuns de headers
 │   │   ├── banking.ts                # Bancos FEBRABAN/COMPE e tipos de conta
-│   │   └── templateTags.ts           # Definição das 121 template tags
+│   │   └── templateTags.ts           # Definição das 122 template tags
 │   └── generators/
 │       ├── address.ts               # CEP, logradouro, bairro, cidade, estado
 │       ├── allergy.ts               # Alergias
@@ -553,6 +562,7 @@ Administração
 │       ├── cnpj.ts                  # CNPJ — geração, validação e CNPJ_LIST
 │       ├── cns.ts                   # CNS — geração e validação
 │       ├── company.ts               # Dados corporativos e informações sintéticas de RH
+│       ├── consentimentoLgpd.ts     # Registro sintético de consentimento para testes
 │       ├── contact.ts               # Email, telefone, celular, WhatsApp
 │       ├── content.ts               # Título, texto, emoji, cor, booleano
 │       ├── countries.ts             # Países, códigos ISO, moeda
@@ -578,7 +588,7 @@ Administração
 │       ├── tituloEleitor.ts         # Título de Eleitor
 │       └── vehicle.ts               # Placas veiculares e listas de placas
 ├── test/
-│   ├── generators.test.ts           # Suite de 216 testes (100%)
+│   ├── generators.test.ts           # Suite de 217 testes (100%)
 │   ├── stress.test.ts               # Teste de stress dos geradores
 │   ├── terminal.ts                  # Runner interativo/direto das template tags
 │   └── server/
@@ -619,7 +629,7 @@ npm test
 ### Testar as tags com o servidor local
 
 O servidor local permite confirmar que o Insomnia resolveu as tags e enviou um
-JSON estruturalmente válido com todas as 121 tags.
+JSON estruturalmente válido com todas as 122 tags.
 
 1. Inicie o servidor em um terminal:
 
@@ -631,10 +641,11 @@ JSON estruturalmente válido com todas as 121 tags.
    `http://127.0.0.1:3000/test-tags`.
 3. Defina o header `Content-Type: application/json`.
 4. No body, selecione o modo **Text/Raw** e use o conteúdo completo de teste
-   com as 121 tags. O modo JSON do editor tenta validar a expressão da tag antes
+   com as 122 tags. O modo JSON do editor tenta validar a expressão da tag antes
    de ela ser renderizada e marca como erro os objetos dinâmicos sem aspas.
    Mantenha `Content-Type: application/json`. Tags que retornam objetos JSON —
-   `registroAcademico`, `paisCompleto`, `boletoCompleto` e `cartaoCompleto` —
+   `registroAcademico`, `paisCompleto`, `boletoCompleto`, `cartaoCompleto` e
+   `consentimentoLgpd` —
    devem ficar sem aspas ao redor da expressão.
 5. Envie a requisição. A resposta inclui o relatório e os valores renderizados
    em `values`. `200` indica que todas as tags passaram nas verificações

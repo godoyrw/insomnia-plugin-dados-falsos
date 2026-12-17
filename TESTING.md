@@ -6,12 +6,13 @@ Documentação completa sobre os testes de qualidade do plugin Dados Falsos.
 
 O projeto inclui uma suite de testes de qualidade que valida todos os geradores de dados. Os testes garantem que os dados gerados seguem os padrões brasileiros e formatos esperados.
 
-A suite cobre as 121 template tags do plugin com 216 testes de geradores, além de 6 testes HTTP para o endpoint local de integração. Os testes dos geradores verificam formato, regras de negócio e cenários de stress.
+A suite cobre as 122 template tags do plugin com 217 testes de geradores, além de 6 testes HTTP para o endpoint local de integração. Os testes dos geradores verificam formato, regras de negócio e cenários de stress.
 
 | Categoria | Escopo |
 |-----------|--------|
 | Utilitários | Aleatoriedade e seleção de valores |
 | Identidade | Nomes, documentos, gênero e datas |
+| Privacidade e LGPD | Registro de consentimento sintético para testes |
 | Contato | Emails, telefones, celulares e WhatsApp |
 | Endereço BR | CEP, logradouro, número, bairro, cidade e UF |
 | Empresa e RH | Dados corporativos, cargos, departamento, remuneração e vínculo sintético |
@@ -69,7 +70,7 @@ Após executar o gerador, o runner usa o validador semântico existente quando d
 
 ### Endpoint local de integração das tags
 
-O servidor recebe o body renderizado pelo Insomnia e confere a presença das 121 tags, valores vazios, campos inesperados e objetos JSON. A resposta inclui o relatório e os valores recebidos em `values`, sem persistir o body. O endpoint não repete a validação semântica dos geradores, que permanece coberta pela suite TypeScript. Use somente dados sintéticos.
+O servidor recebe o body renderizado pelo Insomnia e confere a presença das 122 tags, valores vazios, campos inesperados e objetos JSON. A resposta inclui o relatório e os valores recebidos em `values`, sem persistir o body. O endpoint não repete a validação semântica dos geradores, que permanece coberta pela suite TypeScript. Use somente dados sintéticos.
 
 Em um terminal:
 
@@ -83,11 +84,12 @@ O servidor escuta apenas no loopback e limita o body a 64 KiB. Os testes automat
 
 ## Estrutura dos Testes
 
-Os 216 testes dos geradores estão em `test/generators.test.ts`. Os 6 testes HTTP do servidor local estão em `test/server/server.test.ts`.
+Os 217 testes dos geradores estão em `test/generators.test.ts`. Os 6 testes HTTP do servidor local estão em `test/server/server.test.ts`.
 
 ### Categorias de Testes
 
 - **Identidade**: nomeCompleto, primeiroNome, sobrenome, nomeSocial, usuario, nomeUsuario, cpf, cnpj, cnh, rg, numeroProcesso, passaporte, ctps, cin, tituloEleitor, dataNascimento, idade, genero
+- **Privacidade e LGPD**: consentimentoLgpd
 - **Contato**: email, emailExemplo, telefone, celular, whatsapp
 - **Endereço**: cep, logradouro, numero, complemento, endereco, enderecoNumero, bairro, cidade, estado, timezone
 - **Empresa e RH**: razaoSocial, nomeFantasia, emailCorporativo, cargo, departamento, salario, cargaHoraria, tipoContrato, matriculaFuncional, dataAdmissao
@@ -116,8 +118,8 @@ Os 216 testes dos geradores estão em `test/generators.test.ts`. Os 6 testes HTT
 ──────────────────────────────────────────────────
   Resultados
 ──────────────────────────────────────────────────
-  Total   216 testes
-  Passou  216
+  Total   217 testes
+  Passou  217
   Score   100%
 ──────────────────────────────────────────────────
 ```
@@ -133,6 +135,9 @@ Os 216 testes dos geradores estão em `test/generators.test.ts`. Os 6 testes HTT
 - dataNascimento (3), genero (1)
 - instituicaoEnsino (2), curso (2), nivelFormacao (1), statusAcademico (1), periodoAcademico (1), semestreAcademico (1), anoAcademico (1), registroAcademico (1)
 - pis (2), tituloEleitor (4)
+
+**Privacidade e LGPD (1 teste)**
+- consentimentoLgpd (1)
 
 **Contato (12 testes)**
 - email (4), emailExemplo (2), telefone (2), celular (2), whatsapp (2)

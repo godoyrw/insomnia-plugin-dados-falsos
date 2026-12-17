@@ -1,7 +1,7 @@
 # PROJETO: insomnia-plugin-dados-falsos
 
 **VERSÃO:** v3.2.1
-**OBJETIVO:** Plugin Insomnia para gerar dados falsos realistas em português brasileiro com 121 template tags, cobrindo identidade, documentos, saúde, veicular, contato, endereço, empresa, RH, financeiro, e-commerce, geolocalização, educação, cartões e boletos bancários sintéticos.
+**OBJETIVO:** Plugin Insomnia para gerar dados falsos realistas em português brasileiro com 122 template tags, cobrindo identidade, documentos, saúde, veicular, contato, endereço, empresa, RH, privacidade, financeiro, e-commerce, geolocalização, educação, cartões e boletos bancários sintéticos.
 
 ---
 
@@ -10,7 +10,7 @@
 - **Linguagem**: TypeScript 5.0+
 - **Runtime**: Node.js 18+
 - **Build**: `npx tsc` (TypeScript Compiler)
-- **Testes**: 216 testes de geradores em `test/generators.test.ts`; 6 testes HTTP com `node:test` em `test/server/`
+- **Testes**: 217 testes de geradores em `test/generators.test.ts`; 6 testes HTTP com `node:test` em `test/server/`
 - **CI**: GitHub Actions executando `npm test` (`.github/workflows/test.yml`)
 - **Gerenciador**: npm 10+
 - **Dependências de produção**: zero
@@ -37,7 +37,7 @@
 │   │   ├── enums.ts                 # Planos, status, tipos de frete, emojis, etc.
 │   │   ├── countries.ts             # Países com código ISO, DDI, moeda
 │   │   ├── http.ts                  # Status HTTP e valores comuns de headers
-│   │   └── templateTags.ts          # Definição das 121 template tags
+│   │   └── templateTags.ts          # Definição das 122 template tags
 │   └── generators/
 │       ├── identity.ts              # Nomes, username, gênero, data de nascimento
 │       ├── numeroProcesso.ts        # Processo judicial CNJ e validarNumeroProcesso
@@ -57,6 +57,7 @@
 │       ├── address.ts               # CEP, logradouro, número, complemento, bairro,
 │   │                            #          cidade, estado, timezone
 │       ├── company.ts               # Empresa e RH: salario, cargaHoraria, tipoContrato, matriculaFuncional, dataAdmissao
+│       ├── consentimentoLgpd.ts     # Registro de consentimento sintético para testes
 │       ├── financial.ts             # Moeda, valor, plano, status pagamento, cupom
 │       ├── datetime.ts              # DateTime ISO
 │       ├── identifiers.ts           # UUID(+UUID_LIST), ULID, chave idempotência,
@@ -77,7 +78,7 @@
 │       ├── education.ts             # Instituição, curso e dados acadêmicos
 │       └── creditCard.ts            # Cartões sintéticos, testes negativos, validade e titular
 ├── test/
-│   ├── generators.test.ts           # Suite de 216 testes (100%)
+│   ├── generators.test.ts           # Suite de 217 testes (100%)
 │   ├── stress.test.ts               # Teste de stress dos geradores
 │   ├── terminal.ts                  # Runner interativo/direto das template tags
 │   └── server/
@@ -248,7 +249,7 @@ test('minhaTag: deve ser válido em 1000 iterações', () => {
 | `npm install` | Instala devDependencies |
 | `npm run build` | Compila TypeScript para `dist/` |
 | `npm run dev` | Watch mode — recompila ao salvar |
-| `npm test` | Executa 216 testes dos geradores e 6 testes HTTP locais |
+| `npm test` | Executa 217 testes dos geradores e 6 testes HTTP locais |
 | `npm run test:terminal` | Executa e valida tags manualmente no terminal |
 | `npm run test:server` | Executa os testes HTTP do endpoint local |
 | `npm run test:server:serve` | Inicia o endpoint local em `127.0.0.1:3000` |
@@ -379,11 +380,11 @@ Toda alteração deve manter estes arquivos sincronizados:
 
 | Métrica | Valor |
 |---|---|
-| Template Tags | 121 |
-| Generators | 31 |
+| Template Tags | 122 |
+| Generators | 32 |
 | Validadores exportados | 17 |
 | Listas via Environment | 15 |
-| Testes | 216 de geradores + 6 HTTP do endpoint local |
+| Testes | 217 de geradores + 6 HTTP do endpoint local |
 | Taxa de aprovação | 100% |
 | Dependências de produção | 0 |
 | Performance média por gerador | < 0,01 ms |

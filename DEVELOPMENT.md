@@ -16,7 +16,7 @@
 │   │   ├── enums.ts                 # Status, planos, tipos, emojis
 │   │   ├── countries.ts             # Países, códigos ISO, telefones, moedas
 │   │   ├── http.ts                  # Status HTTP e valores comuns de headers
-│   │   └── templateTags.ts          # Definição das 121 template tags
+│   │   └── templateTags.ts          # Definição das 122 template tags
 │   └── generators/
 │       ├── identity.ts              # Nomes e dados demográficos
 │       ├── numeroProcesso.ts        # Processo judicial CNJ e DV módulo 97
@@ -33,6 +33,7 @@
 │       ├── contact.ts               # Email, telefone, celular, WhatsApp + listas
 │       ├── address.ts               # CEP, logradouro, bairro, cidade, estado, timezone
 │       ├── company.ts               # Dados corporativos e RH (salario, cargaHoraria, tipoContrato, matriculaFuncional, dataAdmissao)
+│       ├── consentimentoLgpd.ts     # Registro sintético de consentimento para testes
 │       ├── financial.ts             # Moeda, valor, plano, status, cupom
 │       ├── datetime.ts              # DateTime ISO
 │       ├── identifiers.ts           # UUID, ULID, API Key, JWT, senha, hash + UUID_LIST
@@ -52,7 +53,7 @@
 │       ├── education.ts             # Dados acadêmicos (instituição, curso, nível, status)
 │       └── creditCard.ts            # Cartões sintéticos, testes negativos e titular
 ├── test/
-│   ├── generators.test.ts           # Suite de 216 testes (100%)
+│   ├── generators.test.ts           # Suite de 217 testes (100%)
 │   ├── stress.test.ts               # Teste de stress dos geradores
 │   ├── terminal.ts                  # Runner interativo/direto das template tags
 │   └── server/
@@ -94,7 +95,7 @@
 ```bash
 npm install    # instala devDependencies (typescript, tsx, @types/node)
 npm run build  # compila para dist/
-npm test       # executa 216 testes de geradores e 6 testes HTTP locais
+npm test       # executa 217 testes de geradores e 6 testes HTTP locais
 ```
 
 ## Comandos disponíveis
@@ -111,7 +112,7 @@ npm test       # executa 216 testes de geradores e 6 testes HTTP locais
 | `npm run test:stress` | 100 execuções consecutivas para detectar flakiness |
 | `npm run clean` | Remove `dist/` e arquivos compilados |
 
-O endpoint único `POST /test-tags` verifica se o body contém as 121 tags,
+O endpoint único `POST /test-tags` verifica se o body contém as 122 tags,
 valores não vazios e objetos JSON válidos para as tags que os retornam. Ele
 retorna o relatório de validação e os valores recebidos em `values`. Ele escuta
 somente em `127.0.0.1`; no Insomnia, use o body em modo Text/Raw e mantenha
