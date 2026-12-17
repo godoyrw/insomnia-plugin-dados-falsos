@@ -16,19 +16,21 @@
 
 import { randInt, pickRandom, pad, slugifyEmailPart, getEnvValue } from '../utils';
 import { EMAIL_DOMAINS } from '../constants/names';
+import { DDD_CODES } from '../constants/locations';
 import { genFirstName, genLastName } from './identity';
 import { InsomniaContext } from '../types';
 
 /**
- * Gera email aleatório com domínio customizável.
+ * Gera email aleatório usando domínio reservado para testes por padrão.
+ * Um domínio customizado só é usado quando informado explicitamente.
  * Se EMAIL_LIST estiver definida no contexto, seleciona um email da lista.
  *
  * @param {string} [domainOpt] - Domínio customizado (ignorado se EMAIL_LIST estiver definida)
  * @param {InsomniaContext} [context] - Contexto do Insomnia
- * @returns {string} Email no formato nome.sobrenome.token@dominio
+ * @returns {string} Email no formato nome.sobrenome.token@dominio.invalid
  * @example
- * genEmail()                   // "mariana.silva.4521@gmail.com"
- * genEmail('empresa.com.br')   // "joao.lima.8932@empresa.com.br"
+ * genEmail()                   // "mariana.silva.4521@example.invalid"
+ * genEmail('empresa.invalid')  // "joao.lima.8932@empresa.invalid"
  * genEmail('', context)        // usa EMAIL_LIST se disponível
  */
 export function genEmail(domainOpt?: string, context?: InsomniaContext): string {
@@ -74,7 +76,7 @@ export function genPhone(context?: InsomniaContext): string {
     const values = list.trim().split(/\s+/).filter(Boolean);
     if (values.length > 0) return pickRandom(values);
   }
-  const areaCode = pad(randInt(11, 99), 2);
+  const areaCode = pickRandom(DDD_CODES);
   const firstPart = pad(randInt(2000, 9999), 4);
   const secondPart = pad(randInt(1000, 9999), 4);
   return `(${areaCode}) ${firstPart}-${secondPart}`;
@@ -95,7 +97,7 @@ export function genCellphone(context?: InsomniaContext): string {
     const values = list.trim().split(/\s+/).filter(Boolean);
     if (values.length > 0) return pickRandom(values);
   }
-  const areaCode = pad(randInt(11, 99), 2);
+  const areaCode = pickRandom(DDD_CODES);
   const firstPart = pad(randInt(90000, 99999), 5);
   const secondPart = pad(randInt(1000, 9999), 4);
   return `(${areaCode}) ${firstPart}-${secondPart}`;
@@ -116,7 +118,7 @@ export function genWhatsapp(context?: InsomniaContext): string {
     const values = list.trim().split(/\s+/).filter(Boolean);
     if (values.length > 0) return pickRandom(values);
   }
-  const areaCode = pad(randInt(11, 99), 2);
+  const areaCode = pickRandom(DDD_CODES);
   const number = pad(randInt(900000000, 999999999), 9);
   return `+55 ${areaCode} ${number.slice(0, 5)}-${number.slice(5)}`;
 }

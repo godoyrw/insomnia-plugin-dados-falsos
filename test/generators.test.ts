@@ -32,7 +32,9 @@ import { strict as assert } from 'node:assert';
 // IMPORTS — CONSTANTS
 // ============================================================================
 
-import { STREET_TYPES, UF, TIMEZONES } from '../src/constants/locations';
+import { DDD_CODES, STREET_TYPES, UF, TIMEZONES } from '../src/constants/locations';
+import { EMAIL_DOMAINS } from '../src/constants/names';
+import { CORPORATE_DOMAINS } from '../src/constants/business';
 import { ACCOUNT_TYPES, BANKS } from '../src/constants/banking';
 import {
   ACCEPT_HEADERS,
@@ -317,6 +319,17 @@ test('cnpj: numérico deve ter dígito verificador válido', () => {
   assert(validarCnpj(v), `CNPJ numérico com DV inválido: "${v}"`);
 });
 
+test('cnpj: template tag deve expor os formatos alfanumérico e numérico', () => {
+  const cnpjTag = templateTags.find(tag => tag.name === 'cnpj');
+  assert.ok(cnpjTag, 'Tag cnpj ausente');
+
+  const formato = cnpjTag.args.find(arg => arg.displayName === 'Formato');
+  assert.ok(formato, 'Opção de formato ausente');
+  assert.equal(formato.type, 'enum');
+  assert.equal(formato.defaultValue, 'alfanumerico');
+  assert(formato.options?.some(option => option.value === 'numerico'), 'Formato numérico não disponível');
+});
+
 test('cnh: deve ter exatamente 11 dígitos', () => {
   const v = genCnh();
   assert(/^\d{11}$/.test(v), `CNH inválida: "${v}"`);
@@ -479,6 +492,17 @@ test('email: não deve ter espaços', () => {
   assert(!v.includes(' '), `Email com espaço: "${v}"`);
 });
 
+test('email: domínio aleatório deve ser reservado para testes', () => {
+  assert(EMAIL_DOMAINS.every(domain => domain.endsWith('.invalid')), 'A lista contém domínio entregável');
+  const v = genEmail();
+  assert(v.endsWith('.invalid'), `Email pode ser entregue a domínio real: "${v}"`);
+});
+
+test('email: domínio customizado explícito deve continuar funcionando', () => {
+  const v = genEmail('empresa.invalid');
+  assert(v.endsWith('@empresa.invalid'), `Domínio customizado ignorado: "${v}"`);
+});
+
 test('emailExemplo: deve usar domínio example.com', () => {
   const v = genEmailExample();
   assert(v.endsWith('@example.com') || v.includes('@example.com'), `Domínio inválido: "${v}"`);
@@ -494,10 +518,13 @@ test('telefone: deve ter formato (XX) XXXX-XXXX', () => {
   assert(/^\(\d{2}\) \d{4}-\d{4}$/.test(v), `Formato inválido: "${v}"`);
 });
 
-test('telefone: DDD deve ser válido (11-99)', () => {
-  const v = genPhone();
-  const ddd = parseInt(v.replace(/\D/g, '').slice(0, 2));
-  assert(ddd >= 11 && ddd <= 99, `DDD inválido: ${ddd}`);
+test('telefone: fixo, celular e WhatsApp devem usar DDD atribuído pela Anatel', () => {
+  const valores = [genPhone(), genCellphone(), genWhatsapp()];
+  for (const value of valores) {
+    const digits = value.replace(/\D/g, '');
+    const ddd = value.startsWith('+55') ? digits.slice(2, 4) : digits.slice(0, 2);
+    assert(DDD_CODES.includes(ddd), `DDD não atribuído: ${ddd} em "${value}"`);
+  }
 });
 
 test('celular: deve ter formato (XX) 9XXXX-XXXX', () => {
@@ -618,9 +645,10 @@ test('emailCorporativo: deve ter formato válido', () => {
   assert(validarEmail(v), `Email corporativo inválido: "${v}"`);
 });
 
-test('emailCorporativo: não deve usar domínios pessoais (gmail, hotmail)', () => {
+test('emailCorporativo: deve usar domínio não entregável para testes', () => {
+  assert(CORPORATE_DOMAINS.every(domain => domain.endsWith('.invalid')), 'A lista contém domínio entregável');
   const v = genCorporateEmail();
-  assert(!/gmail|hotmail|yahoo|outlook\.com$/i.test(v), `Domínio pessoal: "${v}"`);
+  assert(v.endsWith('.invalid'), `Email corporativo pode ser entregue: "${v}"`);
 });
 
 test('cargo: deve ter pelo menos 2 caracteres', () => {

@@ -31,7 +31,7 @@
 │   │                                #          validarSenha, validarEan13
 │   ├── constants/
 │   │   ├── names.ts                 # Nomes, sobrenomes, apelidos, gêneros, domínios de email
-│   │   ├── locations.ts             # Cidades, bairros, ruas, UF, timezones
+│   │   ├── locations.ts             # Cidades, bairros, ruas, UF, DDDs, timezones
 │   │   ├── banking.ts               # Bancos FEBRABAN/COMPE e tipos de conta
 │   │   ├── business.ts              # Departamentos, cargos, sufixos legais, domínios corporativos
 │   │   ├── enums.ts                 # Planos, status, tipos de frete, emojis, etc.
@@ -74,7 +74,7 @@
 │       ├── education.ts             # Instituição, curso e dados acadêmicos
 │       └── creditCard.ts            # Cartões sintéticos, testes negativos, validade e titular
 ├── test/
-│   ├── generators.test.ts           # Suite de 196 testes (100%)
+│   ├── generators.test.ts           # Suite de 199 testes (100%)
 │   ├── stress.test.ts               # Teste de stress dos geradores
 │   └── terminal.ts                  # Runner interativo/direto das template tags
 ├── dist/                            # Código compilado (gerado — não versionar)
@@ -207,7 +207,7 @@ As listas de documentos, contato, UUID e placa usam espaço como separador. As l
 
 - **Execução**: `npm test` (compila com `tsc` e roda com `node`)
 - **CI**: `npx tsx test/generators.test.ts` (sem compilação prévia)
-- **Cobertura atual**: 196 testes, 100% de aprovação
+- **Cobertura atual**: 199 testes, 100% de aprovação
 - **Padrão**:
 
 ```typescript
@@ -238,7 +238,7 @@ test('minhaTag: deve ser válido em 1000 iterações', () => {
 | `npm install` | Instala devDependencies |
 | `npm run build` | Compila TypeScript para `dist/` |
 | `npm run dev` | Watch mode — recompila ao salvar |
-| `npm test` | Executa os 196 testes |
+| `npm test` | Executa os 199 testes |
 | `npm run test:terminal` | Executa e valida tags manualmente no terminal |
 | `npm run test:watch` | Recompila testes ao salvar |
 | `npm run test:stress` | 100 execuções consecutivas |
@@ -249,6 +249,9 @@ test('minhaTag: deve ser válido em 1000 iterações', () => {
 ## 8. REGRAS DE NEGÓCIO (CRÍTICO)
 
 - **CPF/CNPJ**: gerados com DV válido pelo algoritmo oficial da Receita Federal. CNPJ suporta formato alfanumérico 2026 e numérico tradicional.
+- **CNPJ na tag**: formato alfanumérico 2026 por padrão; permite selecionar o formato numérico tradicional.
+- **E-mails sintéticos**: `email` e `emailCorporativo` usam `.invalid`. Domínio customizado e `EMAIL_LIST` são escolhas explícitas.
+- **Telefones**: DDD sorteado exclusivamente da lista de códigos atribuídos no Plano de Numeração da Anatel.
 - **CNH**: dois dígitos verificadores pelo algoritmo CONTRAN/DENATRAN.
 - **RG**: dígito verificador pelo algoritmo SSP-SP.
 - **PIS/PASEP**: DV pelo algoritmo da Caixa Econômica Federal (módulo 11).
@@ -366,7 +369,7 @@ Toda alteração deve manter estes arquivos sincronizados:
 | Generators | 29 |
 | Validadores exportados | 16 |
 | Listas via Environment | 15 |
-| Testes | 196 |
+| Testes | 199 |
 | Taxa de aprovação | 100% |
 | Dependências de produção | 0 |
 | Performance média por gerador | < 0,01 ms |

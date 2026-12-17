@@ -6,7 +6,7 @@ Documentação completa sobre os testes de qualidade do plugin Dados Falsos.
 
 O projeto inclui uma suite de testes de qualidade que valida todos os geradores de dados. Os testes garantem que os dados gerados seguem os padrões brasileiros e formatos esperados.
 
-A suite cobre as 111 template tags do plugin com 196 testes organizados por categoria, cobrindo validação de formato, regras de negócio e cenários de stress para os geradores.
+A suite cobre as 111 template tags do plugin com 199 testes organizados por categoria, cobrindo validação de formato, regras de negócio e cenários de stress para os geradores.
 
 | Categoria | Escopo |
 |-----------|--------|
@@ -68,7 +68,7 @@ Após executar o gerador, o runner usa o validador semântico existente quando d
 
 ## Estrutura dos Testes
 
-Os testes estão em `test/generators.test.ts` e cobrem as 111 template tags com 196 testes de validação.
+Os testes estão em `test/generators.test.ts` e cobrem as 111 template tags com 199 testes de validação.
 
 ### Categorias de Testes
 
@@ -101,8 +101,8 @@ Os testes estão em `test/generators.test.ts` e cobrem as 111 template tags com 
 ──────────────────────────────────────────────────
   Resultados
 ──────────────────────────────────────────────────
-  Total   196 testes
-  Passou  196
+  Total   199 testes
+  Passou  199
   Score   100%
 ──────────────────────────────────────────────────
 ```
@@ -112,15 +112,15 @@ Os testes estão em `test/generators.test.ts` e cobrem as 111 template tags com 
 **Utilitários (2 testes)**
 - randInt (1), pickRandom (1)
 
-**Identidade, educação e documentos (44 testes)**
+**Identidade, educação e documentos (45 testes)**
 - nomeCompleto (2), primeiroNome (2), sobrenome (1), nomeSocial (1), usuario (2), nomeUsuario (2)
 - cpf (3), cnpj (5), cnh (3), rg (3)
 - dataNascimento (3), genero (1)
 - instituicaoEnsino (2), curso (2), nivelFormacao (1), statusAcademico (1), periodoAcademico (1), semestreAcademico (1), anoAcademico (1), registroAcademico (1)
 - pis (2), tituloEleitor (4)
 
-**Contato (10 testes)**
-- email (2), emailExemplo (2), telefone (2), celular (2), whatsapp (2)
+**Contato (12 testes)**
+- email (4), emailExemplo (2), telefone (2), celular (2), whatsapp (2)
 
 **Endereço (12 testes)**
 - cep (2), logradouro (2), numero (1), complemento (1), endereco (1), enderecoNumero (1)
