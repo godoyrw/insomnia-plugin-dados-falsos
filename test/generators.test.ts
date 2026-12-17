@@ -746,9 +746,17 @@ test('datetimeIso: minutos deve estar entre 0-59', () => {
  * Cobre UUIDs, ULIDs, chaves, tokens JWT, senhas e hashes SHA256.
  */
 
-test('uuid: deve ter formato UUID v4 válido', () => {
+test('uuid: deve ter formato UUID v4 válido e a tag não deve exigir parâmetro', async () => {
   const v = genUuid();
   assert(validarUuid(v), `UUID v4 inválido: "${v}"`);
+
+  const uuidTag = templateTags.find(tag => tag.name === 'uuid');
+  assert.ok(uuidTag, 'Tag uuid ausente');
+  assert.deepEqual(uuidTag.args, []);
+
+  const generated = await uuidTag.run(undefined);
+  assert(validarUuid(String(generated)), `UUID v4 inválido: "${generated}"`);
+  assert.equal(String(generated)[14], '4', `UUID não é versão 4: "${generated}"`);
 });
 
 test('uuid: deve ter 5 segmentos separados por hífen', () => {

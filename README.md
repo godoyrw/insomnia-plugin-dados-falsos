@@ -366,7 +366,7 @@ Os números Visa gerados evitam os prefixos Elo compartilhados; Mastercard inclu
 
 | Tag | Descrição | Exemplo |
 |---|---|---|
-| `{% uuid %}` | UUID v4 (RFC 4122) | 550e8400-e29b-41d4-a716-446655440000 |
+| `{% uuid %}` | UUID v4 (RFC 4122; gerado sem parâmetro) | 550e8400-e29b-41d4-a716-446655440000 |
 | `{% ulid %}` | ULID (Crockford Base32) | 01ARZ3NDEKTSV4RRFFQ69G5FAV |
 | `{% chaveIdempotencia %}` | Chave idempotente (UUID) | 9f1c2c2e-... |
 | `{% chaveApi %}` | API Key | sk_test_abc123... |
