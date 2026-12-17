@@ -109,6 +109,13 @@ import {
   genPixAleatoria,
   genTipoConta
 } from '../src/generators/bancario';
+import {
+  genBoletoCompleto,
+  genCodigoBarrasBoleto,
+  genLinhaDigitavelBoleto,
+  validarCodigoBarrasBoleto,
+  validarLinhaDigitavelBoleto
+} from '../src/generators/boleto';
 
 // Cartão de crédito
 import {
@@ -1191,6 +1198,58 @@ test('chavePixEmail: deve gerar e-mail válido', () => {
 test('chavePixTelefone: deve usar o formato E.164 brasileiro', () => {
   const value = genChavePixTelefone();
   assert(/^\+55\d{11}$/.test(value), `Chave Pix telefone inválida: "${value}"`);
+});
+
+test('boleto: as três tags devem estar registradas no catálogo', () => {
+  const names = ['linhaDigitavel', 'codigoBarrasBoleto', 'boletoCompleto'];
+  for (const name of names) {
+    assert(templateTags.some(tag => tag.name === name), `Tag de boleto ausente: "${name}"`);
+  }
+});
+
+test('codigoBarrasBoleto: deve ter 44 dígitos e DV geral válido', () => {
+  const value = genCodigoBarrasBoleto();
+  assert(/^\d{44}$/.test(value), `Código de barras inválido: "${value}"`);
+  assert(validarCodigoBarrasBoleto(value), `DV do código de barras inválido: "${value}"`);
+});
+
+test('linhaDigitavel: deve ter o formato de boleto e DVs válidos', () => {
+  const value = genLinhaDigitavelBoleto();
+  assert(/^\d{5}\.\d{5} \d{5}\.\d{6} \d{5}\.\d{6} \d \d{14}$/.test(value), `Linha digitável inválida: "${value}"`);
+  assert(validarLinhaDigitavelBoleto(value), `DVs da linha digitável inválidos: "${value}"`);
+  assert(validarLinhaDigitavelBoleto(value.replace(/[. ]/g, '')), 'Linha digitável sem formatação deve ser aceita');
+});
+
+test('boleto: código e linha devem ser válidos em 1000 iterações', () => {
+  for (let i = 0; i < 1000; i++) {
+    const boleto = genBoletoCompleto();
+    assert(validarCodigoBarrasBoleto(boleto.codigoBarras), `Código inválido na iteração ${i}`);
+    assert(validarLinhaDigitavelBoleto(boleto.linhaDigitavel), `Linha inválida na iteração ${i}`);
+  }
+});
+
+test('boleto: validadores devem rejeitar dígitos verificadores alterados', () => {
+  const codigo = genCodigoBarrasBoleto();
+  const codigoAlterado = `${codigo.slice(0, 4)}${(Number(codigo[4]) + 1) % 10}${codigo.slice(5)}`;
+  assert(!validarCodigoBarrasBoleto(codigoAlterado), 'Código com DV geral alterado foi aceito');
+
+  const linha = genLinhaDigitavelBoleto();
+  const linhaAlterada = `${linha.slice(0, 9)}${(Number(linha[9]) + 1) % 10}${linha.slice(10)}`;
+  assert(!validarLinhaDigitavelBoleto(linhaAlterada), 'Linha com DV de campo alterado foi aceita');
+});
+
+test('boletoCompleto: deve manter código de barras e linha digitável correlacionados', () => {
+  const boleto = genBoletoCompleto();
+  const digitos = boleto.linhaDigitavel.replace(/[. ]/g, '');
+  const codigoReconstruido =
+    digitos.slice(0, 4) +
+    digitos[32] +
+    digitos.slice(33, 47) +
+    digitos.slice(4, 9) +
+    digitos.slice(10, 20) +
+    digitos.slice(21, 31);
+
+  assert.equal(codigoReconstruido, boleto.codigoBarras, 'Os formatos não representam o mesmo boleto');
 });
 
 // ============================================================================
