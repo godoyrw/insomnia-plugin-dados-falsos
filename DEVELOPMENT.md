@@ -50,7 +50,10 @@
 ├── test/
 │   ├── generators.test.ts           # Suite de 200 testes (100%)
 │   ├── stress.test.ts               # Teste de stress dos geradores
-│   └── terminal.ts                  # Runner interativo/direto das template tags
+│   ├── terminal.ts                  # Runner interativo/direto das template tags
+│   └── server/
+│       ├── server.ts                # Endpoint local para testar o body com todas as tags
+│       └── server.test.ts           # Testes HTTP do endpoint local (6 testes)
 ├── dist/                            # Código compilado (gerado pelo build)
 ├── .github/workflows/
 │   ├── test.yml                     # CI — executa testes em todo push/PR
@@ -80,14 +83,14 @@
 - **Node.js 18+** — runtime
 - **npm 10+** — gerenciador de pacotes
 - **Insomnia Plugin API** — interface do plugin
-- **tsx** — execução direta do runner de terminal e dos testes de stress
+- **tsx** — execução direta do runner, dos testes de stress e do servidor local
 
 ## Setup Inicial
 
 ```bash
 npm install    # instala devDependencies (typescript, tsx, @types/node)
 npm run build  # compila para dist/
-npm test       # executa os 200 testes
+npm test       # executa 200 testes de geradores e 6 testes HTTP locais
 ```
 
 ## Comandos disponíveis
@@ -98,9 +101,18 @@ npm test       # executa os 200 testes
 | `npm run dev` | Watch mode — recompila ao salvar |
 | `npm test` | Executa a suite de testes uma vez |
 | `npm run test:terminal` | Explora e executa template tags no terminal |
+| `npm run test:server` | Executa os testes do endpoint local de tags |
+| `npm run test:server:serve` | Inicia o servidor local em `127.0.0.1:3000` |
 | `npm run test:watch` | Recompila testes ao salvar |
 | `npm run test:stress` | 100 execuções consecutivas para detectar flakiness |
 | `npm run clean` | Remove `dist/` e arquivos compilados |
+
+O endpoint único `POST /test-tags` verifica se o body contém as 111 tags,
+valores não vazios e objetos JSON válidos para as tags que os retornam. Ele
+retorna o relatório de validação e os valores recebidos em `values`. Ele escuta
+somente em `127.0.0.1`; use o body com todas as tags em uma requisição JSON no
+Insomnia. O servidor não armazena os dados e é excluído do build e do pacote do
+plugin.
 
 ## Arquitetura
 
