@@ -6,7 +6,7 @@
 
 ✔ CPF &nbsp;✔ CNPJ 2026 &nbsp;✔ CNH &nbsp;✔ CNS &nbsp;✔ PIS &nbsp;✔ RG &nbsp;✔ CEP &nbsp;✔ UUID &nbsp;✔ JWT &nbsp;✔ Placas Mercosul &nbsp;✔ Cartões de Crédito
 
-**108 Template Tags &nbsp;·&nbsp; 0 dependências de produção &nbsp;·&nbsp; Plugin em TypeScript**
+**111 Template Tags &nbsp;·&nbsp; 0 dependências de produção &nbsp;·&nbsp; Plugin em TypeScript**
 
 <div>
 
@@ -19,8 +19,8 @@
   ![LGPD Friendly](https://img.shields.io/badge/LGPD-Friendly-0052cc)
   ![Zero Dependencies](https://img.shields.io/badge/0-Production%20Dependencies-2ea44f)
   ![Official Algorithms](https://img.shields.io/badge/Algorithms-Official-6f42c1)
-  ![108 Template Tags](https://img.shields.io/badge/Template%20Tags-108-orange)
-  ![190 Tests](https://img.shields.io/badge/Tests-190%20Passing-success)
+  ![111 Template Tags](https://img.shields.io/badge/Template%20Tags-111-orange)
+  ![196 Tests](https://img.shields.io/badge/Tests-196%20Passing-success)
   [![Known Vulnerabilities](https://snyk.io/test/github/godoyrw/insomnia-plugin-dados-falsos/badge.svg)](https://snyk.io/test/github/godoyrw/insomnia-plugin-dados-falsos)
   [![Tests](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/test.yml/badge.svg)](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/test.yml)
   [![Release](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/release.yml/badge.svg)](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/release.yml)
@@ -78,9 +78,12 @@ O `{% authorizationBearer %}` também contém esse JWT estrutural. Não o envie 
 | Título de Eleitor | ✅ | ✅ | Justiça Eleitoral |
 | CNS | ✅ | ✅ | Ministério da Saúde |
 | EAN-13 | ✅ | ✅ | GS1 |
+| Boleto bancário sintético | ✅ | ✅ | Código de barras e linha digitável — módulos 10/11 |
 | UUID v4 | ✅ | ✅ | RFC 4122 / RFC 9562 |
 | Placa Antiga (AAA9999) | ✅ | ✅ | CONTRAN |
 | Placa Mercosul (AAA9A99) | ✅ | ✅ | CONTRAN |
+
+Boletos gerados são dados estruturais sintéticos, com campo livre aleatório; não representam cobranças registradas e não podem ser pagos.
 
 ## Instalação
 
@@ -146,7 +149,7 @@ as regras oficiais de validação definidas pelos respectivos órgãos regulador
 
 ## Performance
 
-Benchmark realizado em 1.000 execuções consecutivas (Node.js 24, AMD Ryzen), sem warm-up.
+Benchmark dos geradores listados abaixo realizado em 1.000 execuções consecutivas (Node.js 24, AMD Ryzen), sem warm-up. O boleto foi medido separadamente após aquecimento.
 
 | Gerador | Tempo médio |
 |---|---|
@@ -159,8 +162,11 @@ Benchmark realizado em 1.000 execuções consecutivas (Node.js 24, AMD Ryzen), s
 | CNPJ | 0,005 ms |
 | Nome completo | 0,001 ms |
 | Placa veicular | 0,001 ms |
+| Boleto completo | 0,007 ms* |
 
-Todos os geradores completam em **menos de 0,01 ms** — sem I/O, sem rede, sem dependências externas.
+* Boleto completo medido em Node.js 26.15.0 após 1.000 execuções de aquecimento e 10.000 execuções cronometradas.
+
+Todos os geradores da tabela completam em **menos de 0,01 ms em regime aquecido** — sem I/O, sem rede, sem dependências externas.
 
 ## Template Tags
 
@@ -222,6 +228,11 @@ Todos os geradores completam em **menos de 0,01 ms** — sem I/O, sem rede, sem 
 | `{% chavePixCpf %}` | Chave Pix CPF válida (11 dígitos) | 12345678909 |
 | `{% chavePixEmail %}` | Chave Pix de e-mail válida | ana.souza.1234@example.com |
 | `{% chavePixTelefone %}` | Chave Pix de telefone no formato E.164 | +5511998765432 |
+| `{% linhaDigitavel %}` | Linha digitável bancária sintética com 47 dígitos e DVs | `34198.80590 09681.458726 08761.537565 5 18710022749584` |
+| `{% codigoBarrasBoleto %}` | Código de barras bancário sintético com 44 dígitos e DV geral | `34195187100227495848805909681458720876153756` |
+| `{% boletoCompleto %}` | Objeto JSON com linha digitável e código de barras correlacionados | `{"codigoBarras":"34195187100227495848805909681458720876153756","linhaDigitavel":"34198.80590 09681.458726 08761.537565 5 18710022749584"}` |
+
+Os boletos são apropriados para validar formato e dígitos verificadores em testes; não correspondem a cobranças registradas nem podem ser usados para pagamento.
 
 ### Cartão de Crédito
 
@@ -468,11 +479,12 @@ Administração
 │   │   ├── countries.ts             # Países, códigos ISO, telefones, moedas
 │   │   ├── http.ts                  # Status HTTP e valores comuns de headers
 │   │   ├── banking.ts                # Bancos FEBRABAN/COMPE e tipos de conta
-│   │   └── templateTags.ts           # Definição das 108 template tags
+│   │   └── templateTags.ts           # Definição das 111 template tags
 │   └── generators/
 │       ├── address.ts               # CEP, logradouro, bairro, cidade, estado
 │       ├── allergy.ts               # Alergias
 │       ├── bancario.ts              # Agência, conta e Pix
+│       ├── boleto.ts                # Boletos sintéticos, linha digitável e validação
 │       ├── bloodType.ts             # Tipo sanguíneo
 │       ├── cnh.ts                   # CNH — geração e validação
 │       ├── cnpj.ts                  # CNPJ — geração, validação e CNPJ_LIST
@@ -499,7 +511,7 @@ Administração
 │       ├── tituloEleitor.ts         # Título de Eleitor
 │       └── vehicle.ts               # Placas veiculares e listas de placas
 ├── test/
-│   ├── generators.test.ts           # Suite de 190 testes (100%)
+│   ├── generators.test.ts           # Suite de 196 testes (100%)
 │   ├── stress.test.ts               # Teste de stress dos geradores
 │   └── terminal.ts                  # Runner interativo/direto das template tags
 ├── .github/
@@ -542,9 +554,8 @@ Contribuições são bem-vindas. Funcionalidades planejadas para próximas vers�
 | 2 | **Idade** | Trivial | Reaproveita o gerador de nascimento existente |
 | 3 | **Consentimento LGPD** | Baixo-médio | Não depende de outras features e atende a cenários de consentimento |
 | 4 | **RH/Trabalho** | Médio | Amplia o domínio de empresa e trabalho sem algoritmos de validação complexos |
-| 5 | **Boleto Bancário** | Médio | Requer implementar e testar os formatos e dígitos verificadores específicos |
-| 6 | **Processo Judicial (CNJ)** | Alto | Exige implementar e validar cuidadosamente o módulo 97 |
-| 7 | **Documentos adicionais** | Baixo | Menor prioridade de uso no dia a dia |
+| 5 | **Processo Judicial (CNJ)** | Alto | Exige implementar e validar cuidadosamente o módulo 97 |
+| 6 | **Documentos adicionais** | Baixo | Menor prioridade de uso no dia a dia |
 
 ## Licença
 

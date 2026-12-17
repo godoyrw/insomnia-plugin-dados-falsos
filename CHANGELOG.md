@@ -11,6 +11,7 @@ e este projeto segue Semantic Versioning.
 - Runner de terminal interativo e direto para executar template tags, informar argumentos e simular variáveis de Environment.
 - Opções para gerar números de cartão com Luhn inválido e validades vencidas em cenários de teste negativo.
 - Campos de mês e ano da validade e nome do titular no objeto `cartaoCompleto`.
+- Tags `linhaDigitavel`, `codigoBarrasBoleto` e `boletoCompleto`, com validação de DVs módulo 10/11 e formatos correlacionados. Os boletos são sintéticos e não pagáveis.
 
 ### Changed
 - As tags `cvv` e `cartaoCompleto` aceitam uma bandeira opcional para gerar valores coerentes.
