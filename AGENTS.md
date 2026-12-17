@@ -1,6 +1,6 @@
 # PROJETO: insomnia-plugin-dados-falsos
 
-**VERSÃO:** v3.2.1
+**VERSÃO:** v3.3.0
 **OBJETIVO:** Plugin Insomnia para gerar dados falsos realistas em português brasileiro com 121 template tags, cobrindo identidade, documentos, saúde, veicular, contato, endereço, empresa, RH, financeiro, e-commerce, geolocalização, educação, cartões e boletos bancários sintéticos.
 
 ---
