@@ -54,6 +54,8 @@ export function genUlid(): string {
  *
  * @param {InsomniaContext} [context] - Contexto do Insomnia
  * @returns {string} Chave de idempotência (UUID)
+ * @example
+ * genIdempotencyKey() // "550e8400-e29b-41d4-a716-446655440000"
  */
 export function genIdempotencyKey(context?: InsomniaContext): string {
   return genUuid(context);

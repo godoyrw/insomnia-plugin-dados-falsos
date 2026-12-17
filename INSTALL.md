@@ -78,7 +78,7 @@ Em qualquer campo de requisição use a sintaxe de template tag:
 {% uuid %}
 ```
 
-Veja o `README.md` para a lista completa de 115 tags.
+Veja o `README.md` para a lista completa de 116 tags.
 
 ---
 

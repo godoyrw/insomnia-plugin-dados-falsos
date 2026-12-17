@@ -23,7 +23,7 @@
  *  • EDUCATION_STATUS_LIST
  *  • EDUCATION_PERIOD_LIST
  *
- * @module generators/educacao
+ * @module generators/education
  */
 
 import { pickRandom, getEnvValue, parseList, randInt } from '../utils';
@@ -98,8 +98,10 @@ const COURSES = [
  * Caso EDUCATION_INSTITUTION_LIST esteja configurada,
  * será utilizado um valor da lista personalizada.
  *
- * @param context Contexto do Insomnia.
- * @returns Nome da instituição.
+ * @param {InsomniaContext} [context] - Contexto do Insomnia com lista opcional de instituições.
+ * @returns {string} Nome da instituição.
+ * @example
+ * genEducationInstitution() // "Universidade de São Paulo (USP)"
  */
 export function genEducationInstitution(
   context?: InsomniaContext
@@ -123,8 +125,10 @@ export function genEducationInstitution(
  * Caso EDUCATION_COURSE_LIST esteja configurada,
  * será utilizado um valor da lista personalizada.
  *
- * @param context Contexto do Insomnia.
- * @returns Nome do curso.
+ * @param {InsomniaContext} [context] - Contexto do Insomnia com lista opcional de cursos.
+ * @returns {string} Nome do curso.
+ * @example
+ * genEducationCourse() // "Análise e Desenvolvimento de Sistemas"
  */
 export function genEducationCourse(
   context?: InsomniaContext
@@ -173,30 +177,51 @@ export interface EducationData {
 /**
  * Obtém uma lista personalizada das variáveis de ambiente.
  *
- * @param context Contexto do Insomnia.
- * @param key Nome da variável.
- * @returns Lista de valores ou lista vazia.
+ * @param {InsomniaContext | undefined} context - Contexto do Insomnia.
+ * @param {string} key - Nome da variável de ambiente.
+ * @returns {string[]} Lista personalizada ou array vazio.
  */
 function fromEnv(context: InsomniaContext | undefined, key: string): string[] {
   const list = getEnvValue(context, key);
   return list?.trim() ? parseList(list) : [];
 }
 
-/** Gera um nível de formação. */
+/**
+ * Gera um nível de formação ou seleciona um valor de EDUCATION_LEVEL_LIST.
+ *
+ * @param {InsomniaContext} [context] - Contexto do Insomnia.
+ * @returns {string} Nível de formação.
+ * @example
+ * genEducationLevel() // "Graduação"
+ */
 export function genEducationLevel(context?: InsomniaContext): string {
   const list = fromEnv(context, 'EDUCATION_LEVEL_LIST');
   if (list.length > 0) return pickRandom(list);
   return pickRandom(LEVELS);
 }
 
-/** Gera um status acadêmico. */
+/**
+ * Gera um status acadêmico ou seleciona um valor de EDUCATION_STATUS_LIST.
+ *
+ * @param {InsomniaContext} [context] - Contexto do Insomnia.
+ * @returns {string} Status acadêmico.
+ * @example
+ * genEducationStatus() // "Cursando"
+ */
 export function genEducationStatus(context?: InsomniaContext): string {
   const list = fromEnv(context, 'EDUCATION_STATUS_LIST');
   if (list.length > 0) return pickRandom(list);
   return pickRandom(STATUS);
 }
 
-/** Gera um período de estudo. */
+/**
+ * Gera um período de estudo ou seleciona um valor de EDUCATION_PERIOD_LIST.
+ *
+ * @param {InsomniaContext} [context] - Contexto do Insomnia.
+ * @returns {string} Período acadêmico.
+ * @example
+ * genEducationPeriod() // "Manhã"
+ */
 export function genEducationPeriod(context?: InsomniaContext): string {
   const list = fromEnv(context, 'EDUCATION_PERIOD_LIST');
   if (list.length > 0) return pickRandom(list);
@@ -205,13 +230,21 @@ export function genEducationPeriod(context?: InsomniaContext): string {
 
 /**
  * Gera um semestre entre 1º e 12º.
+ *
+ * @returns {string} Semestre no formato ordinal seguido de "Semestre".
+ * @example
+ * genEducationSemester() // "3º Semestre"
  */
 export function genEducationSemester(): string {
   return `${randInt(1,12)}º Semestre`;
 }
 
 /**
- * Gera um ano acadêmico aleatório entre 1990 e o ano atual.
+ * Gera um ano acadêmico aleatório entre 2000 e o ano atual.
+ *
+ * @returns {number} Ano acadêmico.
+ * @example
+ * genEducationYear() // 2026
  */
 export function genEducationYear(): number {
   return randInt(2000, new Date().getFullYear());
@@ -220,8 +253,11 @@ export function genEducationYear(): number {
 /**
  * Gera um registro acadêmico completo.
  *
- * @param context Contexto do Insomnia.
- * @returns Objeto contendo todos os dados acadêmicos.
+ * @param {InsomniaContext} [context] - Contexto do Insomnia para listas personalizadas.
+ * @returns {EducationData} Objeto contendo todos os dados acadêmicos.
+ * @example
+ * genEducation()
+ * // { institution: "Universidade de São Paulo (USP)", course: "Direito", ... }
  */
 export function genEducation(context?: InsomniaContext): EducationData {
   return {

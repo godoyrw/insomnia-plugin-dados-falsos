@@ -3,6 +3,12 @@
  * Funções para gerar dados de países
  */
 
+/**
+ * Geração de dados sintéticos de países.
+ *
+ * @module generators/countries
+ */
+
 import { pickRandom } from '../utils';
 import { COUNTRIES, COUNTRY_NAMES } from '../constants/countries';
 

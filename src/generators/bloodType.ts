@@ -1,6 +1,12 @@
 import { pickRandom } from '../utils';
 
 /**
+ * Geração de tipos sanguíneos sintéticos.
+ *
+ * @module generators/bloodType
+ */
+
+/**
  * Tipos sanguíneos válidos conforme sistema ABO e fator Rh
  * @returns {string} Tipo sanguíneo no formato A+, A-, B+, B-, AB+, AB-, O+, O-
  * @example

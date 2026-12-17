@@ -52,6 +52,8 @@ export function genRg(): string {
  *
  * @param {string} value RG a ser validado.
  * @returns {boolean} true se válido.
+ * @example
+ * validarRg(genRg()) // true
  */
 export function validarRg(value: string): boolean {
   const rg = value.replace(/[^\dX]/gi, '').toUpperCase();

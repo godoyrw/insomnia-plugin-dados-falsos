@@ -59,6 +59,7 @@ import { genRg, validarRg } from '../src/generators/rg';
 import { genPassaporte } from '../src/generators/passaporte';
 import { genCtps } from '../src/generators/ctps';
 import { genCin } from '../src/generators/cin';
+import { genNumeroProcesso, validarNumeroProcesso } from '../src/generators/numeroProcesso';
 import { genPIS, validarPis } from '../src/generators/pis';
 import { genTituloEleitor, validarTituloEleitor } from '../src/generators/tituloEleitor';
 
@@ -363,6 +364,25 @@ test('rg: deve possuir dígito verificador válido', () => {
   assert(validarRg(v), `RG inválido: "${v}"`);
 });
 
+test('numeroProcesso: deve gerar formato CNJ e estar registrado', () => {
+  const valor = genNumeroProcesso();
+  assert(/^\d{7}-\d{2}\.\d{4}\.\d\.\d{2}\.\d{4}$/.test(valor), `Formato inválido: "${valor}"`);
+  assert(templateTags.some(tag => tag.name === 'numeroProcesso'), 'Tag numeroProcesso não registrada');
+});
+
+test('numeroProcesso: deve validar módulo 97 e rejeitar formato ou DV inválidos', () => {
+  assert(validarNumeroProcesso('0000001-74.2026.8.26.0001'), 'Número CNJ de referência deveria ser válido');
+  assert(!validarNumeroProcesso('0000001-73.2026.8.26.0001'), 'DV incorreto deveria ser rejeitado');
+  assert(!validarNumeroProcesso('0000001-74-2026-8-26-0001'), 'Formato incorreto deveria ser rejeitado');
+});
+
+test('numeroProcesso: deve gerar números válidos em 1000 iterações', () => {
+  for (let i = 0; i < 1000; i++) {
+    const valor = genNumeroProcesso();
+    assert(validarNumeroProcesso(valor), `Número inválido na iteração ${i}: "${valor}"`);
+  }
+});
+
 test('passaporte: deve seguir o formato sintético e estar registrado', () => {
   const valor = genPassaporte();
   assert(/^[A-Z]{2}\d{6}$/.test(valor), `Formato sintético inválido: "${valor}"`);
@@ -460,9 +480,9 @@ test('semestreAcademico: deve ter formato válido', () => {
   assert(/^\d+º Semestre$/.test(v), `Semestre inválido: "${v}"`);
 });
 
-test('anoAcademico: deve estar entre 1990 e o ano atual', () => {
+test('anoAcademico: deve estar entre 2000 e o ano atual', () => {
   const v = genEducationYear();
-  assert(v >= 1990 && v <= new Date().getFullYear(), `Ano inválido: ${v}`);
+  assert(v >= 2000 && v <= new Date().getFullYear(), `Ano inválido: ${v}`);
 });
 
 test('registroAcademico: deve retornar objeto completo', () => {

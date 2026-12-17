@@ -1,6 +1,12 @@
 import { pickRandom, randInt } from '../utils';
 
 /**
+ * Geração de registros profissionais sintéticos.
+ *
+ * @module generators/professionalRegistration
+ */
+
+/**
  * Tipos de conselhos profissionais suportados
  */
 const CONSELHOS = [

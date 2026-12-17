@@ -1,3 +1,12 @@
+/**
+ * Geração e validação de boletos bancários sintéticos.
+ *
+ * Os dados são estruturais e destinados apenas a testes; não representam
+ * cobranças registradas nem podem ser usados para pagamento.
+ *
+ * @module generators/boleto
+ */
+
 import { randomBytes } from 'node:crypto';
 import { BANKS } from '../constants/banking';
 import { pad, pickRandom, randInt } from '../utils';
@@ -11,6 +20,12 @@ export interface BoletoCompleto {
   linhaDigitavel: string;
 }
 
+/**
+ * Calcula o dígito de um campo da linha digitável pelo módulo 10 bancário.
+ *
+ * @param {string} valor - Dígitos do campo sem o DV.
+ * @returns {number} Dígito verificador entre 0 e 9.
+ */
 function calcularModulo10(valor: string): number {
   let soma = 0;
   let peso = 2;
@@ -24,6 +39,12 @@ function calcularModulo10(valor: string): number {
   return (10 - (soma % 10)) % 10;
 }
 
+/**
+ * Calcula o dígito geral do código de barras pelo módulo 11 bancário.
+ *
+ * @param {string} valor - Código de barras sem o DV geral.
+ * @returns {number} Dígito verificador conforme as regras de boleto.
+ */
 function calcularModulo11(valor: string): number {
   let soma = 0;
   let peso = 2;
@@ -37,6 +58,12 @@ function calcularModulo11(valor: string): number {
   return digito === 0 || digito === 10 || digito === 11 ? 1 : digito;
 }
 
+/**
+ * Gera um fator de vencimento futuro a partir da data de reinício em 2025.
+ *
+ * @returns {string} Fator de vencimento com quatro dígitos.
+ * @throws {RangeError} Quando não há fator futuro representável com quatro dígitos.
+ */
 function gerarFatorVencimento(): string {
   const hoje = new Date();
   const inicioDoDiaUtc = Date.UTC(hoje.getUTCFullYear(), hoje.getUTCMonth(), hoje.getUTCDate());
@@ -52,6 +79,11 @@ function gerarFatorVencimento(): string {
   return pad(randInt(fatorAtual + 1, Math.min(fatorAtual + 365, 9999)), 4);
 }
 
+/**
+ * Gera os 25 dígitos aleatórios do campo livre do boleto sintético.
+ *
+ * @returns {string} Campo livre com 25 dígitos decimais.
+ */
 function gerarCampoLivre(): string {
   const digitos: string[] = [];
 
@@ -70,6 +102,12 @@ function gerarCampoLivre(): string {
   return digitos.join('');
 }
 
+/**
+ * Converte o código de barras em linha digitável e calcula os DVs dos campos.
+ *
+ * @param {string} codigoBarras - Código de barras bancário com 44 dígitos.
+ * @returns {string} Linha digitável formatada com 47 dígitos.
+ */
 function formatarLinhaDigitavel(codigoBarras: string): string {
   const campo1Base = codigoBarras.slice(0, 4) + codigoBarras.slice(19, 24);
   const campo2Base = codigoBarras.slice(24, 34);
@@ -81,6 +119,11 @@ function formatarLinhaDigitavel(codigoBarras: string): string {
   return `${campo1.slice(0, 5)}.${campo1.slice(5)} ${campo2.slice(0, 5)}.${campo2.slice(5)} ${campo3.slice(0, 5)}.${campo3.slice(5)} ${codigoBarras[4]} ${codigoBarras.slice(5, 19)}`;
 }
 
+/**
+ * Gera o código de barras e a linha digitável correlacionados de um boleto.
+ *
+ * @returns {BoletoCompleto} Código de barras e linha digitável do mesmo boleto.
+ */
 function gerarBoleto(): BoletoCompleto {
   const codigoBanco = pickRandom([...BANKS]).code;
   const fatorVencimento = gerarFatorVencimento();
@@ -115,6 +158,8 @@ export function genCodigoBarrasBoleto(): string {
  *
  * @param {string} codigoBarras - Código de barras com 44 dígitos
  * @returns {boolean} true se formato, moeda e DV geral forem válidos
+ * @example
+ * validarCodigoBarrasBoleto(genCodigoBarrasBoleto()) // true
  */
 export function validarCodigoBarrasBoleto(codigoBarras: string): boolean {
   const codigo = codigoBarras.trim();
@@ -143,6 +188,8 @@ export function genLinhaDigitavelBoleto(): string {
  *
  * @param {string} linhaDigitavel - Linha digitável bancária
  * @returns {boolean} true se os formatos e dígitos verificadores forem válidos
+ * @example
+ * validarLinhaDigitavelBoleto(genLinhaDigitavelBoleto()) // true
  */
 export function validarLinhaDigitavelBoleto(linhaDigitavel: string): boolean {
   const entrada = linhaDigitavel.trim();

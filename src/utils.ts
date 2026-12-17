@@ -225,6 +225,8 @@ export function validarEan13(ean: string): boolean {
  *
  * @returns {string[]}
  * Array contendo apenas valores válidos, já normalizados.
+ * @example
+ * parseList('Ana, Bruno\nCarla') // ['Ana', 'Bruno', 'Carla']
  */
 export function parseList(input: string): string[] {
   return input

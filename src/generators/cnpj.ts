@@ -96,6 +96,7 @@ export function validarCnpj(cnpj: string): boolean {
  * - genCnpj(alphanumeric?)          — sem contexto (testes diretos)
  * - genCnpj(context?, alphanumeric?) — com contexto Insomnia
  *
+ * @param {InsomniaContext} [context] - Contexto do Insomnia para consultar CNPJ_LIST.
  * @param {boolean} [alphanumeric=true] - true para alfanumérico 2026, false para numérico.
  * @returns {string} CNPJ válido com 14 caracteres.
  * @example

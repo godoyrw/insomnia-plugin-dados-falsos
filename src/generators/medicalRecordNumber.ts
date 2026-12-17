@@ -1,6 +1,12 @@
 import { pickRandom, randInt } from '../utils';
 
 /**
+ * Geração de números sintéticos de prontuário médico.
+ *
+ * @module generators/medicalRecordNumber
+ */
+
+/**
  * Gera números de prontuário médico fictícios
  * @returns {string} Número de prontuário
  * @example

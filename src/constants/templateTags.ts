@@ -35,6 +35,7 @@ import { genRg } from '../generators/rg';
 import { genPassaporte } from '../generators/passaporte';
 import { genCtps } from '../generators/ctps';
 import { genCin } from '../generators/cin';
+import { genNumeroProcesso } from '../generators/numeroProcesso';
 
 // Importa geradores de contato
 import {
@@ -219,7 +220,7 @@ import {
 } from '../generators/creditCard';
 /**
  * Array de template tags exportado para o Insomnia
- * Contém todas as 115 tags organizadas por categoria
+ * Contém todas as 116 tags organizadas por categoria
  */
 export const templateTags: TemplateTag[] = [
   // ========================================================================
@@ -308,6 +309,13 @@ export const templateTags: TemplateTag[] = [
     description: 'RG válido',
     args: [],
     run: async () => genRg()
+  },
+  {
+    name: 'numeroProcesso',
+    displayName: 'dados-falsos → numeroProcesso',
+    description: 'Número de processo judicial sintético no padrão CNJ com DV módulo 97',
+    args: [],
+    run: async () => genNumeroProcesso()
   },
   {
     name: 'passaporte',

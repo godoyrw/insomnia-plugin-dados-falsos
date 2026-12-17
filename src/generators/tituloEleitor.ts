@@ -15,6 +15,13 @@
 import { randInt } from '../utils';
 
 // Em SP e MG, resto zero resulta em DV 1; resto 10 resulta em DV 0.
+/**
+ * Calcula um dígito verificador do Título de Eleitor considerando a UF.
+ *
+ * @param {number} soma - Soma ponderada dos dígitos da base.
+ * @param {number} uf - Código numérico da UF.
+ * @returns {number} Dígito verificador.
+ */
 function calcularDigitoVerificador(soma: number, uf: number): number {
   const resto = soma % 11;
   if (resto === 10) return 0;

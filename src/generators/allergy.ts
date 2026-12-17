@@ -1,6 +1,12 @@
 import { pickRandom } from '../utils';
 
 /**
+ * Geração de descrições de alergias sintéticas.
+ *
+ * @module generators/allergy
+ */
+
+/**
  * Gera descrições de alergias fictícias comuns
  * @returns {string} Descrição de alergia
  * @example

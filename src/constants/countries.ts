@@ -1,6 +1,8 @@
 /**
  * Constantes de Países do Mundo
  * Lista de países com código ISO, código de telefone e moeda
+ *
+ * @module constants/countries
  */
 
 export const COUNTRIES = [
@@ -246,4 +248,5 @@ export const COUNTRIES = [
   { name: 'Zimbábue', code: 'ZW', phoneCode: '+263', currency: 'ZWL' },
 ];
 
+/** Nomes dos países disponíveis em COUNTRIES. */
 export const COUNTRY_NAMES = COUNTRIES.map(c => c.name);

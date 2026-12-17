@@ -16,9 +16,10 @@
 │   │   ├── enums.ts                 # Status, planos, tipos, emojis
 │   │   ├── countries.ts             # Países, códigos ISO, telefones, moedas
 │   │   ├── http.ts                  # Status HTTP e valores comuns de headers
-│   │   └── templateTags.ts          # Definição das 115 template tags
+│   │   └── templateTags.ts          # Definição das 116 template tags
 │   └── generators/
 │       ├── identity.ts              # Nomes e dados demográficos
+│       ├── numeroProcesso.ts        # Processo judicial CNJ e DV módulo 97
 │       ├── cpf.ts                   # CPF — geração, validação, CPF_LIST
 │       ├── cnpj.ts                  # CNPJ — geração, validação, CNPJ_LIST (2026)
 │       ├── cnh.ts                   # CNH — geração e validação
@@ -51,7 +52,7 @@
 │       ├── education.ts             # Dados acadêmicos (instituição, curso, nível, status)
 │       └── creditCard.ts            # Cartões sintéticos, testes negativos e titular
 ├── test/
-│   ├── generators.test.ts           # Suite de 207 testes (100%)
+│   ├── generators.test.ts           # Suite de 210 testes (100%)
 │   ├── stress.test.ts               # Teste de stress dos geradores
 │   ├── terminal.ts                  # Runner interativo/direto das template tags
 │   └── server/
@@ -93,7 +94,7 @@
 ```bash
 npm install    # instala devDependencies (typescript, tsx, @types/node)
 npm run build  # compila para dist/
-npm test       # executa 207 testes de geradores e 6 testes HTTP locais
+npm test       # executa 210 testes de geradores e 6 testes HTTP locais
 ```
 
 ## Comandos disponíveis
@@ -110,7 +111,7 @@ npm test       # executa 207 testes de geradores e 6 testes HTTP locais
 | `npm run test:stress` | 100 execuções consecutivas para detectar flakiness |
 | `npm run clean` | Remove `dist/` e arquivos compilados |
 
-O endpoint único `POST /test-tags` verifica se o body contém as 115 tags,
+O endpoint único `POST /test-tags` verifica se o body contém as 116 tags,
 valores não vazios e objetos JSON válidos para as tags que os retornam. Ele
 retorna o relatório de validação e os valores recebidos em `values`. Ele escuta
 somente em `127.0.0.1`; no Insomnia, use o body em modo Text/Raw e mantenha

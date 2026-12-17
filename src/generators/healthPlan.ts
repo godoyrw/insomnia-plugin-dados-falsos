@@ -1,6 +1,12 @@
 import { pickRandom } from '../utils';
 
 /**
+ * Geração de nomes sintéticos de planos de saúde.
+ *
+ * @module generators/healthPlan
+ */
+
+/**
  * Gera nomes de planos de saúde fictícios
  * @returns {string} Nome de plano de saúde
  * @example

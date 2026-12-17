@@ -1,7 +1,7 @@
 # PROJETO: insomnia-plugin-dados-falsos
 
 **VERSÃO:** v3.2.1
-**OBJETIVO:** Plugin Insomnia para gerar dados falsos realistas em português brasileiro com 115 template tags, cobrindo identidade, documentos, saúde, veicular, contato, endereço, empresa, financeiro, e-commerce, geolocalização, educação, cartões e boletos bancários sintéticos.
+**OBJETIVO:** Plugin Insomnia para gerar dados falsos realistas em português brasileiro com 116 template tags, cobrindo identidade, documentos, saúde, veicular, contato, endereço, empresa, financeiro, e-commerce, geolocalização, educação, cartões e boletos bancários sintéticos.
 
 ---
 
@@ -10,7 +10,7 @@
 - **Linguagem**: TypeScript 5.0+
 - **Runtime**: Node.js 18+
 - **Build**: `npx tsc` (TypeScript Compiler)
-- **Testes**: 207 testes de geradores em `test/generators.test.ts`; 6 testes HTTP com `node:test` em `test/server/`
+- **Testes**: 210 testes de geradores em `test/generators.test.ts`; 6 testes HTTP com `node:test` em `test/server/`
 - **CI**: GitHub Actions executando `npm test` (`.github/workflows/test.yml`)
 - **Gerenciador**: npm 10+
 - **Dependências de produção**: zero
@@ -37,9 +37,10 @@
 │   │   ├── enums.ts                 # Planos, status, tipos de frete, emojis, etc.
 │   │   ├── countries.ts             # Países com código ISO, DDI, moeda
 │   │   ├── http.ts                  # Status HTTP e valores comuns de headers
-│   │   └── templateTags.ts          # Definição das 115 template tags
+│   │   └── templateTags.ts          # Definição das 116 template tags
 │   └── generators/
 │       ├── identity.ts              # Nomes, username, gênero, data de nascimento
+│       ├── numeroProcesso.ts        # Processo judicial CNJ e validarNumeroProcesso
 │       ├── cpf.ts                   # CPF — geração, validarCpf, genCpf(context) + CPF_LIST
 │       ├── cnpj.ts                  # CNPJ — geração, validarCnpj, genCnpj(context) + CNPJ_LIST
 │       ├── cnh.ts                   # CNH — genCnh, validarCnh
@@ -77,7 +78,7 @@
 │       ├── education.ts             # Instituição, curso e dados acadêmicos
 │       └── creditCard.ts            # Cartões sintéticos, testes negativos, validade e titular
 ├── test/
-│   ├── generators.test.ts           # Suite de 207 testes (100%)
+│   ├── generators.test.ts           # Suite de 210 testes (100%)
 │   ├── stress.test.ts               # Teste de stress dos geradores
 │   ├── terminal.ts                  # Runner interativo/direto das template tags
 │   └── server/
@@ -217,7 +218,7 @@ As listas de documentos, contato, UUID e placa usam espaço como separador. As l
 
 - **Execução**: `npm test` (compila com `tsc` e roda com `node`)
 - **CI**: `npm test` (consistência, compilação dos testes e execução no Node.js)
-- **Cobertura atual**: 207 testes, 100% de aprovação
+- **Cobertura atual**: 210 testes, 100% de aprovação
 - **Padrão**:
 
 ```typescript
@@ -248,7 +249,7 @@ test('minhaTag: deve ser válido em 1000 iterações', () => {
 | `npm install` | Instala devDependencies |
 | `npm run build` | Compila TypeScript para `dist/` |
 | `npm run dev` | Watch mode — recompila ao salvar |
-| `npm test` | Executa 207 testes dos geradores e 6 testes HTTP locais |
+| `npm test` | Executa 210 testes dos geradores e 6 testes HTTP locais |
 | `npm run test:terminal` | Executa e valida tags manualmente no terminal |
 | `npm run test:server` | Executa os testes HTTP do endpoint local |
 | `npm run test:server:serve` | Inicia o endpoint local em `127.0.0.1:3000` |
@@ -268,6 +269,7 @@ test('minhaTag: deve ser válido em 1000 iterações', () => {
 - **RG**: dígito verificador pelo algoritmo SSP-SP.
 - **PIS/PASEP**: DV pelo algoritmo da Caixa Econômica Federal (módulo 11).
 - **CNS**: gerado derivado de PIS válido, algoritmo do Ministério da Saúde.
+- **Número de processo CNJ**: formato `NNNNNNN-DD.AAAA.J.TR.OOOO`; `DD = 98 - (concat(NNNNNNN, AAAA, J, TR, OOOO, "00") mod 97)`.
 - **Cartões sintéticos**: Visa evita prefixos Elo compartilhados; Mastercard contempla as séries 51–55 e 2221–2720.
 - **EAN-13**: dígito verificador GS1.
 - **Boletos bancários**: código de barras com 44 dígitos e DV geral módulo 11; linha digitável com 47 dígitos, três DVs módulo 10 e DV geral. Fator de vencimento reiniciado em 1000 em 22/02/2025. O campo livre é aleatório, portanto os valores são estruturais e não pagáveis.
@@ -378,11 +380,11 @@ Toda alteração deve manter estes arquivos sincronizados:
 
 | Métrica | Valor |
 |---|---|
-| Template Tags | 115 |
-| Generators | 30 |
-| Validadores exportados | 16 |
+| Template Tags | 116 |
+| Generators | 31 |
+| Validadores exportados | 17 |
 | Listas via Environment | 15 |
-| Testes | 207 de geradores + 6 HTTP do endpoint local |
+| Testes | 210 de geradores + 6 HTTP do endpoint local |
 | Taxa de aprovação | 100% |
 | Dependências de produção | 0 |
 | Performance média por gerador | < 0,01 ms |

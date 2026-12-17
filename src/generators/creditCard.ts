@@ -14,8 +14,16 @@
 import { randInt, pickRandom } from '../utils';
 import { genFullName } from './identity';
 
+/** Formatos aceitos para exibir a validade do cartão. */
 export type CardValidityFormat = 'MM/YY' | 'MM/YYYY';
 
+/**
+ * Opções para gerar cenários positivos e negativos de cartão.
+ *
+ * @property {boolean} [luhnInvalido] Gera número com DV Luhn inválido.
+ * @property {boolean} [validadeVencida] Gera cartão com validade passada.
+ * @property {CardValidityFormat} [formatoValidade] Define como a validade é formatada.
+ */
 export interface CartaoCompletoOptions {
   luhnInvalido?: boolean;
   validadeVencida?: boolean;
@@ -200,6 +208,12 @@ export function genValidadeCartao(
   return `${mes}/${anoFormatado}`;
 }
 
+/**
+ * Gera mês e ano de validade futuros ou vencidos para testes negativos.
+ *
+ * @param {boolean} vencida - Quando true, gera validade passada.
+ * @returns {CardValidityParts} Mês e ano da validade.
+ */
 function gerarPartesValidade(vencida: boolean): CardValidityParts {
   const anoAtual = new Date().getFullYear();
   const deslocamentoAno = randInt(1, 5) * (vencida ? -1 : 1);

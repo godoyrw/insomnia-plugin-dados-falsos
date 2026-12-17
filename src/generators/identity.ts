@@ -19,6 +19,13 @@ interface BirthdateParts {
   day: number;
 }
 
+/**
+ * Calcula a idade em anos completos considerando se o aniversário já ocorreu.
+ *
+ * @param {BirthdateParts} birthdate - Partes da data de nascimento.
+ * @param {Date} now - Data usada como referência para o cálculo.
+ * @returns {number} Idade em anos completos.
+ */
 function calculateAge(birthdate: BirthdateParts, now: Date): number {
   const birthdayNotReached =
     now.getMonth() + 1 < birthdate.month ||
@@ -27,6 +34,12 @@ function calculateAge(birthdate: BirthdateParts, now: Date): number {
   return now.getFullYear() - birthdate.year - (birthdayNotReached ? 1 : 0);
 }
 
+/**
+ * Gera uma data de nascimento correspondente a uma idade entre 18 e 70 anos.
+ *
+ * @param {Date} now - Data usada como referência para escolher o ano.
+ * @returns {BirthdateParts} Ano, mês e dia da data gerada.
+ */
 function generateBirthdateParts(now: Date): BirthdateParts {
   const age = randInt(18, 70);
   const month = randInt(1, 12);

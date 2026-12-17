@@ -43,6 +43,8 @@ export function genHttpMethod(): string {
  * Gera um valor comum para Content-Type.
  *
  * @returns {string} Valor de Content-Type
+ * @example
+ * genContentType() // "application/json"
  */
 export function genContentType(): string {
   return pickRandom(CONTENT_TYPES);
@@ -52,6 +54,8 @@ export function genContentType(): string {
  * Gera um valor comum para Accept.
  *
  * @returns {string} Valor de Accept
+ * @example
+ * genAccept() // "application/json"
  */
 export function genAccept(): string {
   return pickRandom(ACCEPT_HEADERS);
@@ -61,6 +65,8 @@ export function genAccept(): string {
  * Gera um valor comum para Accept-Language.
  *
  * @returns {string} Valor de Accept-Language
+ * @example
+ * genAcceptLanguage() // "pt-BR"
  */
 export function genAcceptLanguage(): string {
   return pickRandom(ACCEPT_LANGUAGES);
@@ -70,6 +76,8 @@ export function genAcceptLanguage(): string {
  * Gera um valor comum para Cache-Control.
  *
  * @returns {string} Valor de Cache-Control
+ * @example
+ * genCacheControl() // "no-cache"
  */
 export function genCacheControl(): string {
   return pickRandom(CACHE_CONTROLS);
@@ -79,6 +87,8 @@ export function genCacheControl(): string {
  * Gera um User-Agent representativo de navegador ou cliente HTTP.
  *
  * @returns {string} User-Agent
+ * @example
+ * genUserAgent() // "curl/8.16.0"
  */
 export function genUserAgent(): string {
   return pickRandom(USER_AGENTS);
@@ -103,6 +113,8 @@ export function genAuthorizationBearer(): string {
  *
  * @param {InsomniaContext} [context] - Contexto do Insomnia
  * @returns {string} ID de correlação UUID v4
+ * @example
+ * genCorrelationId() // "550e8400-e29b-41d4-a716-446655440000"
  */
 export function genCorrelationId(context?: InsomniaContext): string {
   return genUuid(context);
@@ -114,6 +126,8 @@ export function genCorrelationId(context?: InsomniaContext): string {
  *
  * @param {InsomniaContext} [context] - Contexto do Insomnia
  * @returns {string} Chave de idempotência UUID v4
+ * @example
+ * genHttpIdempotencyKey() // "550e8400-e29b-41d4-a716-446655440000"
  */
 export function genHttpIdempotencyKey(context?: InsomniaContext): string {
   return genIdempotencyKey(context);
