@@ -1258,6 +1258,12 @@ test('genNumeroCartao: American Express deve ter 15 dígitos', () => {
   assert(validarCartao(numero), `Número Amex inválido: "${numero}"`);
 });
 
+test('genNumeroCartao: deve permitir gerar Luhn inválido para testes negativos', () => {
+  const numero = genNumeroCartao('Visa', true);
+  assert(/^4\d{15}$/.test(numero), `Formato Visa inválido: "${numero}"`);
+  assert(!validarCartao(numero), `Número deveria ser inválido por Luhn: "${numero}"`);
+});
+
 test('genBandeiraCartao: deve retornar uma bandeira conhecida', () => {
   const bandeiras = ['Visa', 'Mastercard', 'Elo', 'Hipercard', 'American Express'];
   const b = genBandeiraCartao();
@@ -1285,12 +1291,47 @@ test('genValidadeCartao: deve ter formato MM/YY com ano futuro', () => {
   assert(ano > anoAtual, `Ano deveria ser futuro: ${ano}`);
 });
 
+test('genValidadeCartao: deve suportar o formato MM/YYYY', () => {
+  const validade = genValidadeCartao('MM/YYYY');
+  assert(/^\d{2}\/\d{4}$/.test(validade), `Formato inválido: "${validade}"`);
+
+  const [mes, ano] = validade.split('/').map(Number);
+  assert(mes >= 1 && mes <= 12, `Mês inválido: ${mes}`);
+  assert(ano > new Date().getFullYear(), `Ano deveria ser futuro: ${ano}`);
+});
+
+test('genValidadeCartao: deve gerar validade vencida para testes negativos', () => {
+  const validade = genValidadeCartao('MM/YYYY', true);
+  const [mes, ano] = validade.split('/').map(Number);
+
+  assert(mes >= 1 && mes <= 12, `Mês inválido: ${mes}`);
+  assert(ano < new Date().getFullYear(), `Ano deveria estar vencido: ${ano}`);
+});
+
 test('genCartaoCompleto: deve retornar objeto coerente e válido', () => {
   const cartao = genCartaoCompleto();
   assert(validarCartao(cartao.numero), `Número inválido no objeto: "${cartao.numero}"`);
   assert(typeof cartao.bandeira === 'string' && cartao.bandeira.length > 0, `Bandeira ausente ou inválida: "${cartao.bandeira}"`);
   assert(/^\d{3,4}$/.test(cartao.cvv), `CVV inválido no objeto: "${cartao.cvv}"`);
   assert(/^\d{2}\/\d{2}$/.test(cartao.validade), `Validade inválida no objeto: "${cartao.validade}"`);
+  assert(cartao.titular.trim().length > 0, `Titular ausente: "${cartao.titular}"`);
+  assert(/^\d{2}$/.test(cartao.mesValidade), `Mês separado inválido: "${cartao.mesValidade}"`);
+  assert(/^\d{4}$/.test(cartao.anoValidade), `Ano separado inválido: "${cartao.anoValidade}"`);
+  assert(cartao.validade === `${cartao.mesValidade}/${cartao.anoValidade.slice(-2)}`, 'Validade não corresponde aos campos separados');
+});
+
+test('genCartaoCompleto: deve permitir combinar Luhn inválido e validade vencida', () => {
+  const cartao = genCartaoCompleto('Visa', {
+    luhnInvalido: true,
+    validadeVencida: true,
+    formatoValidade: 'MM/YYYY'
+  });
+
+  assert(!validarCartao(cartao.numero), `Número deveria ser inválido por Luhn: "${cartao.numero}"`);
+  assert(/^\d{2}\/\d{4}$/.test(cartao.validade), `Formato inválido: "${cartao.validade}"`);
+  assert(cartao.validade === `${cartao.mesValidade}/${cartao.anoValidade}`, 'Validade não corresponde aos campos separados');
+  assert(Number(cartao.anoValidade) < new Date().getFullYear(), `Ano deveria estar vencido: ${cartao.anoValidade}`);
+  assert(cartao.titular.trim().length > 0, `Titular ausente: "${cartao.titular}"`);
 });
 
 test('genCartaoCompleto: deve manter coerência com American Express', () => {

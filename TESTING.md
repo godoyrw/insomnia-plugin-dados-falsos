@@ -6,7 +6,7 @@ Documentação completa sobre os testes de qualidade do plugin Dados Falsos.
 
 O projeto inclui uma suite de testes de qualidade que valida todos os geradores de dados. Os testes garantem que os dados gerados seguem os padrões brasileiros e formatos esperados.
 
-A suite cobre as 108 template tags do plugin com 186 testes organizados por categoria, cobrindo validação de formato, regras de negócio e cenários de stress para os geradores.
+A suite cobre as 108 template tags do plugin com 190 testes organizados por categoria, cobrindo validação de formato, regras de negócio e cenários de stress para os geradores.
 
 | Categoria | Escopo |
 |-----------|--------|
@@ -27,7 +27,7 @@ A suite cobre as 108 template tags do plugin com 186 testes organizados por cate
 | Título de Eleitor | Título com validação oficial |
 | Bancário | Agência, conta, bancos, tipos de conta e chaves Pix |
 | Veicular | Placas antigas e Mercosul |
-| Cartão de Crédito | Número, bandeira, CVV e validade |
+| Cartão de Crédito | Número, bandeira, CVV, validade, testes negativos e dados do titular |
 | HTTP e APIs | Status, método, valores individuais de headers, Bearer token e IDs de correlação/idempotência |
 
 ## Executando os Testes
@@ -67,7 +67,7 @@ Após executar o gerador, o runner usa o validador semântico existente quando d
 
 ## Estrutura dos Testes
 
-Os testes estão em `test/generators.test.ts` e cobrem as 108 template tags com 186 testes de validação.
+Os testes estão em `test/generators.test.ts` e cobrem as 108 template tags com 190 testes de validação.
 
 ### Categorias de Testes
 
@@ -99,8 +99,8 @@ Os testes estão em `test/generators.test.ts` e cobrem as 108 template tags com 
 ──────────────────────────────────────────────────
   Resultados
 ──────────────────────────────────────────────────
-  Total   186 testes
-  Passou  186
+  Total   190 testes
+  Passou  190
   Score   100%
 ──────────────────────────────────────────────────
 ```
@@ -161,8 +161,8 @@ Os testes estão em `test/generators.test.ts` e cobrem as 108 template tags com 
 - placaAntiga: formato AAA9999 (1), letras e dígitos (1)
 - placaMercosul: formato AAA9A99 (1), letra na 5ª posição (1)
 
-**Cartão de Crédito (10 testes)**
-- numeroCartao (3), bandeiraCartao (1), cvv (2), validadeCartao (1), cartaoCompleto (2), validarCartao (1)
+**Cartão de Crédito (14 testes)**
+- numeroCartao (4), bandeiraCartao (1), cvv (2), validadeCartao (3), cartaoCompleto (3), validarCartao (1)
 
 **HTTP e APIs (10 testes)**
 - statusHttp (1), metodoHttp (1), contentType (1), accept (1), acceptLanguage (1)

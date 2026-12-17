@@ -1093,7 +1093,7 @@ export const templateTags: TemplateTag[] = [
   {
     name: 'numeroCartao',
     displayName: 'dados-falsos → numeroCartao',
-    description: 'Número de cartão de crédito válido (Luhn)',
+    description: 'Número sintético de cartão; permite gerar Luhn inválido para testes negativos',
     args: [
       {
         displayName: 'Bandeira',
@@ -1107,9 +1107,21 @@ export const templateTags: TemplateTag[] = [
           { displayName: 'American Express', value: 'American Express' }
         ],
         defaultValue: ''
+      },
+      {
+        displayName: 'Validação de Luhn',
+        type: 'enum',
+        options: [
+          { displayName: 'Válido (padrão)', value: 'valid' },
+          { displayName: 'Inválido (teste negativo)', value: 'invalid' }
+        ],
+        defaultValue: 'valid'
       }
     ],
-    run: async (_context, bandeira) => genNumeroCartao(typeof bandeira === 'string' ? bandeira : undefined)
+    run: async (_context, bandeira, luhnMode) => genNumeroCartao(
+      typeof bandeira === 'string' ? bandeira : undefined,
+      luhnMode === 'invalid'
+    )
   },
   {
     name: 'bandeiraCartao',
@@ -1142,14 +1154,36 @@ export const templateTags: TemplateTag[] = [
   {
     name: 'validadeCartao',
     displayName: 'dados-falsos → validadeCartao',
-    description: 'Validade do cartão (MM/YY)',
-    args: [],
-    run: async () => genValidadeCartao()
+    description: 'Validade futura ou vencida, nos formatos MM/YY ou MM/YYYY',
+    args: [
+      {
+        displayName: 'Formato',
+        type: 'enum',
+        options: [
+          { displayName: 'MM/YY (padrão)', value: 'MM/YY' },
+          { displayName: 'MM/YYYY', value: 'MM/YYYY' }
+        ],
+        defaultValue: 'MM/YY'
+      },
+      {
+        displayName: 'Situação',
+        type: 'enum',
+        options: [
+          { displayName: 'Futura (padrão)', value: 'future' },
+          { displayName: 'Vencida (teste negativo)', value: 'expired' }
+        ],
+        defaultValue: 'future'
+      }
+    ],
+    run: async (_context, formato, situacao) => genValidadeCartao(
+      formato === 'MM/YYYY' ? 'MM/YYYY' : 'MM/YY',
+      situacao === 'expired'
+    )
   },
   {
     name: 'cartaoCompleto',
     displayName: 'dados-falsos → cartaoCompleto',
-    description: 'Dados completos do cartão de crédito',
+    description: 'Cartão sintético com titular e validade detalhada; permite cenários negativos',
     args: [
       {
         displayName: 'Bandeira',
@@ -1163,10 +1197,44 @@ export const templateTags: TemplateTag[] = [
           { displayName: 'American Express', value: 'American Express' }
         ],
         defaultValue: ''
+      },
+      {
+        displayName: 'Validação de Luhn',
+        type: 'enum',
+        options: [
+          { displayName: 'Válido (padrão)', value: 'valid' },
+          { displayName: 'Inválido (teste negativo)', value: 'invalid' }
+        ],
+        defaultValue: 'valid'
+      },
+      {
+        displayName: 'Situação da validade',
+        type: 'enum',
+        options: [
+          { displayName: 'Futura (padrão)', value: 'future' },
+          { displayName: 'Vencida (teste negativo)', value: 'expired' }
+        ],
+        defaultValue: 'future'
+      },
+      {
+        displayName: 'Formato da validade',
+        type: 'enum',
+        options: [
+          { displayName: 'MM/YY (padrão)', value: 'MM/YY' },
+          { displayName: 'MM/YYYY', value: 'MM/YYYY' }
+        ],
+        defaultValue: 'MM/YY'
       }
     ],
-    run: async (_context, bandeira) => JSON.stringify(
-      genCartaoCompleto(typeof bandeira === 'string' ? bandeira : undefined)
+    run: async (_context, bandeira, luhnMode, validadeStatus, formato) => JSON.stringify(
+      genCartaoCompleto(
+        typeof bandeira === 'string' ? bandeira : undefined,
+        {
+          luhnInvalido: luhnMode === 'invalid',
+          validadeVencida: validadeStatus === 'expired',
+          formatoValidade: formato === 'MM/YYYY' ? 'MM/YYYY' : 'MM/YY'
+        }
+      )
     )
   },
 ];
