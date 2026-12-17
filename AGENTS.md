@@ -1,6 +1,10 @@
 # PROJETO: insomnia-plugin-dados-falsos
 
-**VERSÃO:** v3.1.3
+<<<<<<< HEAD
+**VERSÃO:** v3.1.5
+=======
+**VERSÃO:** v3.1.5Late
+>>>>>>> origin/feat/credit-card
 **OBJETIVO:** Plugin Insomnia para gerar dados falsos realistas em português brasileiro com 108 template tags, cobrindo identidade, documentos, saúde, veicular, contato, endereço, empresa, financeiro, e-commerce, geolocalização, educação, cartão de crédito e mais.
 
 ---
@@ -71,7 +75,8 @@
 │       ├── education.ts             # Instituição, curso e dados acadêmicos
 │       └── creditCard.ts            # Cartões de crédito sintéticos (Luhn, bandeira, CVV, validade)
 ├── test/
-│   └── generators.test.ts           # Suite de 185 testes (100%)
+│   ├── generators.test.ts           # Suite de 186 testes (100%)
+│   └── terminal.ts                  # Runner interativo/direto das template tags
 ├── dist/                            # Código compilado (gerado — não versionar)
 ├── .github/
 │   └── workflows/
@@ -202,7 +207,7 @@ As listas de documentos, contato, UUID e placa usam espaço como separador. As l
 
 - **Execução**: `npm test` (compila com `tsc` e roda com `node`)
 - **CI**: `npx tsx test/generators.test.ts` (sem compilação prévia)
-- **Cobertura atual**: 185 testes, 100% de aprovação
+- **Cobertura atual**: 186 testes, 100% de aprovação
 - **Padrão**:
 
 ```typescript
@@ -233,7 +238,8 @@ test('minhaTag: deve ser válido em 1000 iterações', () => {
 | `npm install` | Instala devDependencies |
 | `npm run build` | Compila TypeScript para `dist/` |
 | `npm run dev` | Watch mode — recompila ao salvar |
-| `npm test` | Executa os 185 testes |
+| `npm test` | Executa os 186 testes |
+| `npm run test:terminal` | Executa e valida tags manualmente no terminal |
 | `npm run test:watch` | Recompila testes ao salvar |
 | `npm run test:stress` | 100 execuções consecutivas |
 | `npm run clean` | Remove `dist/` e arquivos compilados |
@@ -359,7 +365,7 @@ Toda alteração deve manter estes arquivos sincronizados:
 | Generators | 28 |
 | Validadores exportados | 14 |
 | Listas via Environment | 15 |
-| Testes | 185 |
+| Testes | 186 |
 | Taxa de aprovação | 100% |
 | Dependências de produção | 0 |
 | Performance média por gerador | < 0,01 ms |

@@ -1122,8 +1122,22 @@ export const templateTags: TemplateTag[] = [
     name: 'cvv',
     displayName: 'dados-falsos → cvv',
     description: 'CVV do cartão de crédito',
-    args: [],
-    run: async () => genCvv()
+    args: [
+      {
+        displayName: 'Bandeira',
+        type: 'enum',
+        options: [
+          { displayName: 'Qualquer (aleatório)', value: '' },
+          { displayName: 'Visa', value: 'Visa' },
+          { displayName: 'Mastercard', value: 'Mastercard' },
+          { displayName: 'Elo', value: 'Elo' },
+          { displayName: 'Hipercard', value: 'Hipercard' },
+          { displayName: 'American Express', value: 'American Express' }
+        ],
+        defaultValue: ''
+      }
+    ],
+    run: async (_context, bandeira) => genCvv(typeof bandeira === 'string' ? bandeira : undefined)
   },
   {
     name: 'validadeCartao',
@@ -1136,7 +1150,23 @@ export const templateTags: TemplateTag[] = [
     name: 'cartaoCompleto',
     displayName: 'dados-falsos → cartaoCompleto',
     description: 'Dados completos do cartão de crédito',
-    args: [],
-    run: async () => JSON.stringify(genCartaoCompleto())
+    args: [
+      {
+        displayName: 'Bandeira',
+        type: 'enum',
+        options: [
+          { displayName: 'Qualquer (aleatório)', value: '' },
+          { displayName: 'Visa', value: 'Visa' },
+          { displayName: 'Mastercard', value: 'Mastercard' },
+          { displayName: 'Elo', value: 'Elo' },
+          { displayName: 'Hipercard', value: 'Hipercard' },
+          { displayName: 'American Express', value: 'American Express' }
+        ],
+        defaultValue: ''
+      }
+    ],
+    run: async (_context, bandeira) => JSON.stringify(
+      genCartaoCompleto(typeof bandeira === 'string' ? bandeira : undefined)
+    )
   },
 ];
