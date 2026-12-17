@@ -70,7 +70,18 @@ import { genEmail, genEmailExample, genPhone, genCellphone, genWhatsapp } from '
 import { genCep, genStreet, genAddressNumber, genComplement, genAddress, genNeighborhood, genCity, genStateUf, genTimezone } from '../src/generators/address';
 
 // Empresa e trabalho
-import { genCompanyName, genCompanyFantasyName, genCorporateEmail, genPosition, genDepartment } from '../src/generators/company';
+import {
+  genCompanyName,
+  genCompanyFantasyName,
+  genCorporateEmail,
+  genPosition,
+  genDepartment,
+  genSalary,
+  genWorkHours,
+  genContractType,
+  genEmployeeId,
+  genAdmissionDate
+} from '../src/generators/company';
 
 // Financeiro
 import { genCurrency, genAmount, genPaymentPlan, genPaymentStatus, genCoupon } from '../src/generators/financial';
@@ -692,8 +703,8 @@ test('timezone: deve ser uma timezone IANA válida', () => {
 // EMPRESA
 // ============================================================================
 /**
- * Testes de representação e organização empresarial.
- * Cobre razão social, nome fantasia, e-mail corporativo, cargo e departamento.
+ * Testes de representação empresarial e dados sintéticos de RH.
+ * Cobre dados da empresa, cargo, departamento, remuneração e vínculo de trabalho.
  */
 
 test('razaoSocial: deve ter pelo menos 3 caracteres', () => {
@@ -730,6 +741,39 @@ test('cargo: deve ter pelo menos 2 caracteres', () => {
 test('departamento: deve ter pelo menos 2 caracteres', () => {
   const v = genDepartment();
   assert(v.length >= 2, `Departamento muito curto: "${v}"`);
+});
+
+test('salario: deve ser um valor mensal sintético dentro da faixa definida', () => {
+  const v = genSalary();
+  assert(v >= 1500 && v <= 30000, `Salário fora da faixa: ${v}`);
+  assert(Math.abs(v * 100 - Math.round(v * 100)) < 1e-8, `Salário deve ter no máximo duas casas decimais: ${v}`);
+});
+
+test('cargaHoraria: deve ser uma carga semanal comum', () => {
+  assert([20, 30, 36, 40, 44].includes(genWorkHours()));
+});
+
+test('tipoContrato: deve retornar uma modalidade sintética conhecida', () => {
+  assert(['CLT', 'PJ', 'Estágio', 'Temporário', 'Aprendiz', 'Autônomo'].includes(genContractType()));
+});
+
+test('matriculaFuncional: deve seguir o formato sintético MAT-000000', () => {
+  assert(/^MAT-\d{6}$/.test(genEmployeeId()));
+});
+
+test('dataAdmissao: deve ser ISO e não estar no futuro', () => {
+  const value = genAdmissionDate();
+  assert(/^\d{4}-\d{2}-\d{2}$/.test(value), `Formato inválido: "${value}"`);
+  const parsed = new Date(`${value}T00:00:00Z`);
+  assert(Number.isFinite(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value, `Data inválida: "${value}"`);
+  assert(value <= new Date().toISOString().slice(0, 10), `Data futura: "${value}"`);
+});
+
+test('dados RH: as cinco tags devem estar registradas no catálogo', () => {
+  const names = ['salario', 'cargaHoraria', 'tipoContrato', 'matriculaFuncional', 'dataAdmissao'];
+  for (const name of names) {
+    assert(templateTags.some(tag => tag.name === name), `Tag não registrada: "${name}"`);
+  }
 });
 
 // ============================================================================

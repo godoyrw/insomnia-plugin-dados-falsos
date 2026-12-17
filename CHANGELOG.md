@@ -7,6 +7,9 @@ e este projeto segue Semantic Versioning.
 
 ## [Unreleased]
 
+### Added
+- Tags de RH sintéticas: `salario`, `cargaHoraria`, `tipoContrato`, `matriculaFuncional` e `dataAdmissao`.
+
 ### Fixed
 - Geração Visa evita prefixos Elo; Mastercard também usa a série 2 (2221–2720).
 - Exemplos do README foram alinhados aos argumentos e valores realmente gerados, e a geração de CNS foi distinguida da validação de CNS provisório.
