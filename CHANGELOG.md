@@ -7,6 +7,16 @@ e este projeto segue Semantic Versioning.
 
 ## [Unreleased]
 
+### Fixed
+- Geração Visa evita prefixos Elo; Mastercard também usa a série 2 (2221–2720).
+- Exemplos do README foram alinhados aos argumentos e valores realmente gerados, e a geração de CNS foi distinguida da validação de CNS provisório.
+- Workflow de testes agora também dispara em pushes para `production`.
+
+### Changed
+- Instruções de instalação, comandos de CI e contadores da documentação foram sincronizados.
+
+## [3.1.6] - 2026-12-17
+
 ### Added
 - Runner de terminal interativo e direto para executar template tags, informar argumentos e simular variáveis de Environment.
 - Opções para gerar números de cartão com Luhn inválido e validades vencidas em cenários de teste negativo.
@@ -19,14 +29,6 @@ e este projeto segue Semantic Versioning.
 - A tag `cnpj` permite selecionar o formato numérico tradicional, mantendo o alfanumérico 2026 como padrão.
 - Os domínios aleatórios de `email` e `emailCorporativo` usam `.invalid`; telefones, celulares e WhatsApp sorteiam DDDs atribuídos pela Anatel.
 - Documentação sincronizada com o catálogo, os testes e o roadmap de funcionalidades pendentes.
-
-### Deprecated
-
-### Removed
-
-### Fixed
-
-### Security
 
 ## [3.1.5] - 2026-12-16
 ### Changed

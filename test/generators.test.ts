@@ -1333,10 +1333,35 @@ test('genNumeroCartao: deve gerar número válido pelo algoritmo de Luhn', () =>
   assert(validarCartao(numero), `Número inválido: "${numero}"`);
 });
 
-test('genNumeroCartao: Visa deve começar com 4 e ter 16 dígitos', () => {
-  const numero = genNumeroCartao('Visa');
-  assert(/^4\d{15}$/.test(numero), `Formato Visa inválido: "${numero}"`);
-  assert(validarCartao(numero), `Número Visa inválido: "${numero}"`);
+test('genNumeroCartao: Visa deve evitar prefixos Elo em 20000 iterações', () => {
+  const eloVisaPrefixes = ['4011', '4312', '4389', '4514', '4573'];
+
+  for (let i = 0; i < 20000; i++) {
+    const numero = genNumeroCartao('Visa');
+    assert(/^4\d{15}$/.test(numero), `Formato Visa inválido na iteração ${i}: "${numero}"`);
+    assert(validarCartao(numero), `Número Visa inválido na iteração ${i}: "${numero}"`);
+    assert(
+      !eloVisaPrefixes.some((prefix) => numero.startsWith(prefix)),
+      `Prefixo Visa também atribuído ao Elo na iteração ${i}: "${numero}"`
+    );
+  }
+});
+
+test('genNumeroCartao: Mastercard deve incluir a série 2 (2221–2720)', () => {
+  let encontrouSerie2 = false;
+
+  for (let i = 0; i < 1000; i++) {
+    const numero = genNumeroCartao('Mastercard');
+    const prefixo = Number(numero.slice(0, 4));
+    const serieTradicional = /^5[1-5]\d{14}$/.test(numero);
+    const serie2 = /^\d{16}$/.test(numero) && prefixo >= 2221 && prefixo <= 2720;
+
+    assert(serieTradicional || serie2, `Prefixo Mastercard inválido: "${numero}"`);
+    assert(validarCartao(numero), `Número Mastercard inválido: "${numero}"`);
+    encontrouSerie2 ||= serie2;
+  }
+
+  assert(encontrouSerie2, 'Nenhum prefixo Mastercard da série 2 foi gerado');
 });
 
 test('genNumeroCartao: American Express deve ter 15 dígitos', () => {

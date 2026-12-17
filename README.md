@@ -20,7 +20,7 @@
   ![Zero Dependencies](https://img.shields.io/badge/0-Production%20Dependencies-2ea44f)
   ![Official Algorithms](https://img.shields.io/badge/Algorithms-Official-6f42c1)
   ![111 Template Tags](https://img.shields.io/badge/Template%20Tags-111-orange)
-  ![199 Tests](https://img.shields.io/badge/Tests-199%20Passing-success)
+  ![200 Tests](https://img.shields.io/badge/Tests-200%20Passing-success)
   [![Known Vulnerabilities](https://snyk.io/test/github/godoyrw/insomnia-plugin-dados-falsos/badge.svg)](https://snyk.io/test/github/godoyrw/insomnia-plugin-dados-falsos)
   [![Tests](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/test.yml/badge.svg)](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/test.yml)
   [![Release](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/release.yml/badge.svg)](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/release.yml)
@@ -184,7 +184,7 @@ as regras oficiais de validação definidas pelos respectivos órgãos regulador
 
 - **Receita Federal** — CPF (módulo 11), CNPJ numérico e alfanumérico 2026
 - **CONTRAN / DENATRAN** — CNH (dois dígitos verificadores), Placas (antiga e Mercosul)
-- **Ministério da Saúde** — CNS definitivo derivado do PIS, CNS provisório
+- **Ministério da Saúde** — gera CNS definitivo derivado do PIS; o validador também reconhece CNS provisório
 - **Caixa Econômica Federal** — PIS/PASEP (módulo 11, pesos 3-2-9-8-7-6-5-4-3-2)
 - **SSP-SP** — RG com dígito verificador (módulo 11)
 - **GS1** — EAN-13 com dígito verificador
@@ -226,7 +226,7 @@ Todos os geradores da tabela completam em **menos de 0,01 ms em regime aquecido*
 | `{% nomeUsuario %}` | Username nome.sobrenome.num | joao.silva.42 |
 | `{% cpf %}` | CPF com DV real | 52998224725 |
 | `{% cnpj %}` | CNPJ alfanumérico 2026 (padrão) ou formato selecionável | AB12CD34EF5601 |
-| `{% cnpj numerico %}` | CNPJ numérico tradicional | 12345678000195 |
+| `{% cnpj 'numerico' %}` | CNPJ numérico tradicional | 12345678000195 |
 | `{% cnh %}` | CNH com 2 DVs reais | 12345678909 |
 | `{% rg %}` | RG com DV (SSP-SP) | 12345678X |
 | `{% tituloEleitor %}` | Título de Eleitor com DV real | 123456780167 |
@@ -293,6 +293,7 @@ Os boletos são apropriados para validar formato e dígitos verificadores em tes
 | `{% cartaoCompleto American Express %}` | Objeto coerente para uma bandeira específica, com opções para testes negativos | `{...}` |
 
 `numeroCartao` permite selecionar Luhn válido ou inválido. `validadeCartao` permite escolher validade futura ou vencida e o formato `MM/YY` ou `MM/YYYY`. `cartaoCompleto` oferece essas mesmas opções e inclui `titular`, `mesValidade` e `anoValidade`.
+Os números Visa gerados evitam os prefixos Elo compartilhados; Mastercard inclui as séries 51–55 e 2221–2720.
 
 ### Educação
 
@@ -349,9 +350,9 @@ Os boletos são apropriados para validar formato e dígitos verificadores em tes
 | Tag | Descrição | Exemplo |
 |---|---|---|
 | `{% moeda %}` | Moeda | BRL |
-| `{% valor %}` | Valor monetário | 199.90 |
+| `{% valor %}` | Valor monetário | 199.00 |
 | `{% plano %}` | Plano de assinatura | profissional |
-| `{% cupom %}` | Código de desconto | SAVE20 |
+| `{% cupom %}` | Código de desconto | BEMVINDO42 |
 | `{% statusPagamento %}` | Status pagamento | pago |
 
 ### Datas e Tempo
@@ -394,7 +395,7 @@ Os boletos são apropriados para validar formato e dígitos verificadores em tes
 |---|---|---|
 | `{% titulo %}` | Título aleatório | Sistema de Pagamentos |
 | `{% descricao %}` | Descrição curta | Descrição gerada automaticamente |
-| `{% textoLongo %}` | Texto 200–500 chars | Lorem ipsum... |
+| `{% textoLongo %}` | Texto 200–500 chars | O cliente solicitou uma revisao completa do cadastro. Necessario validar todos os documentos enviados. Pendente confirmacao de endereco e telefone. Aguardando resposta do departamento de compliance. Recomenda-se atualizacao das informacoes bancarias. Processo em andamento, sem previsao de conclusao. |
 | `{% emoji %}` | Emoji aleatório | 🚀 |
 | `{% corHex %}` | Cor hexadecimal | #A1B2C3 |
 | `{% booleano %}` | Booleano | true |
@@ -558,7 +559,7 @@ Administração
 │       ├── tituloEleitor.ts         # Título de Eleitor
 │       └── vehicle.ts               # Placas veiculares e listas de placas
 ├── test/
-│   ├── generators.test.ts           # Suite de 199 testes (100%)
+│   ├── generators.test.ts           # Suite de 200 testes (100%)
 │   ├── stress.test.ts               # Teste de stress dos geradores
 │   └── terminal.ts                  # Runner interativo/direto das template tags
 ├── .github/
@@ -568,7 +569,11 @@ Administração
 ├── check_consistency.js             # Valida consistência do pacote e documentação
 ├── assets/
 │   └── images/
-│       └── insomnia-plugin-dados-falsos.jpg
+│       ├── icon.png
+│       ├── insomnia-plugin-dados-falsos.jpg
+│       ├── insomnia-plugin-dados-falsos-run.png
+│       ├── logo.png
+│       └── logo_full.png
 ├── AGENTS.md
 ├── CHANGELOG.md
 ├── package.json

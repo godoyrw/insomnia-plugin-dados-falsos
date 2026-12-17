@@ -11,7 +11,7 @@
 - **Runtime**: Node.js 18+
 - **Build**: `npx tsc` (TypeScript Compiler)
 - **Testes**: Node.js nativo sem framework — assert customizado em `test/generators.test.ts`
-- **CI**: GitHub Actions com `tsx` (`.github/workflows/test.yml`)
+- **CI**: GitHub Actions executando `npm test` (`.github/workflows/test.yml`)
 - **Gerenciador**: npm 10+
 - **Dependências de produção**: zero
 - **devDependencies**: `typescript`, `@types/node`, `tsx`
@@ -74,7 +74,7 @@
 │       ├── education.ts             # Instituição, curso e dados acadêmicos
 │       └── creditCard.ts            # Cartões sintéticos, testes negativos, validade e titular
 ├── test/
-│   ├── generators.test.ts           # Suite de 199 testes (100%)
+│   ├── generators.test.ts           # Suite de 200 testes (100%)
 │   ├── stress.test.ts               # Teste de stress dos geradores
 │   └── terminal.ts                  # Runner interativo/direto das template tags
 ├── dist/                            # Código compilado (gerado — não versionar)
@@ -86,7 +86,11 @@
 ├── AGENTS.md                            # Contexto para agentes de IA (lido automaticamente)
 ├── assets/
 │   └── images/
-│       └── insomnia-plugin-dados-falsos.jpg
+│       ├── icon.png
+│       ├── insomnia-plugin-dados-falsos.jpg
+│       ├── insomnia-plugin-dados-falsos-run.png
+│       ├── logo.png
+│       └── logo_full.png
 ├── tsconfig.json
 ├── package.json
 ├── README.md
@@ -206,8 +210,8 @@ As listas de documentos, contato, UUID e placa usam espaço como separador. As l
 ## 6. TESTES
 
 - **Execução**: `npm test` (compila com `tsc` e roda com `node`)
-- **CI**: `npx tsx test/generators.test.ts` (sem compilação prévia)
-- **Cobertura atual**: 199 testes, 100% de aprovação
+- **CI**: `npm test` (consistência, compilação dos testes e execução no Node.js)
+- **Cobertura atual**: 200 testes, 100% de aprovação
 - **Padrão**:
 
 ```typescript
@@ -238,7 +242,7 @@ test('minhaTag: deve ser válido em 1000 iterações', () => {
 | `npm install` | Instala devDependencies |
 | `npm run build` | Compila TypeScript para `dist/` |
 | `npm run dev` | Watch mode — recompila ao salvar |
-| `npm test` | Executa os 199 testes |
+| `npm test` | Executa os 200 testes |
 | `npm run test:terminal` | Executa e valida tags manualmente no terminal |
 | `npm run test:watch` | Recompila testes ao salvar |
 | `npm run test:stress` | 100 execuções consecutivas |
@@ -256,6 +260,7 @@ test('minhaTag: deve ser válido em 1000 iterações', () => {
 - **RG**: dígito verificador pelo algoritmo SSP-SP.
 - **PIS/PASEP**: DV pelo algoritmo da Caixa Econômica Federal (módulo 11).
 - **CNS**: gerado derivado de PIS válido, algoritmo do Ministério da Saúde.
+- **Cartões sintéticos**: Visa evita prefixos Elo compartilhados; Mastercard contempla as séries 51–55 e 2221–2720.
 - **EAN-13**: dígito verificador GS1.
 - **Boletos bancários**: código de barras com 44 dígitos e DV geral módulo 11; linha digitável com 47 dígitos, três DVs módulo 10 e DV geral. Fator de vencimento reiniciado em 1000 em 22/02/2025. O campo livre é aleatório, portanto os valores são estruturais e não pagáveis.
 - **Placas**: formato antigo `AAA9999` e Mercosul `AAA9A99` — letras sem I, O, Q.
@@ -355,7 +360,7 @@ Toda alteração deve manter estes arquivos sincronizados:
 
 ## 11. CI/CD
 
-- **Push para `main`/PR** → `test.yml`: `npx tsx test/generators.test.ts`
+- **Push para `main`/`production` ou PR** → `test.yml`: `npm test`
   - Falha se `Score   100%` não aparecer no output
 - **Tag `v*`** → `release.yml`: testes, build, publicação npm e criação da release GitHub em sequência
 
@@ -369,7 +374,7 @@ Toda alteração deve manter estes arquivos sincronizados:
 | Generators | 29 |
 | Validadores exportados | 16 |
 | Listas via Environment | 15 |
-| Testes | 199 |
+| Testes | 200 |
 | Taxa de aprovação | 100% |
 | Dependências de produção | 0 |
 | Performance média por gerador | < 0,01 ms |

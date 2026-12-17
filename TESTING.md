@@ -6,7 +6,7 @@ Documentação completa sobre os testes de qualidade do plugin Dados Falsos.
 
 O projeto inclui uma suite de testes de qualidade que valida todos os geradores de dados. Os testes garantem que os dados gerados seguem os padrões brasileiros e formatos esperados.
 
-A suite cobre as 111 template tags do plugin com 199 testes organizados por categoria, cobrindo validação de formato, regras de negócio e cenários de stress para os geradores.
+A suite cobre as 111 template tags do plugin com 200 testes organizados por categoria, cobrindo validação de formato, regras de negócio e cenários de stress para os geradores.
 
 | Categoria | Escopo |
 |-----------|--------|
@@ -68,7 +68,7 @@ Após executar o gerador, o runner usa o validador semântico existente quando d
 
 ## Estrutura dos Testes
 
-Os testes estão em `test/generators.test.ts` e cobrem as 111 template tags com 199 testes de validação.
+Os testes estão em `test/generators.test.ts` e cobrem as 111 template tags com 200 testes de validação.
 
 ### Categorias de Testes
 
@@ -101,8 +101,8 @@ Os testes estão em `test/generators.test.ts` e cobrem as 111 template tags com 
 ──────────────────────────────────────────────────
   Resultados
 ──────────────────────────────────────────────────
-  Total   199 testes
-  Passou  199
+  Total   200 testes
+  Passou  200
   Score   100%
 ──────────────────────────────────────────────────
 ```
@@ -167,7 +167,7 @@ Os testes estão em `test/generators.test.ts` e cobrem as 111 template tags com 
 - placaAntiga: formato AAA9999 (1), letras e dígitos (1)
 - placaMercosul: formato AAA9A99 (1), letra na 5ª posição (1)
 
-**Cartão de Crédito (14 testes)**
+**Cartão de Crédito (15 testes)**
 - numeroCartao (4), bandeiraCartao (1), cvv (2), validadeCartao (3), cartaoCompleto (3), validarCartao (1)
 
 **HTTP e APIs (10 testes)**
@@ -225,10 +225,10 @@ npm run build
 
 ## Integração Contínua
 
-O workflow `.github/workflows/test.yml` executa automaticamente em todo push e pull request:
+O workflow `.github/workflows/test.yml` executa automaticamente em pushes para `main` e `production` e em pull requests:
 
 ```bash
-npx tsx test/generators.test.ts
+npm test
 ```
 
 ## Performance

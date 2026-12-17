@@ -33,18 +33,34 @@ interface CardValidityParts {
 interface CardBrand {
   name: string;
   prefixes: string[];
+  prefixRange?: [number, number];
+  excludedPrefixes?: string[];
   length: number;
   cvvLength: number;
 }
+
+const ELO_PREFIXES: string[] = ['4011', '4312', '4389', '4514', '4573', '6363', '6550'];
 
 /**
  * Bandeiras suportadas com seus prefixos (BIN), comprimento total do
  * número e comprimento do CVV.
  */
 const CARD_BRANDS: CardBrand[] = [
-  { name: 'Visa', prefixes: ['4'], length: 16, cvvLength: 3 },
-  { name: 'Mastercard', prefixes: ['51', '52', '53', '54', '55'], length: 16, cvvLength: 3 },
-  { name: 'Elo', prefixes: ['4011', '4312', '4389', '4514', '4573', '6363', '6550'], length: 16, cvvLength: 3 },
+  {
+    name: 'Visa',
+    prefixes: ['4'],
+    excludedPrefixes: ELO_PREFIXES.filter((prefix) => prefix.startsWith('4')),
+    length: 16,
+    cvvLength: 3
+  },
+  {
+    name: 'Mastercard',
+    prefixes: ['51', '52', '53', '54', '55'],
+    prefixRange: [2221, 2720],
+    length: 16,
+    cvvLength: 3
+  },
+  { name: 'Elo', prefixes: ELO_PREFIXES, length: 16, cvvLength: 3 },
   { name: 'Hipercard', prefixes: ['606282'], length: 16, cvvLength: 3 },
   { name: 'American Express', prefixes: ['34', '37'], length: 15, cvvLength: 4 }
 ];
@@ -109,11 +125,18 @@ function calcularDigitoLuhn(numeroParcial: string): number {
  */
 export function genNumeroCartao(bandeira?: string, luhnInvalido: boolean = false): string {
   const brand = resolveBrand(bandeira);
-  const prefix = pickRandom(brand.prefixes);
-  const remaining = brand.length - prefix.length - 1;
+  let partial: string;
 
-  const middle = Array.from({ length: remaining }, () => randInt(0, 9)).join('');
-  const partial = prefix + middle;
+  do {
+    const range = brand.prefixRange;
+    const prefix = range && randInt(0, brand.prefixes.length) === brand.prefixes.length
+      ? String(randInt(range[0], range[1]))
+      : pickRandom(brand.prefixes);
+    const remaining = brand.length - prefix.length - 1;
+    const middle = Array.from({ length: remaining }, () => randInt(0, 9)).join('');
+    partial = prefix + middle;
+  } while (brand.excludedPrefixes?.some((prefix) => partial.startsWith(prefix)));
+
   const checkDigit = calcularDigitoLuhn(partial);
   const finalDigit = luhnInvalido ? (checkDigit + 1) % 10 : checkDigit;
 

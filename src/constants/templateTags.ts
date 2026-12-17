@@ -215,7 +215,7 @@ import {
 } from '../generators/creditCard';
 /**
  * Array de template tags exportado para o Insomnia
- * Contém todas as 108 tags organizadas por categoria
+ * Contém todas as 111 tags organizadas por categoria
  */
 export const templateTags: TemplateTag[] = [
   // ========================================================================

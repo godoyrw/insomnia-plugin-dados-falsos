@@ -48,7 +48,7 @@
 │       ├── education.ts             # Dados acadêmicos (instituição, curso, nível, status)
 │       └── creditCard.ts            # Cartões sintéticos, testes negativos e titular
 ├── test/
-│   ├── generators.test.ts           # Suite de 199 testes (100%)
+│   ├── generators.test.ts           # Suite de 200 testes (100%)
 │   ├── stress.test.ts               # Teste de stress dos geradores
 │   └── terminal.ts                  # Runner interativo/direto das template tags
 ├── dist/                            # Código compilado (gerado pelo build)
@@ -58,7 +58,11 @@
 ├── check_consistency.js             # Valida consistência do pacote e documentação
 ├── assets/
 │   └── images/
-│       └── insomnia-plugin-dados-falsos.jpg
+│       ├── icon.png
+│       ├── insomnia-plugin-dados-falsos.jpg
+│       ├── insomnia-plugin-dados-falsos-run.png
+│       ├── logo.png
+│       └── logo_full.png
 ├── tsconfig.json
 ├── package.json
 ├── README.md
@@ -76,14 +80,14 @@
 - **Node.js 18+** — runtime
 - **npm 10+** — gerenciador de pacotes
 - **Insomnia Plugin API** — interface do plugin
-- **tsx** — execução direta de TypeScript nos testes via CI
+- **tsx** — execução direta do runner de terminal e dos testes de stress
 
 ## Setup Inicial
 
 ```bash
 npm install    # instala devDependencies (typescript, tsx, @types/node)
 npm run build  # compila para dist/
-npm test       # executa os 199 testes
+npm test       # executa os 200 testes
 ```
 
 ## Comandos disponíveis
@@ -251,7 +255,7 @@ export function genMeuDado() { ... }
 
 ## CI/CD
 
-- **Push para `main` ou PR** → `test.yml` executa `npx tsx test/generators.test.ts`
+- **Push para `main`/`production` ou PR** → `test.yml` executa `npm test`
 - **Tag `v*`** → `release.yml` executa testes, build, publicação npm e criação da release GitHub em sequência
 - O CI falha se `Score 100%` não aparecer no output dos testes
 

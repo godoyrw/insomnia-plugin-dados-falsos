@@ -40,21 +40,26 @@ npm run build
 
 | Sistema | Caminho |
 |---|---|
-| Linux / Mac | `~/.config/Insomnia/plugins/` |
+| Linux | `$XDG_CONFIG_HOME/Insomnia/plugins/` ou `~/.config/Insomnia/plugins/` |
+| macOS | `~/Library/Application Support/Insomnia/plugins/` |
 | Windows | `%APPDATA%\Insomnia\plugins\` |
 
 **4. Copie os arquivos do pacote e o código compilado**
 
 ```bash
-# Linux / Mac
-mkdir -p ~/.config/Insomnia/plugins/insomnia-plugin-dados-falsos
-cp package.json ~/.config/Insomnia/plugins/insomnia-plugin-dados-falsos/
-cp -r dist ~/.config/Insomnia/plugins/insomnia-plugin-dados-falsos/
+# Linux
+PLUGIN_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/Insomnia/plugins/insomnia-plugin-dados-falsos"
+mkdir -p "$PLUGIN_DIR"
+cp -r package.json assets dist "$PLUGIN_DIR/"
+
+# macOS
+PLUGIN_DIR="$HOME/Library/Application Support/Insomnia/plugins/insomnia-plugin-dados-falsos"
+mkdir -p "$PLUGIN_DIR"
+cp -r package.json assets dist "$PLUGIN_DIR/"
 
 # Windows (PowerShell)
 New-Item -ItemType Directory -Force -Path "$env:APPDATA\Insomnia\plugins\insomnia-plugin-dados-falsos"
-Copy-Item -Path "package.json" -Destination "$env:APPDATA\Insomnia\plugins\insomnia-plugin-dados-falsos\"
-Copy-Item -Path "dist" -Destination "$env:APPDATA\Insomnia\plugins\insomnia-plugin-dados-falsos\" -Recurse
+Copy-Item -Path "package.json", "assets", "dist" -Destination "$env:APPDATA\Insomnia\plugins\insomnia-plugin-dados-falsos\" -Recurse -Force
 ```
 
 **5. Reinicie o Insomnia** e confirme em **Preferences → Plugins**.
@@ -73,7 +78,7 @@ Em qualquer campo de requisição use a sintaxe de template tag:
 {% uuid %}
 ```
 
-Veja o `README.md` para a lista completa de 108 tags.
+Veja o `README.md` para a lista completa de 111 tags.
 
 ---
 
@@ -136,8 +141,11 @@ O build gera os arquivos JavaScript e as declarações TypeScript correspondente
 ## Desinstalação
 
 ```bash
-# Linux / Mac
-rm -rf ~/.config/Insomnia/plugins/insomnia-plugin-dados-falsos
+# Linux
+rm -rf "${XDG_CONFIG_HOME:-$HOME/.config}/Insomnia/plugins/insomnia-plugin-dados-falsos"
+
+# macOS
+rm -rf "$HOME/Library/Application Support/Insomnia/plugins/insomnia-plugin-dados-falsos"
 
 # Windows (PowerShell)
 Remove-Item -Path "$env:APPDATA\Insomnia\plugins\insomnia-plugin-dados-falsos" -Recurse
