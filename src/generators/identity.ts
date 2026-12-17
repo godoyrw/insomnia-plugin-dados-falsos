@@ -13,6 +13,35 @@
 import { randInt, pickRandom, pad } from '../utils';
 import { FIRST_NAMES, LAST_NAMES, NICKNAMES, GENDERS } from '../constants/names';
 
+interface BirthdateParts {
+  year: number;
+  month: number;
+  day: number;
+}
+
+function calculateAge(birthdate: BirthdateParts, now: Date): number {
+  const birthdayNotReached =
+    now.getMonth() + 1 < birthdate.month ||
+    (now.getMonth() + 1 === birthdate.month && now.getDate() < birthdate.day);
+
+  return now.getFullYear() - birthdate.year - (birthdayNotReached ? 1 : 0);
+}
+
+function generateBirthdateParts(now: Date): BirthdateParts {
+  const age = randInt(18, 70);
+  const month = randInt(1, 12);
+  const day = randInt(1, 28);
+  const birthdayNotReached =
+    now.getMonth() + 1 < month ||
+    (now.getMonth() + 1 === month && now.getDate() < day);
+
+  return {
+    year: now.getFullYear() - age - (birthdayNotReached ? 1 : 0),
+    month,
+    day
+  };
+}
+
 /**
  * Gera primeiro nome aleatório brasileiro.
  *
@@ -97,7 +126,7 @@ export function genGender(): string {
 }
 
 /**
- * Gera data de nascimento aleatória entre 18 e 70 anos atrás.
+ * Gera uma data de nascimento aleatória para uma idade atual entre 18 e 70 anos.
  * Suporta múltiplos formatos de saída.
  *
  * @param {string} [format='YYYY-MM-DD'] - Formato: YYYY-MM-DD | DD/MM/YYYY | YYYYMMDD | ISO
@@ -109,9 +138,7 @@ export function genGender(): string {
  */
 export function genBirthdate(format?: string): string {
   const now = new Date();
-  const year = now.getFullYear() - randInt(18, 70);
-  const month = randInt(1, 12);
-  const day = randInt(1, 28);
+  const { year, month, day } = generateBirthdateParts(now);
   const yyyy = String(year);
   const mm = pad(month, 2);
   const dd = pad(day, 2);
@@ -123,4 +150,19 @@ export function genBirthdate(format?: string): string {
     case 'YYYY-MM-DD':
     default:           return `${yyyy}-${mm}-${dd}`;
   }
+}
+
+/**
+ * Gera a idade atual de uma pessoa sintética entre 18 e 70 anos.
+ *
+ * A idade é calculada a partir da mesma lógica de geração de data de nascimento,
+ * considerando se o aniversário já ocorreu neste ano.
+ *
+ * @returns {number} Idade atual em anos completos.
+ * @example
+ * genAge() // 34
+ */
+export function genAge(): number {
+  const now = new Date();
+  return calculateAge(generateBirthdateParts(now), now);
 }

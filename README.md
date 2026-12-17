@@ -6,7 +6,7 @@
 
 ✔ CPF &nbsp;✔ CNPJ 2026 &nbsp;✔ CNH &nbsp;✔ CNS &nbsp;✔ PIS &nbsp;✔ RG &nbsp;✔ CEP &nbsp;✔ UUID &nbsp;✔ JWT &nbsp;✔ Placas Mercosul &nbsp;✔ Cartões de Crédito
 
-**111 Template Tags &nbsp;·&nbsp; 0 dependências de produção &nbsp;·&nbsp; Plugin em TypeScript**
+**115 Template Tags &nbsp;·&nbsp; 0 dependências de produção &nbsp;·&nbsp; Plugin em TypeScript**
 
 <div>
 
@@ -19,8 +19,8 @@
   ![LGPD Friendly](https://img.shields.io/badge/LGPD-Friendly-0052cc)
   ![Zero Dependencies](https://img.shields.io/badge/0-Production%20Dependencies-2ea44f)
   ![Official Algorithms](https://img.shields.io/badge/Algorithms-Official-6f42c1)
-  ![111 Template Tags](https://img.shields.io/badge/Template%20Tags-111-orange)
-  ![202 Tests](https://img.shields.io/badge/Tests-202%20Passing-success)
+  ![115 Template Tags](https://img.shields.io/badge/Template%20Tags-115-orange)
+  ![207 Tests](https://img.shields.io/badge/Tests-207%20Passing-success)
   [![Known Vulnerabilities](https://snyk.io/test/github/godoyrw/insomnia-plugin-dados-falsos/badge.svg)](https://snyk.io/test/github/godoyrw/insomnia-plugin-dados-falsos)
   [![Tests](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/test.yml/badge.svg)](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/test.yml)
   [![Release](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/release.yml/badge.svg)](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/release.yml)
@@ -229,12 +229,18 @@ Todos os geradores da tabela completam em **menos de 0,01 ms em regime aquecido*
 | `{% cnpj 'numerico' %}` | CNPJ numérico tradicional | 12345678000195 |
 | `{% cnh %}` | CNH com 2 DVs reais | 12345678909 |
 | `{% rg %}` | RG com DV (SSP-SP) | 12345678X |
+| `{% passaporte %}` | Número sintético estrutural, não representa documento emitido | AB123456 |
+| `{% ctps %}` | Identificador da CTPS Digital (CPF sintético) | 52998224725 |
+| `{% cin %}` | Número da Carteira de Identidade Nacional (CPF sintético) | 52998224725 |
 | `{% tituloEleitor %}` | Título de Eleitor com DV real | 123456780167 |
 | `{% dataNascimento %}` | Data ISO (YYYY-MM-DD) | 1985-03-15 |
 | `{% dataNascimento DD/MM/YYYY %}` | Data formatada | 15/03/1985 |
 | `{% dataNascimento YYYYMMDD %}` | Data sem separadores | 19850315 |
 | `{% dataNascimento ISO %}` | Data ISO com timestamp | 1985-03-15T00:00:00Z |
+| `{% idade %}` | Idade atual em anos completos (18 a 70) | 34 |
 | `{% genero %}` | masculino / feminino / nao_binario | masculino |
+
+`ctps` e `cin` usam a geração de CPF, mas cada tag é independente. Para obter o mesmo valor nas chamadas, defina um único CPF em `CPF_LIST`.
 
 ### Saúde
 
@@ -438,7 +444,7 @@ Para repetir valores nos testes, defina listas no Environment do Insomnia. O plu
 
 | Variável | Tag(s) | Separador | Formato esperado |
 |---|---|---|---|
-| `CPF_LIST` | `{% cpf %}` | espaço | 11 dígitos numéricos |
+| `CPF_LIST` | `{% cpf %}`, `{% ctps %}`, `{% cin %}` | espaço | 11 dígitos numéricos |
 | `CNPJ_LIST` | `{% cnpj %}` | espaço | 14 caracteres (numérico ou alfanumérico) |
 | `EMAIL_LIST` | `{% email %}` | espaço | email válido |
 | `UUID_LIST` | `{% uuid %}`, `{% chaveIdempotencia %}`, `{% correlationId %}`, `{% idempotencyKey %}` | espaço | UUID v4 |
@@ -527,7 +533,7 @@ Administração
 │   │   ├── countries.ts             # Países, códigos ISO, telefones, moedas
 │   │   ├── http.ts                  # Status HTTP e valores comuns de headers
 │   │   ├── banking.ts                # Bancos FEBRABAN/COMPE e tipos de conta
-│   │   └── templateTags.ts           # Definição das 111 template tags
+│   │   └── templateTags.ts           # Definição das 115 template tags
 │   └── generators/
 │       ├── address.ts               # CEP, logradouro, bairro, cidade, estado
 │       ├── allergy.ts               # Alergias
@@ -552,6 +558,9 @@ Administração
 │       ├── http.ts                  # Status HTTP, headers e identificadores de request
 │       ├── identifiers.ts           # UUID, ULID, API Key, JWT, senha, hash
 │       ├── identity.ts              # Nomes e dados demográficos
+│       ├── passaporte.ts            # Número sintético de passaporte
+│       ├── ctps.ts                  # Identificador sintético da CTPS Digital
+│       ├── cin.ts                   # Número sintético da CIN
 │       ├── medicalRecordNumber.ts   # Número de prontuário
 │       ├── pis.ts                   # PIS/PASEP — geração e validação
 │       ├── professionalRegistration.ts # Conselhos profissionais
@@ -559,7 +568,7 @@ Administração
 │       ├── tituloEleitor.ts         # Título de Eleitor
 │       └── vehicle.ts               # Placas veiculares e listas de placas
 ├── test/
-│   ├── generators.test.ts           # Suite de 202 testes (100%)
+│   ├── generators.test.ts           # Suite de 207 testes (100%)
 │   ├── stress.test.ts               # Teste de stress dos geradores
 │   ├── terminal.ts                  # Runner interativo/direto das template tags
 │   └── server/
@@ -600,7 +609,7 @@ npm test
 ### Testar as tags com o servidor local
 
 O servidor local permite confirmar que o Insomnia resolveu as tags e enviou um
-JSON estruturalmente válido com todas as 111 tags.
+JSON estruturalmente válido com todas as 115 tags.
 
 1. Inicie o servidor em um terminal:
 
@@ -612,7 +621,7 @@ JSON estruturalmente válido com todas as 111 tags.
    `http://127.0.0.1:3000/test-tags`.
 3. Defina o header `Content-Type: application/json`.
 4. No body, selecione o modo **Text/Raw** e use o conteúdo completo de teste
-   com as 111 tags. O modo JSON do editor tenta validar a expressão da tag antes
+   com as 115 tags. O modo JSON do editor tenta validar a expressão da tag antes
    de ela ser renderizada e marca como erro os objetos dinâmicos sem aspas.
    Mantenha `Content-Type: application/json`. Tags que retornam objetos JSON —
    `registroAcademico`, `paisCompleto`, `boletoCompleto` e `cartaoCompleto` —
