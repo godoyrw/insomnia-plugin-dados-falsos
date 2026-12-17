@@ -6,7 +6,7 @@
 
 ✔ CPF &nbsp;✔ CNPJ 2026 &nbsp;✔ CNH &nbsp;✔ CNS &nbsp;✔ PIS &nbsp;✔ RG &nbsp;✔ CEP &nbsp;✔ UUID &nbsp;✔ JWT &nbsp;✔ Placas Mercosul &nbsp;✔ Cartões de Crédito
 
-**108 Template Tags &nbsp;·&nbsp; 0 dependências de produção &nbsp;·&nbsp; 100% TypeScript**
+**108 Template Tags &nbsp;·&nbsp; 0 dependências de produção &nbsp;·&nbsp; Plugin em TypeScript**
 
 <div>
 
@@ -53,7 +53,7 @@ O `{% authorizationBearer %}` também contém esse JWT estrutural. Não o envie 
 | Suporte ao novo CNPJ Alfanumérico 2026         |    ✅   |
 | Geração e validação de documentos              |    ✅   |
 | Zero dependências de produção                  |    ✅   |
-| Desenvolvido em 100% em TypeScript             |    ✅   |
+| Código do plugin em TypeScript                 |    ✅   |
 | Compatível com Insomnia                        |    ✅   |
 | Dados sintéticos para testes                   |    ✅   |
 
@@ -108,6 +108,7 @@ Reinicie o Insomnia e confirme em **Preferences → Plugins**.
 | Requisito | Versão mínima |
 |-----------|---------------|
 | Node.js | 18 ou superior |
+| npm | 10 ou superior |
 | Insomnia | 2021.7.0 ou superior |
 | TypeScript | 5.x (desenvolvimento) |
 
@@ -370,7 +371,7 @@ Todos os geradores completam em **menos de 0,01 ms** — sem I/O, sem rede, sem 
 
 ## Listas Customizadas via Environment
 
-Quando você precisa de valores específicos nos testes — documentos cadastrados no banco de homologação, emails com caixa real, UUIDs de registros existentes — defina listas no Environment do Insomnia. O plugin seleciona um valor aleatório da lista a cada execução. Se a variável não existir, gera um novo valor válido automaticamente.
+Para repetir valores nos testes, defina listas no Environment do Insomnia. O plugin seleciona um valor da lista a cada execução. Se a variável não existir, gera um novo valor automaticamente. Prefira dados sintéticos; se um fluxo de homologação exigir registros existentes, use somente dados autorizados e minimizados, conforme a política de segurança.
 
 ### Variáveis suportadas
 
@@ -379,7 +380,7 @@ Quando você precisa de valores específicos nos testes — documentos cadastrad
 | `CPF_LIST` | `{% cpf %}` | espaço | 11 dígitos numéricos |
 | `CNPJ_LIST` | `{% cnpj %}` | espaço | 14 caracteres (numérico ou alfanumérico) |
 | `EMAIL_LIST` | `{% email %}` | espaço | email válido |
-| `UUID_LIST` | `{% uuid %}`, `{% chaveIdempotencia %}` | espaço | UUID v4 |
+| `UUID_LIST` | `{% uuid %}`, `{% chaveIdempotencia %}`, `{% correlationId %}`, `{% idempotencyKey %}` | espaço | UUID v4 |
 | `PHONE_LIST` | `{% telefone %}` | espaço | telefone sem espaços |
 | `CELULAR_LIST` | `{% celular %}` | espaço | celular sem espaços |
 | `WHATSAPP_LIST` | `{% whatsapp %}` | espaço | WhatsApp sem espaços |
@@ -404,27 +405,27 @@ Quando você precisa de valores específicos nos testes — documentos cadastrad
 12345678000195 AB12CD34EF5601
 ```
 
-**EMAIL_LIST** — emails com caixas reais para testar fluxos de auth:
+**EMAIL_LIST** — endereços de exemplo para testar fluxos de autenticação:
 ```
 qa1@suaempresa.com qa2@suaempresa.com qa3@suaempresa.com
 ```
 
-**UUID_LIST** — IDs de registros pré-existentes no banco de staging:
+**UUID_LIST** — UUIDs sintéticos para cenários de teste:
 ```
-550e8400-e29b-41d4-a716-446655440000 6ba7b810-9dad-11d1-80b4-00c04fd430c8
+550e8400-e29b-41d4-a716-446655440000 6ba7b811-9dad-41d1-80b4-00c04fd430c8
 ```
 
-**PHONE_LIST / CELULAR_LIST / WHATSAPP_LIST** — números cadastrados em provedores de SMS/WhatsApp de staging (sem espaços, pois o espaço separa itens):
+**PHONE_LIST / CELULAR_LIST / WHATSAPP_LIST** — números sintéticos de teste (sem espaços, pois o espaço separa itens):
 ```
 (11)3333-4444 (11)91234-5678 +551191234-5678
 ```
 
-**PIS_LIST** — PIS de funcionários fictícios cadastrados no sistema de RH de homologação:
+**PIS_LIST** — PIS sintéticos para testes:
 ```
 12345678901 98765432100
 ```
 
-**CNS_LIST** — CNS de pacientes do ambiente de homologação do sistema de saúde:
+**CNS_LIST** — CNS sintéticos para testes:
 ```
 123456789010004 700000000000001
 ```
@@ -434,7 +435,7 @@ qa1@suaempresa.com qa2@suaempresa.com qa3@suaempresa.com
 ABC1234 BRA1A23 XYZ9876
 ```
 
-**EDUCATION_COURSE_LIST** — cursos disponíveis no ambiente de homologação (vírgulas ou quebras de linha):
+**EDUCATION_COURSE_LIST** — cursos de exemplo (vírgulas ou quebras de linha):
 ```
 Ciência da Computação, Engenharia de Software
 Administração
@@ -463,6 +464,7 @@ Administração
 │   │   ├── business.ts              # Cargos, departamentos, sufixos, domínios
 │   │   ├── enums.ts                 # Status, planos, tipos, emojis
 │   │   ├── countries.ts             # Países, códigos ISO, telefones, moedas
+│   │   ├── http.ts                  # Status HTTP e valores comuns de headers
 │   │   ├── banking.ts                # Bancos FEBRABAN/COMPE e tipos de conta
 │   │   └── templateTags.ts           # Definição das 108 template tags
 │   └── generators/
@@ -485,6 +487,7 @@ Administração
 │       ├── financial.ts             # Moeda, valor, plano, status, cupom
 │       ├── geo.ts                   # Latitude, longitude, IPv4, IPv6
 │       ├── healthPlan.ts            # Convênio de saúde
+│       ├── http.ts                  # Status HTTP, headers e identificadores de request
 │       ├── identifiers.ts           # UUID, ULID, API Key, JWT, senha, hash
 │       ├── identity.ts              # Nomes e dados demográficos
 │       ├── medicalRecordNumber.ts   # Número de prontuário
@@ -495,6 +498,7 @@ Administração
 │       └── vehicle.ts               # Placas veiculares e listas de placas
 ├── test/
 │   ├── generators.test.ts           # Suite de 186 testes (100%)
+│   ├── stress.test.ts               # Teste de stress dos geradores
 │   └── terminal.ts                  # Runner interativo/direto das template tags
 ├── .github/
 │   └── workflows/
@@ -530,17 +534,15 @@ Contribuições são bem-vindas. Funcionalidades planejadas para próximas vers�
 
 ## Ordem de Implementação Sugerida
 
-| # | Feature | Esforço | Razão da ordem | Realizado? |
-|---|---|---|---|---|
-| 1 | **Utilitários HTTP/API** | Muito baixo | Sem validação, só listas estáticas — ganho rápido, e é o diferencial mais alinhado ao produto (Insomnia) | v3.1.5 |
-| 2 | **Idade** | Trivial | Reaproveita gerador existente, zero risco | Não |
-| 3 | **Bancário Expandido** (banco, tipo conta, Pix por tipo) | Baixo | Reaproveita geradores existentes (CPF/email/celular), completa categoria já existente | v3.0.5 
-| 4 | **Cartão de Crédito** | Médio | Reaproveita algoritmo de Luhn (família dos validadores de CPF/CNPJ), alta demanda de mercado | v3.0.4 |
-| 5 | **Boleto Bancário** | Médio | Mesma família de validação (mod10/mod11), mas string mais longa e regras mais específicas | Não |
-| 6 | **Consentimento LGPD** | Baixo-médio | Não depende de nada acima, pode entrar em paralelo com qualquer item — prioridade por posicionamento estratégico, não por dependência técnica | Não |
-| 7 | **RH/Trabalho** | Médio | Novo domínio, mas sem validação complexa | Não |
-| 8 | **Processo Judicial (CNJ)** | Alto | Módulo 97 é mais complexo de implementar e testar corretamente | Não |
-| 9 | **Documentos adicionais** | Baixo | Simples, mas menor prioridade de uso real | Não |
+| # | Feature pendente | Esforço | Razão da ordem |
+|---|---|---|---|
+| 1 | **Cabeçalho HTTP Comum** (`headerComum`) | Muito baixo | Aproveita os geradores de cabeçalho existentes e atende ao uso do plugin no Insomnia |
+| 2 | **Idade** | Trivial | Reaproveita o gerador de nascimento existente |
+| 3 | **Consentimento LGPD** | Baixo-médio | Não depende de outras features e atende a cenários de consentimento |
+| 4 | **RH/Trabalho** | Médio | Amplia o domínio de empresa e trabalho sem algoritmos de validação complexos |
+| 5 | **Boleto Bancário** | Médio | Requer implementar e testar os formatos e dígitos verificadores específicos |
+| 6 | **Processo Judicial (CNJ)** | Alto | Exige implementar e validar cuidadosamente o módulo 97 |
+| 7 | **Documentos adicionais** | Baixo | Menor prioridade de uso no dia a dia |
 
 ## Licença
 

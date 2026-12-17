@@ -17,6 +17,7 @@ O Insomnia baixa e instala automaticamente. Reinicie o Insomnia e confirme em **
 ### Pré-requisitos
 
 - Node.js 18+
+- npm 10+
 - Insomnia 2021.7.0+
 
 ### Passo a passo
@@ -80,8 +81,7 @@ Veja o `README.md` para a lista completa de 108 tags.
 
 ```
 dist/insomnia-plugin-dados-falsos/
-├── package.json
-└── src/
+├── src/
     ├── main.js
     ├── types.js
     ├── utils.js
@@ -91,6 +91,8 @@ dist/insomnia-plugin-dados-falsos/
     │   ├── business.js
     │   ├── enums.js
     │   ├── countries.js
+    │   ├── http.js
+    │   ├── banking.js
     │   └── templateTags.js
     └── generators/
         ├── identity.js
@@ -111,6 +113,7 @@ dist/insomnia-plugin-dados-falsos/
         ├── ecommerce.js
         ├── geo.js
         ├── countries.js
+        ├── http.js
         ├── bloodType.js
         ├── healthPlan.js
         ├── allergy.js
@@ -120,7 +123,13 @@ dist/insomnia-plugin-dados-falsos/
         ├── education.js
         ├── bancario.js
         └── creditCard.js
+└── test/
+    ├── generators.test.js
+    ├── stress.test.js
+    └── terminal.js
 ```
+
+O build gera os arquivos JavaScript e as declarações TypeScript correspondentes. O `package.json` fica na raiz do pacote do plugin, não dentro de `dist/`.
 
 ---
 

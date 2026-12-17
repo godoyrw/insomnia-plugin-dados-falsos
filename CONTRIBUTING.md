@@ -13,13 +13,13 @@ git clone https://github.com/seu-usuario/insomnia-plugin-dados-falsos.git
 cd insomnia-plugin-dados-falsos
 ```
 
-3. **Instale as dependências de desenvolvimento** (opcional):
+3. **Instale as dependências de desenvolvimento**:
 
 ```bash
-npm install
+npm ci
 ```
 
-Isso instala TypeScript e @types/node localmente. Se você já tem TypeScript instalado globalmente, pode pular este passo.
+Isso instala TypeScript, `@types/node` e `tsx`, necessários para compilar e executar os testes e o runner de terminal.
 
 4. **Crie uma branch** para sua feature:
 
