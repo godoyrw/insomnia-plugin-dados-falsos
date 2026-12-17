@@ -110,9 +110,10 @@ npm test       # executa 200 testes de geradores e 6 testes HTTP locais
 O endpoint único `POST /test-tags` verifica se o body contém as 111 tags,
 valores não vazios e objetos JSON válidos para as tags que os retornam. Ele
 retorna o relatório de validação e os valores recebidos em `values`. Ele escuta
-somente em `127.0.0.1`; use o body com todas as tags em uma requisição JSON no
-Insomnia. O servidor não armazena os dados e é excluído do build e do pacote do
-plugin.
+somente em `127.0.0.1`; no Insomnia, use o body em modo Text/Raw e mantenha
+`Content-Type: application/json`. O modo JSON do editor pode sinalizar os
+objetos dinâmicos como erros antes da interpolação. O servidor não armazena os
+dados e é excluído do build e do pacote do plugin.
 
 ## Arquitetura
 

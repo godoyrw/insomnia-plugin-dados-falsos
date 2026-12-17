@@ -77,7 +77,7 @@ Em um terminal:
 npm run test:server:serve
 ```
 
-No Insomnia, envie o body com todas as tags para `POST http://127.0.0.1:3000/test-tags`, com `Content-Type: application/json`. Uma resposta `200` indica que o payload passou nas verificações estruturais; `422` lista campos ausentes, inesperados ou inválidos. Em ambos os casos, `values` contém o body recebido. Para mudar a porta, defina `TEST_TAGS_PORT`.
+No Insomnia, use o modo **Text/Raw** para o body e envie todas as tags para `POST http://127.0.0.1:3000/test-tags`, mantendo `Content-Type: application/json`. O editor em modo JSON pode sinalizar tags que retornam objetos como erro antes da interpolação. Uma resposta `200` indica que o payload passou nas verificações estruturais; `422` lista campos ausentes, inesperados ou inválidos. Em ambos os casos, `values` contém o body recebido. Para mudar a porta, defina `TEST_TAGS_PORT`.
 
 O servidor escuta apenas no loopback e limita o body a 64 KiB. Os testes automatizados do endpoint rodam com `npm run test:server` e também fazem parte de `npm test`.
 

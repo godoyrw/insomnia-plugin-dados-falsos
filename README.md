@@ -611,10 +611,12 @@ JSON estruturalmente válido com todas as 111 tags.
 2. No Insomnia, crie uma requisição `POST` para
    `http://127.0.0.1:3000/test-tags`.
 3. Defina o header `Content-Type: application/json`.
-4. No body JSON, use o conteúdo completo de teste com as 111 tags. Tags que
-   retornam objetos JSON — `registroAcademico`, `paisCompleto`,
-   `boletoCompleto` e `cartaoCompleto` — devem ficar sem aspas ao redor da
-   expressão da template tag.
+4. No body, selecione o modo **Text/Raw** e use o conteúdo completo de teste
+   com as 111 tags. O modo JSON do editor tenta validar a expressão da tag antes
+   de ela ser renderizada e marca como erro os objetos dinâmicos sem aspas.
+   Mantenha `Content-Type: application/json`. Tags que retornam objetos JSON —
+   `registroAcademico`, `paisCompleto`, `boletoCompleto` e `cartaoCompleto` —
+   devem ficar sem aspas ao redor da expressão.
 5. Envie a requisição. A resposta inclui o relatório e os valores renderizados
    em `values`. `200` indica que todas as tags passaram nas verificações
    estruturais. `422` lista campos ausentes, inesperados ou inválidos e também
