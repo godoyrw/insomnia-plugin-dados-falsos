@@ -15,6 +15,7 @@
 │   │   ├── business.ts              # Cargos, departamentos, sufixos, domínios
 │   │   ├── enums.ts                 # Status, planos, tipos, emojis
 │   │   ├── countries.ts             # Países, códigos ISO, telefones, moedas
+│   │   ├── http.ts                  # Status HTTP e valores comuns de headers
 │   │   └── templateTags.ts          # Definição das 108 template tags
 │   └── generators/
 │       ├── identity.ts              # Nomes e dados demográficos
@@ -37,6 +38,7 @@
 │       ├── countries.ts             # Países, códigos ISO, moeda
 │       ├── bloodType.ts             # Tipo sanguíneo
 │       ├── healthPlan.ts            # Convênio de saúde
+│       ├── http.ts                  # Status HTTP, headers e identificadores de request
 │       ├── allergy.ts               # Alergias
 │       ├── medicalRecordNumber.ts   # Número de prontuário
 │       ├── professionalRegistration.ts  # Conselhos profissionais (CRM, CREA, OAB...)
@@ -46,6 +48,7 @@
 │       └── creditCard.ts            # Cartões de crédito sintéticos (Luhn, bandeira, CVV, validade)
 ├── test/
 │   ├── generators.test.ts           # Suite de 186 testes (100%)
+│   ├── stress.test.ts               # Teste de stress dos geradores
 │   └── terminal.ts                  # Runner interativo/direto das template tags
 ├── dist/                            # Código compilado (gerado pelo build)
 ├── .github/workflows/
@@ -70,6 +73,7 @@
 
 - **TypeScript 5.0+** — type safety e melhor DX
 - **Node.js 18+** — runtime
+- **npm 10+** — gerenciador de pacotes
 - **Insomnia Plugin API** — interface do plugin
 - **tsx** — execução direta de TypeScript nos testes via CI
 
@@ -112,7 +116,7 @@ Tags que suportam listas fixas via variáveis de ambiente do Insomnia:
 | `CPF_LIST` | `{% cpf %}` |
 | `CNPJ_LIST` | `{% cnpj %}` |
 | `EMAIL_LIST` | `{% email %}` |
-| `UUID_LIST` | `{% uuid %}`, `{% chaveIdempotencia %}` |
+| `UUID_LIST` | `{% uuid %}`, `{% chaveIdempotencia %}`, `{% correlationId %}`, `{% idempotencyKey %}` |
 | `PHONE_LIST` | `{% telefone %}` |
 | `CELULAR_LIST` | `{% celular %}` |
 | `WHATSAPP_LIST` | `{% whatsapp %}` |

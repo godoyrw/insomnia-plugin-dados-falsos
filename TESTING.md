@@ -10,6 +10,7 @@ A suite cobre as 108 template tags do plugin com 186 testes organizados por cate
 
 | Categoria | Escopo |
 |-----------|--------|
+| Utilitários | Aleatoriedade e seleção de valores |
 | Identidade | Nomes, documentos, gênero e datas |
 | Contato | Emails, telefones, celulares e WhatsApp |
 | Endereço BR | CEP, logradouro, número, bairro, cidade e UF |
@@ -27,7 +28,7 @@ A suite cobre as 108 template tags do plugin com 186 testes organizados por cate
 | Bancário | Agência, conta, bancos, tipos de conta e chaves Pix |
 | Veicular | Placas antigas e Mercosul |
 | Cartão de Crédito | Número, bandeira, CVV e validade |
-| HTTP e APIs | Status, método, headers comuns, Bearer token e IDs de correlação/idempotência |
+| HTTP e APIs | Status, método, valores individuais de headers, Bearer token e IDs de correlação/idempotência |
 
 ## Executando os Testes
 
@@ -106,6 +107,9 @@ Os testes estão em `test/generators.test.ts` e cobrem as 108 template tags com 
 
 ### Detalhes dos Testes por Categoria
 
+**Utilitários (2 testes)**
+- randInt (1), pickRandom (1)
+
 **Identidade, educação e documentos (44 testes)**
 - nomeCompleto (2), primeiroNome (2), sobrenome (1), nomeSocial (1), usuario (2), nomeUsuario (2)
 - cpf (3), cnpj (5), cnh (3), rg (3)
@@ -138,8 +142,8 @@ Os testes estão em `test/generators.test.ts` e cobrem as 108 template tags com 
 **E-commerce (9 testes)**
 - sku (1), ean (2), pedido (2), statusPedido (1), quantidade (2), frete (1)
 
-**Geo e Rede (8 testes)**
-- latitude (2), longitude (2), ipv4 (3), ipv6 (1)
+**Geo e Rede (9 testes)**
+- latitude (2), longitude (2), ipv4 (4), ipv6 (1)
 
 **Países do Mundo (9 testes)**
 - pais (2), codigoPais (1), codigoTelefonePais (3), moedaPais (1), paisCompleto (2)
@@ -157,8 +161,8 @@ Os testes estão em `test/generators.test.ts` e cobrem as 108 template tags com 
 - placaAntiga: formato AAA9999 (1), letras e dígitos (1)
 - placaMercosul: formato AAA9A99 (1), letra na 5ª posição (1)
 
-**Cartão de Crédito (9 testes)**
-- numeroCartao (3), bandeiraCartao (1), cvv (2), validadeCartao (1), cartaoCompleto (1), validarCartao (1)
+**Cartão de Crédito (10 testes)**
+- numeroCartao (3), bandeiraCartao (1), cvv (2), validadeCartao (1), cartaoCompleto (2), validarCartao (1)
 
 **HTTP e APIs (10 testes)**
 - statusHttp (1), metodoHttp (1), contentType (1), accept (1), acceptLanguage (1)
@@ -180,7 +184,7 @@ A suite valida:
 - ✅ E-commerce (SKU, EAN, pedidos)
 - ✅ Dados de saúde e conselhos profissionais
 - ✅ Cartões de crédito sintéticos com validação por Luhn
-- ✅ Utilitários HTTP e APIs (status, método, headers comuns, Bearer token, correlação/idempotência)
+- ✅ Utilitários HTTP e APIs (status, método, valores individuais de headers, Bearer token, correlação/idempotência)
 
 ## Adicionando Novos Testes
 

@@ -1,10 +1,6 @@
 # PROJETO: insomnia-plugin-dados-falsos
 
-<<<<<<< HEAD
 **VERSÃO:** v3.1.5
-=======
-**VERSÃO:** v3.1.5Late
->>>>>>> origin/feat/credit-card
 **OBJETIVO:** Plugin Insomnia para gerar dados falsos realistas em português brasileiro com 108 template tags, cobrindo identidade, documentos, saúde, veicular, contato, endereço, empresa, financeiro, e-commerce, geolocalização, educação, cartão de crédito e mais.
 
 ---
@@ -16,7 +12,7 @@
 - **Build**: `npx tsc` (TypeScript Compiler)
 - **Testes**: Node.js nativo sem framework — assert customizado em `test/generators.test.ts`
 - **CI**: GitHub Actions com `tsx` (`.github/workflows/test.yml`)
-- **Gerenciador**: npm
+- **Gerenciador**: npm 10+
 - **Dependências de produção**: zero
 - **devDependencies**: `typescript`, `@types/node`, `tsx`
 
@@ -40,6 +36,7 @@
 │   │   ├── business.ts              # Departamentos, cargos, sufixos legais, domínios corporativos
 │   │   ├── enums.ts                 # Planos, status, tipos de frete, emojis, etc.
 │   │   ├── countries.ts             # Países com código ISO, DDI, moeda
+│   │   ├── http.ts                  # Status HTTP e valores comuns de headers
 │   │   └── templateTags.ts          # Definição das 108 template tags
 │   └── generators/
 │       ├── identity.ts              # Nomes, username, gênero, data de nascimento
@@ -67,6 +64,7 @@
 │       ├── countries.ts             # Nome, código, DDI, moeda e objeto completo de país
 │       ├── bloodType.ts             # Tipo sanguíneo
 │       ├── healthPlan.ts            # Convênio de saúde
+│       ├── http.ts                  # Status HTTP, headers e identificadores de request
 │       ├── allergy.ts               # Alergias
 │       ├── medicalRecordNumber.ts   # Número de prontuário
 │       ├── professionalRegistration.ts  # Conselhos profissionais (CRM, CREA, OAB, CRO, COREN)
@@ -76,6 +74,7 @@
 │       └── creditCard.ts            # Cartões de crédito sintéticos (Luhn, bandeira, CVV, validade)
 ├── test/
 │   ├── generators.test.ts           # Suite de 186 testes (100%)
+│   ├── stress.test.ts               # Teste de stress dos geradores
 │   └── terminal.ts                  # Runner interativo/direto das template tags
 ├── dist/                            # Código compilado (gerado — não versionar)
 ├── .github/
@@ -186,7 +185,7 @@ Tags que suportam valores fixos via variáveis de ambiente do Insomnia:
 | `CPF_LIST` | `{% cpf %}` |
 | `CNPJ_LIST` | `{% cnpj %}` |
 | `EMAIL_LIST` | `{% email %}` |
-| `UUID_LIST` | `{% uuid %}`, `{% chaveIdempotencia %}` |
+| `UUID_LIST` | `{% uuid %}`, `{% chaveIdempotencia %}`, `{% correlationId %}`, `{% idempotencyKey %}` |
 | `PHONE_LIST` | `{% telefone %}` |
 | `CELULAR_LIST` | `{% celular %}` |
 | `WHATSAPP_LIST` | `{% whatsapp %}` |
@@ -370,4 +369,4 @@ Toda alteração deve manter estes arquivos sincronizados:
 | Dependências de produção | 0 |
 | Performance média por gerador | < 0,01 ms |
 
-**Última atualização:** 2026-08-18
+**Última atualização:** 2026-12-16

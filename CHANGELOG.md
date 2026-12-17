@@ -8,8 +8,11 @@ e este projeto segue Semantic Versioning.
 ## [Unreleased]
 
 ### Added
+- Runner de terminal interativo e direto para executar template tags, informar argumentos e simular variáveis de Environment.
 
 ### Changed
+- As tags `cvv` e `cartaoCompleto` aceitam uma bandeira opcional para gerar valores coerentes.
+- Documentação sincronizada com o catálogo, os testes e o roadmap de funcionalidades pendentes.
 
 ### Deprecated
 
@@ -18,6 +21,10 @@ e este projeto segue Semantic Versioning.
 ### Fixed
 
 ### Security
+
+## [3.1.5] - 2026-12-16
+### Changed
+- Metadados do pacote e do plugin Insomnia sincronizados para a versão 3.1.5.
 
 ## [3.1.0] - 2026-07-31
 ### Added
@@ -89,7 +96,7 @@ e este projeto segue Semantic Versioning.
   - `{% userAgent %}` - User-Agent representativo de navegador/cliente HTTP
   - `{% authorizationBearer %}` - Cabeçalho Authorization com JWT estrutural
   - `{% correlationId %}` - ID de correlação UUID v4 (suporta UUID_LIST)
-  - `{% httpIdempotencyKey %}` - Chave de idempotência UUID v4 (suporta UUID_LIST)
+  - `{% idempotencyKey %}` - Chave de idempotência UUID v4 (suporta UUID_LIST)
 - Novo utilitário de teste de estresse em TypeScript (`test/stress.test.ts`)
 - Suporte para definir a quantidade de execuções via parâmetro de linha de comando
 - Relatório detalhado com progresso, ETA, tempo médio e resumo final no teste de estresse
