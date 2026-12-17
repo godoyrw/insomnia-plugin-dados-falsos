@@ -45,7 +45,8 @@
 │       ├── education.ts             # Dados acadêmicos (instituição, curso, nível, status)
 │       └── creditCard.ts            # Cartões de crédito sintéticos (Luhn, bandeira, CVV, validade)
 ├── test/
-│   └── generators.test.ts           # Suite de 185 testes (100%)
+│   ├── generators.test.ts           # Suite de 186 testes (100%)
+│   └── terminal.ts                  # Runner interativo/direto das template tags
 ├── dist/                            # Código compilado (gerado pelo build)
 ├── .github/workflows/
 │   ├── test.yml                     # CI — executa testes em todo push/PR
@@ -77,7 +78,7 @@
 ```bash
 npm install    # instala devDependencies (typescript, tsx, @types/node)
 npm run build  # compila para dist/
-npm test       # executa os 185 testes
+npm test       # executa os 186 testes
 ```
 
 ## Comandos disponíveis
@@ -87,6 +88,7 @@ npm test       # executa os 185 testes
 | `npm run build` | Compila TypeScript para `dist/` |
 | `npm run dev` | Watch mode — recompila ao salvar |
 | `npm test` | Executa a suite de testes uma vez |
+| `npm run test:terminal` | Explora e executa template tags no terminal |
 | `npm run test:watch` | Recompila testes ao salvar |
 | `npm run test:stress` | 100 execuções consecutivas para detectar flakiness |
 | `npm run clean` | Remove `dist/` e arquivos compilados |

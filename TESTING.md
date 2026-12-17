@@ -6,7 +6,7 @@ Documentação completa sobre os testes de qualidade do plugin Dados Falsos.
 
 O projeto inclui uma suite de testes de qualidade que valida todos os geradores de dados. Os testes garantem que os dados gerados seguem os padrões brasileiros e formatos esperados.
 
-A suite cobre as 108 template tags do plugin com 185 testes organizados por categoria, cobrindo validação de formato, regras de negócio e cenários de stress para os geradores.
+A suite cobre as 108 template tags do plugin com 186 testes organizados por categoria, cobrindo validação de formato, regras de negócio e cenários de stress para os geradores.
 
 | Categoria | Escopo |
 |-----------|--------|
@@ -51,9 +51,22 @@ npm run test:watch
 
 Recompila os testes automaticamente quando arquivos são modificados.
 
+### Executar tags manualmente no terminal
+
+O runner interativo permite selecionar uma tag, informar seus argumentos e definir variáveis de Environment. Também é possível executar uma tag diretamente:
+
+```bash
+npm run test:terminal
+npm run test:terminal -- --list
+npm run test:terminal -- --tag numeroCartao --arg Visa
+npm run test:terminal -- --tag cpf --env CPF_LIST=52998224725
+```
+
+Após executar o gerador, o runner usa o validador semântico existente quando disponível. Para tags sem validador semântico, informa essa limitação e confirma apenas que a saída não está vazia. Uma validação semântica com resultado inválido encerra o comando com código de saída diferente de zero.
+
 ## Estrutura dos Testes
 
-Os testes estão em `test/generators.test.ts` e cobrem as 108 template tags com 185 testes de validação.
+Os testes estão em `test/generators.test.ts` e cobrem as 108 template tags com 186 testes de validação.
 
 ### Categorias de Testes
 
@@ -85,8 +98,8 @@ Os testes estão em `test/generators.test.ts` e cobrem as 108 template tags com 
 ──────────────────────────────────────────────────
   Resultados
 ──────────────────────────────────────────────────
-  Total   185 testes
-  Passou  185
+  Total   186 testes
+  Passou  186
   Score   100%
 ──────────────────────────────────────────────────
 ```

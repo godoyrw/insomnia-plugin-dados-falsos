@@ -35,8 +35,8 @@ if (duplicateTags.length > 0) {
   failures.push(`templateTags.ts contém nomes duplicados: ${[...new Set(duplicateTags)].join(', ')}`);
 }
 
-if (testCount !== 185) {
-  failures.push(`generators.test.ts contém ${testCount} testes; esperado 185`);
+if (testCount !== 186) {
+  failures.push(`generators.test.ts contém ${testCount} testes; esperado 186`);
 }
 
 for (const [label, content] of [

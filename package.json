@@ -99,6 +99,7 @@
     "dev": "tsc --watch",
     "check:consistency": "node check_consistency.js",
     "test": "npm run check:consistency && tsc test/generators.test.ts --outDir dist/insomnia-plugin-dados-falsos && node dist/insomnia-plugin-dados-falsos/test/generators.test.js",
+    "test:terminal": "tsx test/terminal.ts",
     "test:watch": "tsc test/generators.test.ts --outDir dist/insomnia-plugin-dados-falsos --watch",
     "test:stress": "tsx test/stress.test.ts"
   },
