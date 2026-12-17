@@ -1,5 +1,19 @@
 # PROJETO: insomnia-plugin-dados-falsos
 
+> **PROPÓSITO DESTE ARQUIVO**
+> Contexto factual e fonte de verdade sobre o produto: arquitetura, estrutura de
+> pastas, regras de negócio, convenções de código, comandos, testes e CI/CD.
+>
+> **Leia integralmente antes de qualquer alteração no repositório.**
+>
+> Este arquivo **não** define processo de trabalho, fases de auditoria, regras de
+> Git ou protocolo de comunicação com o desenvolvedor. Para isso, consulte
+> `AUDIT_PROTOCOL.md` (antigo `ABOUT.md`).
+>
+> **Fonte de verdade para:** estrutura, contagens, versão, regras de negócio,
+> comandos, checklist de documentação.
+> **Não é fonte de verdade para:** processo, priorização, regras de Git.
+
 **VERSÃO:** v3.3.0
 **OBJETIVO:** Plugin Insomnia para gerar dados falsos realistas em português brasileiro com 121 template tags, cobrindo identidade, documentos, saúde, veicular, contato, endereço, empresa, RH, financeiro, e-commerce, geolocalização, educação, cartões e boletos bancários sintéticos.
 
@@ -51,16 +65,16 @@
 │       ├── pis.ts                   # PIS/PASEP — genPIS(context), validarPis + PIS_LIST
 │       ├── cns.ts                   # CNS — genCNS(context), validarCns + CNS_LIST
 │       ├── vehicle.ts               # Placas — genPlaca(context), genPlacaAntiga,
-│   │                            #          genPlacaMercosul, validarPlaca + PLACA_LIST
+│       │                            #          genPlacaMercosul, validarPlaca + PLACA_LIST
 │       ├── contact.ts               # Email(+EMAIL_LIST), telefone(+PHONE_LIST),
-│   │                            #          celular(+CELULAR_LIST), WhatsApp(+WHATSAPP_LIST)
+│       │                            #          celular(+CELULAR_LIST), WhatsApp(+WHATSAPP_LIST)
 │       ├── address.ts               # CEP, logradouro, número, complemento, bairro,
-│   │                            #          cidade, estado, timezone
+│       │                            #          cidade, estado, timezone
 │       ├── company.ts               # Empresa e RH: salario, cargaHoraria, tipoContrato, matriculaFuncional, dataAdmissao
 │       ├── financial.ts             # Moeda, valor, plano, status pagamento, cupom
 │       ├── datetime.ts              # DateTime ISO
 │       ├── identifiers.ts           # UUID(+UUID_LIST), ULID, chave idempotência,
-│   │                            #          API Key, JWT, senha, hash SHA256
+│       │                            #          API Key, JWT, senha, hash SHA256
 │       ├── content.ts               # Cor hex, booleano, título, descrição, texto longo, emoji
 │       ├── ecommerce.ts             # SKU, EAN, pedido, status pedido, quantidade, frete
 │       ├── geo.ts                   # Latitude, longitude, IPv4, IPv6
@@ -80,6 +94,7 @@
 │   ├── generators.test.ts           # Suite de 216 testes (100%)
 │   ├── stress.test.ts               # Teste de stress dos geradores
 │   ├── terminal.ts                  # Runner interativo/direto das template tags
+│   ├── check_consistency.js             # Valida consistência do pacote e documentação
 │   └── server/
 │       ├── server.ts                # Endpoint local POST /test-tags
 │       └── server.test.ts           # Testes HTTP do servidor local
@@ -88,8 +103,8 @@
 │   └── workflows/
 │       ├── test.yml                 # CI: roda testes em push/PR
 │       └── release.yml              # CD: publica no npm e cria release via tag
-├── check_consistency.js             # Valida consistência do pacote e documentação
-├── AGENTS.md                            # Contexto para agentes de IA (lido automaticamente)
+├── AGENTS.md                        # Contexto para agentes de IA (lido automaticamente)
+├── AUDIT_PROTOCOL.md                # Protocolo de auditoria e evolução (antigo ABOUT.md)
 ├── assets/
 │   └── images/
 │       ├── icon.png
@@ -215,7 +230,9 @@ As listas de documentos, contato, UUID e placa usam espaço como separador. As l
 
 ## 6. TESTES
 
-- **Execução**: `npm test` (compila com `tsc` e roda com `node`)
+- **Execução**: `npm test` = `check:consistency` + compilação de `test/generators.test.ts`
+  para `dist/insomnia-plugin-dados-falsos/` + execução dos 216 testes de geradores
+  + `test:server` (6 testes HTTP via `tsx --test`).
 - **CI**: `npm test` (consistência, compilação dos testes e execução no Node.js)
 - **Cobertura atual**: 216 testes, 100% de aprovação
 - **Padrão**:
@@ -254,6 +271,8 @@ test('minhaTag: deve ser válido em 1000 iterações', () => {
 | `npm run test:server:serve` | Inicia o endpoint local em `127.0.0.1:3000` |
 | `npm run test:watch` | Recompila testes ao salvar |
 | `npm run test:stress` | 100 execuções consecutivas |
+| `npm run typecheck` | `tsc --noEmit` no projeto + checagem estrita de `test/server/` |
+| `npm run check:consistency` | Valida versão, contagem de tags e de testes contra o código |
 | `npm run clean` | Remove `dist/` e arquivos compilados |
 
 ---
@@ -354,6 +373,7 @@ Toda alteração deve manter estes arquivos sincronizados:
 | `src/main.ts` | Descrição e contagem de tags no JSDoc |
 | `package.json` | `version` e `insomnia.version` |
 | `AGENTS.md` | Este arquivo — estrutura, contagens, regras |
+| `AUDIT_PROTOCOL.md` | Processo, fases, regras de Git (só se o processo mudar) |
 
 **Checklist mínimo para qualquer nova tag:**
 - [ ] Generator + validador implementados
@@ -388,4 +408,22 @@ Toda alteração deve manter estes arquivos sincronizados:
 | Dependências de produção | 0 |
 | Performance média por gerador | < 0,01 ms |
 
+> **Nota:** os números desta tabela são validados por `npm run check:consistency`,
+> que lê a versão do `package.json`. Se o `package.json` estiver desatualizado
+> em relação à versão de referência do produto, o `check_consistency` passa
+> mesmo assim — ele valida consistência interna, não a versão de referência.
+> A versão de referência do produto é declarada em `AUDIT_PROTOCOL.md`.
+
 **Última atualização:** 2026-12-17
+
+---
+
+## 13. PROTOCOLO DE AUDITORIA
+
+Este arquivo é contexto factual do produto. Para processo de trabalho
+(fases de Discovery → Auditoria → Plano → Implementação → Validação),
+regras de Git, versionamento, priorização e padrão de comunicação,
+consulte `AUDIT_PROTOCOL.md`.
+
+**Não duplicar em `AUDIT_PROTOCOL.md`:** estrutura de pastas, contagens,
+versão, comandos, regras de negócio. Essas informações vivem aqui.

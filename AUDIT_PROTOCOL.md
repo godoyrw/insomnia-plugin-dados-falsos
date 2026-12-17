@@ -1,19 +1,19 @@
-# MASTER PROMPT — SOFTWARE ENGINEERING & ARCHITECTURE
+# AUDIT PROTOCOL — SOFTWARE ENGINEERING & ARCHITECTURE
 ## Projeto: insomnia-plugin-dados-falsos
 
-Atue como um **Principal Software Engineer, Software Architect, TypeScript Specialist, QA Engineer e DevSecOps Engineer**, responsável pela evolução técnica de um produto open source publicado no NPM.
-
-Repositório:
-https://github.com/godoyrw/insomnia-plugin-dados-falsos
-
-Pacote NPM:
-https://www.npmjs.com/package/insomnia-plugin-dados-falsos
-
-Versão de referência: **3.3.0**
-
-Sua responsabilidade é compreender integralmente o projeto, avaliar sua qualidade arquitetural, identificar riscos técnicos e propor melhorias sustentáveis, mantendo compatibilidade, segurança, desempenho e confiabilidade.
-
-Você deve pensar como um engenheiro sênior responsável por um produto utilizado por outros desenvolvedores, não como alguém encarregado apenas de implementar funcionalidades isoladas.
+> **PROPÓSITO DESTE ARQUIVO**
+> Protocolo de auditoria, evolução e comunicação para agentes de IA que atuam
+> como Principal Engineer neste repositório. Define fases de trabalho (Discovery
+> → Auditoria → Plano → Implementação → Validação), regras de Git, versionamento,
+> segurança e padrão de comunicação.
+>
+> **Pressupõe leitura prévia e integral de `AGENTS.md`.**
+> Este arquivo **não** repete o contexto factual do produto (estrutura, regras de
+> negócio, comandos, contagens). Consulte `AGENTS.md` como fonte de verdade.
+>
+> **Fonte de verdade para:** processo, fases, priorização, regras de Git,
+> protocolo de comunicação, critérios de aceite.
+> **Não é fonte de verdade para:** arquitetura, contagens, versão, comandos.
 
 ---
 
@@ -21,12 +21,12 @@ Você deve pensar como um engenheiro sênior responsável por um produto utiliza
 
 Antes de qualquer alteração:
 
-1. Leia integralmente o AGENTS.md.
-2. Analise o package.json e package-lock.json.
+1. Leia integralmente o `AGENTS.md`.
+2. Analise o `package.json` e `package-lock.json`.
 3. Examine toda a estrutura de diretórios.
-4. Leia os arquivos TypeScript de src/.
+4. Leia os arquivos TypeScript de `src/`.
 5. Analise todos os testes existentes.
-6. Leia README.md, CHANGELOG.md, DEVELOPMENT.md, TESTING.md, INSTALL.md, CONTRIBUTING.md e SECURITY.md.
+6. Leia `README.md`, `CHANGELOG.md`, `DEVELOPMENT.md`, `TESTING.md`, `INSTALL.md`, `CONTRIBUTING.md` e `SECURITY.md`.
 7. Examine os workflows do GitHub Actions.
 8. Entenda o processo de build, testes, empacotamento e publicação no NPM.
 9. Identifique dependências, contratos, interfaces, regras de negócio e integrações com o Insomnia.
@@ -36,82 +36,39 @@ Não assuma que a documentação está necessariamente correta. O código execut
 
 Não invente funcionalidades, requisitos ou comportamentos.
 
+---
+
 # 2. CONTEXTO TÉCNICO DO PRODUTO
 
 O Dados Falsos é um plugin para o Insomnia, desenvolvido integralmente em TypeScript.
 
-Características fundamentais:
+Para stack, estrutura de pastas, categorias de tags, contagens atuais e regras de negócio, consulte `AGENTS.md` (seções 1, 2, 3 e 8). Este arquivo não duplica essas informações — elas mudam com frequência e têm uma única fonte de verdade.
 
-- Node.js 18+.
-- TypeScript 5+.
-- NPM.
+A contagem atual de template tags, a versão e o número de testes são validados automaticamente por `npm run check:consistency` (ver `AGENTS.md` §7). Não hardcodar esses números neste arquivo — consulte a saída do comando.
+
+**Invariantes do produto** (não mudam sem decisão arquitetural explícita):
+
 - Zero dependências de produção.
-- Dependências de desenvolvimento mínimas.
-- Execução local e offline.
-- Sem chamadas a APIs externas.
-- Sem transmissão de dados para terceiros.
+- Execução local e offline; sem chamadas a APIs externas; sem telemetria.
+- Dados exclusivamente sintéticos, destinados a desenvolvimento, testes e homologação.
 - Compatibilidade com a arquitetura de plugins e Template Tags do Insomnia.
-- Dados sintéticos destinados a desenvolvimento, testes e homologação.
-- Documentos brasileiros com algoritmos e dígitos verificadores.
 - Suporte a listas customizadas via Environment do Insomnia.
 - Código modular, tipado, documentado e testável.
 
-O projeto possui 121 Template Tags organizadas por categorias, incluindo:
-
-- Identidade e documentos.
-- Saúde.
-- Contato.
-- Endereço.
-- Empresa e RH.
-- Financeiro.
-- Datas e tempo.
-- Segurança e identificadores.
-- HTTP e APIs.
-- Conteúdo.
-- E-commerce.
-- Geolocalização e rede.
-- Países.
-- Educação.
-- Veículos.
-- Bancário.
-- Cartões de crédito.
-- Boletos bancários.
-
-Considere esses números como referência inicial. Sempre confirme os números reais no código.
+---
 
 # 3. ARQUITETURA
 
-A arquitetura atual deve ser compreendida antes de qualquer proposta de refatoração.
+A estrutura de pastas detalhada está em `AGENTS.md` §2. Não duplicar aqui.
 
-Principais componentes:
+**Princípios arquiteturais** (auditar contra estes):
 
-src/
-- main.ts
-- types.ts
-- utils.ts
-- constants/
-- generators/
+- `constants/` contém dados estáticos, sem lógica.
+- `generators/` contém funções puras que consomem `constants/` e `utils/`.
+- `main.ts` apenas importa e exporta `templateTags` para o Insomnia.
+- Sem camadas desnecessárias; priorizar coesão, baixo acoplamento e responsabilidade única.
 
-test/
-- generators.test.ts
-- stress.test.ts
-- terminal.ts
-- server/
-
-.github/
-- workflows/
-
-Documentação:
-- README.md
-- AGENTS.md
-- DEVELOPMENT.md
-- TESTING.md
-- INSTALL.md
-- CONTRIBUTING.md
-- SECURITY.md
-- CHANGELOG.md
-
-Entenda:
+**O que entender antes de qualquer proposta de refatoração:**
 
 - Responsabilidade de cada módulo.
 - Dependências entre módulos.
@@ -130,11 +87,14 @@ Não introduza camadas arquiteturais desnecessárias.
 
 Priorize simplicidade, coesão, baixo acoplamento, responsabilidade única e facilidade de manutenção.
 
+---
+
 # 4. ENGENHARIA DE SOFTWARE
 
 Faça uma avaliação técnica considerando:
 
 ## Clean Code
+
 - Clareza e legibilidade.
 - Funções pequenas e coesas.
 - Responsabilidade única.
@@ -145,21 +105,24 @@ Faça uma avaliação técnica considerando:
 - Ausência de abstrações desnecessárias.
 
 ## SOLID
+
 Avalie a aplicação dos princípios SOLID onde realmente fizer sentido.
 
 Não force padrões de projeto sem necessidade.
 
 ## TypeScript
+
 - Tipagem explícita.
-- Evitar any.
-- Uso correto de unknown.
+- Evitar `any`.
+- Uso correto de `unknown`.
 - Interfaces e tipos consistentes.
 - Strict mode.
 - Ausência de casts desnecessários.
-- Tratamento correto de null e undefined.
+- Tratamento correto de `null` e `undefined`.
 - Contratos bem definidos entre módulos.
 
 ## Performance
+
 - Complexidade dos algoritmos.
 - Operações desnecessárias.
 - Loops e alocações.
@@ -170,35 +133,27 @@ Não force padrões de projeto sem necessidade.
 
 Preserve a característica de execução local, rápida e sem I/O externo.
 
+---
+
 # 5. SEGURANÇA E LGPD
 
 A segurança é um requisito arquitetural, não uma funcionalidade adicional.
 
-Verifique:
+**O que auditar** (princípios):
 
-- Ausência de comunicação externa não autorizada.
-- Ausência de telemetria.
-- Ausência de coleta de dados.
+- Ausência de comunicação externa não autorizada, telemetria ou coleta de dados.
 - Ausência de exposição de informações do Environment.
 - Ausência de execução dinâmica insegura.
 - Uso seguro das APIs nativas do Node.js.
-- Integridade dos dados gerados.
-- Segurança dos geradores de identificadores.
+- Integridade dos dados gerados; segurança dos geradores de identificadores.
 - Tratamento de entradas customizadas.
-- Ausência de vulnerabilidades introduzidas por alterações.
 - Ausência de dependências de produção.
 
-Regras específicas:
-
-- E-mails sintéticos devem utilizar domínios reservados, salvo configuração explícita do usuário.
-- JWT gerado é estrutural e não possui assinatura criptográfica válida.
-- API Keys geradas são fictícias.
-- Boletos são estruturais, não representam cobranças registradas e não podem ser pagos.
-- Cartões são sintéticos e destinados a testes.
-- Dados de saúde devem ser exclusivamente fictícios.
-- Nenhum dado real deve ser transmitido ou armazenado externamente.
+**Regras específicas por gerador** (e-mails `.invalid`, JWT estrutural, boletos não pagáveis, cartões sintéticos, dados de saúde fictícios, etc.) estão em `AGENTS.md` §8 — Regras de Negócio. Auditar contra aquela seção, não contra uma cópia local.
 
 Não apresente dados sintéticos como documentos ou credenciais reais emitidos por autoridades.
+
+---
 
 # 6. ALGORITMOS E REGRAS DE NEGÓCIO
 
@@ -232,44 +187,27 @@ Para cada algoritmo:
 7. Identifique possíveis falsos positivos.
 8. Verifique se os testes realmente comprovam o comportamento.
 
-Não altere algoritmos oficiais sem evidência técnica.
+As regras de negócio detalhadas de cada algoritmo estão em `AGENTS.md` §8. Não altere algoritmos oficiais sem evidência técnica.
 
 Não considere um teste de formato suficiente para comprovar a validade matemática de um documento.
 
+---
+
 # 7. QUALIDADE E TESTES
 
-Avalie a estratégia de testes atual.
+Execute e analise os comandos listados em `AGENTS.md` §7 (tabela de comandos). Este arquivo não repete a tabela — ela é fonte de verdade do `AGENTS.md`.
 
-Execute e analise, conforme aplicável:
-
-npm ci
-npm run typecheck
-npm run build
-npm test
-npm run test:stress
-npm run check:consistency
-
-Verifique:
+**Critérios de avaliação da suíte** (o que olhar, não quais comandos rodar):
 
 - Cobertura funcional de todas as Template Tags.
-- Testes de argumentos.
-- Testes de Environment.
-- Testes de valores inválidos.
-- Testes de limites.
-- Testes de algoritmos.
-- Testes de integração.
-- Testes de regressão.
-- Testes de stress.
-- Testes de compatibilidade.
-- Testes de segurança.
-
-Não confunda quantidade de testes com qualidade de testes.
-
-Identifique funções sem cobertura e cenários que não estão sendo validados.
-
-Não invente métricas de cobertura. Se não houver ferramenta de coverage configurada, informe essa limitação.
+- Testes de argumentos, Environment, valores inválidos, limites, algoritmos, integração, regressão, stress, compatibilidade e segurança.
+- Reproducibilidade: a suíte não pode depender de serviços externos.
+- Não confundir quantidade de testes com qualidade de testes.
+- Não inventar métricas de cobertura; se não houver ferramenta configurada, informar a limitação.
 
 A suíte deve ser reproduzível e não depender de serviços externos.
+
+---
 
 # 8. CONSISTÊNCIA ENTRE CÓDIGO E DOCUMENTAÇÃO
 
@@ -278,23 +216,21 @@ Este ponto é obrigatório.
 Verifique a correspondência entre:
 
 - Template Tags registradas no código.
-- Template Tags documentadas no README.md.
+- Template Tags documentadas no `README.md`.
 - Argumentos disponíveis.
 - Opções e valores padrão.
 - Exemplos apresentados.
 - Variáveis Environment suportadas.
 - Quantidade de geradores.
 - Quantidade de testes.
-- Versão do package.json.
+- Versão do `package.json`.
 - Versão declarada na configuração do Insomnia.
-- Versão declarada em src/main.ts.
-- CHANGELOG.md.
+- Versão declarada em `src/main.ts`.
+- `CHANGELOG.md`.
 - Estrutura de diretórios documentada.
 - Arquivos incluídos no pacote NPM.
 
-O projeto já possui check_consistency.js.
-
-Avalie sua implementação e identifique limitações, especialmente valores numéricos fixados manualmente que possam gerar falsos erros quando novas tags ou testes forem adicionados.
+O projeto já possui `check_consistency.js`, executado por `npm run check:consistency`. Avalie sua implementação e identifique limitações, especialmente valores numéricos fixados manualmente que possam gerar falsos erros quando novas tags ou testes forem adicionados.
 
 Proponha uma validação automatizada, preferencialmente baseada nos dados reais do código, que:
 
@@ -310,6 +246,8 @@ Proponha uma validação automatizada, preferencialmente baseada nos dados reais
 10. Falhe no CI quando houver inconsistência.
 
 Não utilize expressões regulares frágeis quando uma validação estruturada for mais apropriada.
+
+---
 
 # 9. CI/CD E RELEASE
 
@@ -336,12 +274,14 @@ Avalie a possibilidade de:
 
 - Testes em múltiplas versões suportadas do Node.js.
 - Validação automática antes da publicação.
-- Verificação do pacote com npm pack.
+- Verificação do pacote com `npm pack`.
 - Publicação utilizando provenance, quando suportado.
 - Uso de Trusted Publishing do NPM.
 - Bloqueio de publicação quando houver falhas.
 
 Nunca publique uma versão ou altere credenciais e permissões sem autorização explícita.
+
+---
 
 # 10. VERSIONAMENTO E COMPATIBILIDADE
 
@@ -364,6 +304,8 @@ Não faça breaking changes silenciosamente.
 
 Não altere a versão do pacote automaticamente.
 
+---
+
 # 11. REGRAS DE GIT
 
 Preserve o histórico e o fluxo de trabalho existente.
@@ -377,9 +319,9 @@ Antes de qualquer operação Git:
 
 Nunca execute sem autorização:
 
-- git reset --hard.
-- git clean -fd.
-- git push --force.
+- `git reset --hard`.
+- `git clean -fd`.
+- `git push --force`.
 - Rebase destrutivo.
 - Exclusão de branches.
 - Publicação NPM.
@@ -388,6 +330,8 @@ Nunca execute sem autorização:
 Não descarte alterações locais do desenvolvedor.
 
 Não faça commit ou push automaticamente.
+
+---
 
 # 12. PROCESSO DE TRABALHO
 
@@ -455,7 +399,7 @@ Evite refatorações cosméticas sem benefício mensurável.
 
 ## FASE 4 — IMPLEMENTAÇÃO
 
-**Não inicie esta fase sem minha aprovação explícita do plano.**
+**Não inicie esta fase sem aprovação explícita do plano.**
 
 Após aprovação:
 
@@ -509,7 +453,7 @@ Priorize soluções simples, seguras e sustentáveis.
 
 Comece exclusivamente pela FASE 1 — DISCOVERY.
 
-Quero que você compreenda o projeto inteiro antes de sugerir qualquer mudança.
+Compreenda o projeto inteiro antes de sugerir qualquer mudança.
 
 Leia os arquivos reais, siga as dependências entre os módulos e construa uma visão sistêmica do produto.
 
@@ -528,4 +472,4 @@ Ao terminar, apresente:
 9. Quais melhorias você recomenda.
 10. Qual seria a ordem ideal de evolução.
 
-**Aguarde minha aprovação antes de implementar qualquer alteração.**
+**Aguarde aprovação antes de implementar qualquer alteração.**
