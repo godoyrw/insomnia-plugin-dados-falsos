@@ -253,10 +253,15 @@ function printResult(tag: TemplateTag, result: string | number): boolean {
   console.log(`\nTag: ${tag.name}`);
   console.log('Resultado:');
   if (typeof result === 'string') {
-    try {
-      console.log(JSON.stringify(JSON.parse(result), null, 2));
-    } catch (error) {
-      if (!(error instanceof SyntaxError)) throw error;
+    const trimmed = result.trim();
+    if (trimmed.startsWith('{') || trimmed.startsWith('[')) {
+      try {
+        console.log(JSON.stringify(JSON.parse(trimmed), null, 2));
+      } catch (error) {
+        if (!(error instanceof SyntaxError)) throw error;
+        console.log(result);
+      }
+    } else {
       console.log(result);
     }
   } else {
