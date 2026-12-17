@@ -1,7 +1,7 @@
 # PROJETO: insomnia-plugin-dados-falsos
 
 **VERSÃO:** v3.1.5
-**OBJETIVO:** Plugin Insomnia para gerar dados falsos realistas em português brasileiro com 108 template tags, cobrindo identidade, documentos, saúde, veicular, contato, endereço, empresa, financeiro, e-commerce, geolocalização, educação, cartão de crédito e mais.
+**OBJETIVO:** Plugin Insomnia para gerar dados falsos realistas em português brasileiro com 111 template tags, cobrindo identidade, documentos, saúde, veicular, contato, endereço, empresa, financeiro, e-commerce, geolocalização, educação, cartões e boletos bancários sintéticos.
 
 ---
 
@@ -37,7 +37,7 @@
 │   │   ├── enums.ts                 # Planos, status, tipos de frete, emojis, etc.
 │   │   ├── countries.ts             # Países com código ISO, DDI, moeda
 │   │   ├── http.ts                  # Status HTTP e valores comuns de headers
-│   │   └── templateTags.ts          # Definição das 108 template tags
+│   │   └── templateTags.ts          # Definição das 111 template tags
 │   └── generators/
 │       ├── identity.ts              # Nomes, username, gênero, data de nascimento
 │       ├── cpf.ts                   # CPF — geração, validarCpf, genCpf(context) + CPF_LIST
@@ -70,10 +70,11 @@
 │       ├── professionalRegistration.ts  # Conselhos profissionais (CRM, CREA, OAB, CRO, COREN)
 │       ├── tituloEleitor.ts         # Título de Eleitor — genTituloEleitor, validarTituloEleitor
 │       ├── bancario.ts              # Agência, conta e Pix
+│       ├── boleto.ts                # Código de barras, linha digitável e DVs de boleto
 │       ├── education.ts             # Instituição, curso e dados acadêmicos
 │       └── creditCard.ts            # Cartões sintéticos, testes negativos, validade e titular
 ├── test/
-│   ├── generators.test.ts           # Suite de 190 testes (100%)
+│   ├── generators.test.ts           # Suite de 196 testes (100%)
 │   ├── stress.test.ts               # Teste de stress dos geradores
 │   └── terminal.ts                  # Runner interativo/direto das template tags
 ├── dist/                            # Código compilado (gerado — não versionar)
@@ -206,7 +207,7 @@ As listas de documentos, contato, UUID e placa usam espaço como separador. As l
 
 - **Execução**: `npm test` (compila com `tsc` e roda com `node`)
 - **CI**: `npx tsx test/generators.test.ts` (sem compilação prévia)
-- **Cobertura atual**: 190 testes, 100% de aprovação
+- **Cobertura atual**: 196 testes, 100% de aprovação
 - **Padrão**:
 
 ```typescript
@@ -237,7 +238,7 @@ test('minhaTag: deve ser válido em 1000 iterações', () => {
 | `npm install` | Instala devDependencies |
 | `npm run build` | Compila TypeScript para `dist/` |
 | `npm run dev` | Watch mode — recompila ao salvar |
-| `npm test` | Executa os 190 testes |
+| `npm test` | Executa os 196 testes |
 | `npm run test:terminal` | Executa e valida tags manualmente no terminal |
 | `npm run test:watch` | Recompila testes ao salvar |
 | `npm run test:stress` | 100 execuções consecutivas |
@@ -253,6 +254,7 @@ test('minhaTag: deve ser válido em 1000 iterações', () => {
 - **PIS/PASEP**: DV pelo algoritmo da Caixa Econômica Federal (módulo 11).
 - **CNS**: gerado derivado de PIS válido, algoritmo do Ministério da Saúde.
 - **EAN-13**: dígito verificador GS1.
+- **Boletos bancários**: código de barras com 44 dígitos e DV geral módulo 11; linha digitável com 47 dígitos, três DVs módulo 10 e DV geral. Fator de vencimento reiniciado em 1000 em 22/02/2025. O campo livre é aleatório, portanto os valores são estruturais e não pagáveis.
 - **Placas**: formato antigo `AAA9999` e Mercosul `AAA9A99` — letras sem I, O, Q.
 - **UUID**: padrão RFC 4122 v4.
 - **Senha**: mínimo 12 caracteres, maiúscula + minúscula + número + especial.
@@ -360,13 +362,13 @@ Toda alteração deve manter estes arquivos sincronizados:
 
 | Métrica | Valor |
 |---|---|
-| Template Tags | 108 |
-| Generators | 28 |
-| Validadores exportados | 14 |
+| Template Tags | 111 |
+| Generators | 29 |
+| Validadores exportados | 16 |
 | Listas via Environment | 15 |
-| Testes | 190 |
+| Testes | 196 |
 | Taxa de aprovação | 100% |
 | Dependências de produção | 0 |
 | Performance média por gerador | < 0,01 ms |
 
-**Última atualização:** 2026-12-16
+**Última atualização:** 2026-12-17

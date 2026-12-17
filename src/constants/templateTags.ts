@@ -187,6 +187,11 @@ import {
   genPixAleatoria,
   genTipoConta
 } from '../generators/bancario';
+import {
+  genBoletoCompleto,
+  genCodigoBarrasBoleto,
+  genLinhaDigitavelBoleto
+} from '../generators/boleto';
 
 // Importa geradores de educação
 import {
@@ -1081,6 +1086,27 @@ export const templateTags: TemplateTag[] = [
     description: 'Chave Pix de telefone no formato internacional +55',
     args: [],
     run: async (context) => genChavePixTelefone(context)
+  },
+  {
+    name: 'linhaDigitavel',
+    displayName: 'dados-falsos → linhaDigitavel',
+    description: 'Linha digitável bancária sintética (47 dígitos com DV)',
+    args: [],
+    run: async () => genLinhaDigitavelBoleto()
+  },
+  {
+    name: 'codigoBarrasBoleto',
+    displayName: 'dados-falsos → codigoBarrasBoleto',
+    description: 'Código de barras bancário sintético (44 dígitos com DV)',
+    args: [],
+    run: async () => genCodigoBarrasBoleto()
+  },
+  {
+    name: 'boletoCompleto',
+    displayName: 'dados-falsos → boletoCompleto',
+    description: 'Objeto com linha digitável e código de barras correlacionados',
+    args: [],
+    run: async () => JSON.stringify(genBoletoCompleto())
   },
 
   // ========================================================================

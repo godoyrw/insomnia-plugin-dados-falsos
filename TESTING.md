@@ -6,7 +6,7 @@ Documentação completa sobre os testes de qualidade do plugin Dados Falsos.
 
 O projeto inclui uma suite de testes de qualidade que valida todos os geradores de dados. Os testes garantem que os dados gerados seguem os padrões brasileiros e formatos esperados.
 
-A suite cobre as 108 template tags do plugin com 190 testes organizados por categoria, cobrindo validação de formato, regras de negócio e cenários de stress para os geradores.
+A suite cobre as 111 template tags do plugin com 196 testes organizados por categoria, cobrindo validação de formato, regras de negócio e cenários de stress para os geradores.
 
 | Categoria | Escopo |
 |-----------|--------|
@@ -26,6 +26,7 @@ A suite cobre as 108 template tags do plugin com 190 testes organizados por cate
 | PIS/PASEP | PIS com validação oficial |
 | Título de Eleitor | Título com validação oficial |
 | Bancário | Agência, conta, bancos, tipos de conta e chaves Pix |
+| Boletos bancários | Código de barras, linha digitável, módulos 10/11 e correlação entre formatos |
 | Veicular | Placas antigas e Mercosul |
 | Cartão de Crédito | Número, bandeira, CVV, validade, testes negativos e dados do titular |
 | HTTP e APIs | Status, método, valores individuais de headers, Bearer token e IDs de correlação/idempotência |
@@ -67,7 +68,7 @@ Após executar o gerador, o runner usa o validador semântico existente quando d
 
 ## Estrutura dos Testes
 
-Os testes estão em `test/generators.test.ts` e cobrem as 108 template tags com 190 testes de validação.
+Os testes estão em `test/generators.test.ts` e cobrem as 111 template tags com 196 testes de validação.
 
 ### Categorias de Testes
 
@@ -87,6 +88,7 @@ Os testes estão em `test/generators.test.ts` e cobrem as 108 template tags com 
 - **PIS/PASEP**: pis
 - **Título de Eleitor**: tituloEleitor (incluindo 1000 iterações de validação)
 - **Bancário**: agencia, conta, pixAleatoria, codigoBanco, tipoConta, chavePixCpf, chavePixEmail e chavePixTelefone (incluindo 1000 iterações para agência, conta e Pix aleatória)
+- **Boletos bancários**: linhaDigitavel, codigoBarrasBoleto e boletoCompleto (formato, DVs, 1000 iterações e correlação dos formatos)
 - **Veicular**: placa, placaAntiga e placaMercosul
 - **Cartão de Crédito**: numeroCartao, bandeiraCartao, cvv, validadeCartao, cartaoCompleto
 - **HTTP e APIs**: statusHttp, metodoHttp, contentType, accept, acceptLanguage, cacheControl, userAgent, authorizationBearer, correlationId, idempotencyKey
@@ -99,8 +101,8 @@ Os testes estão em `test/generators.test.ts` e cobrem as 108 template tags com 
 ──────────────────────────────────────────────────
   Resultados
 ──────────────────────────────────────────────────
-  Total   190 testes
-  Passou  190
+  Total   196 testes
+  Passou  196
   Score   100%
 ──────────────────────────────────────────────────
 ```
@@ -156,6 +158,10 @@ Os testes estão em `test/generators.test.ts` e cobrem as 108 template tags com 
 - agencia (3), conta (4), pixAleatoria (3), registro das novas tags (1)
 - codigoBanco (1), tipoConta (1), chavePixCpf (1), chavePixEmail (1), chavePixTelefone (1)
 
+**Boletos bancários (6 testes)**
+- registro das tags (1), código de barras (1), linha digitável (1)
+- geração e validação em 1000 iterações (1), rejeição de DVs alterados (1), correlação entre formatos (1)
+
 **Veicular (6 testes)**
 - placa: tamanho (1), formato geral (1)
 - placaAntiga: formato AAA9999 (1), letras e dígitos (1)
@@ -183,6 +189,7 @@ A suite valida:
 - ✅ Geolocalização (latitude, longitude, IP)
 - ✅ E-commerce (SKU, EAN, pedidos)
 - ✅ Dados de saúde e conselhos profissionais
+- ✅ Boletos bancários sintéticos com validação dos módulos 10/11 e correlação dos formatos
 - ✅ Cartões de crédito sintéticos com validação por Luhn
 - ✅ Utilitários HTTP e APIs (status, método, valores individuais de headers, Bearer token, correlação/idempotência)
 

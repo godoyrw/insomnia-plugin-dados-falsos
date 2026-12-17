@@ -16,7 +16,7 @@
 │   │   ├── enums.ts                 # Status, planos, tipos, emojis
 │   │   ├── countries.ts             # Países, códigos ISO, telefones, moedas
 │   │   ├── http.ts                  # Status HTTP e valores comuns de headers
-│   │   └── templateTags.ts          # Definição das 108 template tags
+│   │   └── templateTags.ts          # Definição das 111 template tags
 │   └── generators/
 │       ├── identity.ts              # Nomes e dados demográficos
 │       ├── cpf.ts                   # CPF — geração, validação, CPF_LIST
@@ -44,10 +44,11 @@
 │       ├── professionalRegistration.ts  # Conselhos profissionais (CRM, CREA, OAB...)
 │       ├── tituloEleitor.ts         # Título de Eleitor
 │       ├── bancario.ts              # Dados bancários (agência, conta, pix)
+│       ├── boleto.ts                # Boletos sintéticos, linha digitável e validação
 │       ├── education.ts             # Dados acadêmicos (instituição, curso, nível, status)
 │       └── creditCard.ts            # Cartões sintéticos, testes negativos e titular
 ├── test/
-│   ├── generators.test.ts           # Suite de 190 testes (100%)
+│   ├── generators.test.ts           # Suite de 196 testes (100%)
 │   ├── stress.test.ts               # Teste de stress dos geradores
 │   └── terminal.ts                  # Runner interativo/direto das template tags
 ├── dist/                            # Código compilado (gerado pelo build)
@@ -82,7 +83,7 @@
 ```bash
 npm install    # instala devDependencies (typescript, tsx, @types/node)
 npm run build  # compila para dist/
-npm test       # executa os 190 testes
+npm test       # executa os 196 testes
 ```
 
 ## Comandos disponíveis
