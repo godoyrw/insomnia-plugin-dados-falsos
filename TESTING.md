@@ -6,7 +6,7 @@ Documentação completa sobre os testes de qualidade do plugin Dados Falsos.
 
 O projeto inclui uma suite de testes de qualidade que valida todos os geradores de dados. Os testes garantem que os dados gerados seguem os padrões brasileiros e formatos esperados.
 
-A suite cobre as 111 template tags do plugin com 200 testes de geradores, além de 6 testes HTTP para o endpoint local de integração. Os testes dos geradores verificam formato, regras de negócio e cenários de stress.
+A suite cobre as 111 template tags do plugin com 202 testes de geradores, além de 6 testes HTTP para o endpoint local de integração. Os testes dos geradores verificam formato, regras de negócio e cenários de stress.
 
 | Categoria | Escopo |
 |-----------|--------|
@@ -83,7 +83,7 @@ O servidor escuta apenas no loopback e limita o body a 64 KiB. Os testes automat
 
 ## Estrutura dos Testes
 
-Os 200 testes dos geradores estão em `test/generators.test.ts`. Os 6 testes HTTP do servidor local estão em `test/server/server.test.ts`.
+Os 202 testes dos geradores estão em `test/generators.test.ts`. Os 6 testes HTTP do servidor local estão em `test/server/server.test.ts`.
 
 ### Categorias de Testes
 
@@ -116,8 +116,8 @@ Os 200 testes dos geradores estão em `test/generators.test.ts`. Os 6 testes HTT
 ──────────────────────────────────────────────────
   Resultados
 ──────────────────────────────────────────────────
-  Total   200 testes
-  Passou  200
+  Total   202 testes
+  Passou  202
   Score   100%
 ──────────────────────────────────────────────────
 ```
