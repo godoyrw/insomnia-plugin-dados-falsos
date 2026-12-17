@@ -45,9 +45,9 @@
 │       ├── tituloEleitor.ts         # Título de Eleitor
 │       ├── bancario.ts              # Dados bancários (agência, conta, pix)
 │       ├── education.ts             # Dados acadêmicos (instituição, curso, nível, status)
-│       └── creditCard.ts            # Cartões de crédito sintéticos (Luhn, bandeira, CVV, validade)
+│       └── creditCard.ts            # Cartões sintéticos, testes negativos e titular
 ├── test/
-│   ├── generators.test.ts           # Suite de 186 testes (100%)
+│   ├── generators.test.ts           # Suite de 190 testes (100%)
 │   ├── stress.test.ts               # Teste de stress dos geradores
 │   └── terminal.ts                  # Runner interativo/direto das template tags
 ├── dist/                            # Código compilado (gerado pelo build)
@@ -82,7 +82,7 @@
 ```bash
 npm install    # instala devDependencies (typescript, tsx, @types/node)
 npm run build  # compila para dist/
-npm test       # executa os 186 testes
+npm test       # executa os 190 testes
 ```
 
 ## Comandos disponíveis

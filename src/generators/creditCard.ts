@@ -12,6 +12,20 @@
  */
 
 import { randInt, pickRandom } from '../utils';
+import { genFullName } from './identity';
+
+export type CardValidityFormat = 'MM/YY' | 'MM/YYYY';
+
+export interface CartaoCompletoOptions {
+  luhnInvalido?: boolean;
+  validadeVencida?: boolean;
+  formatoValidade?: CardValidityFormat;
+}
+
+interface CardValidityParts {
+  mes: string;
+  ano: string;
+}
 
 /**
  * Definição de uma bandeira de cartão suportada.
@@ -79,18 +93,21 @@ function calcularDigitoLuhn(numeroParcial: string): number {
 }
 
 /**
- * Gera número de cartão de crédito válido (algoritmo de Luhn) para
- * uma bandeira específica ou aleatória.
+ * Gera número de cartão de crédito para uma bandeira específica ou aleatória.
+ * Por padrão, o número é válido pelo algoritmo de Luhn; `luhnInvalido` permite
+ * gerar um número estruturalmente válido com dígito verificador incorreto.
  *
  * @param {string} [bandeira] Nome da bandeira (ex: "Visa", "Mastercard").
  * Se omitido ou não reconhecido, uma bandeira aleatória é usada.
+ * @param {boolean} [luhnInvalido=false] Gera número inválido por Luhn para testes negativos.
  * @returns {string} Número do cartão, apenas dígitos.
  *
  * @example
  * genNumeroCartao() // "4539148803436467"
  * genNumeroCartao('American Express') // "374245455400126"
+ * genNumeroCartao('Visa', true) // número Visa com Luhn inválido
  */
-export function genNumeroCartao(bandeira?: string): string {
+export function genNumeroCartao(bandeira?: string, luhnInvalido: boolean = false): string {
   const brand = resolveBrand(bandeira);
   const prefix = pickRandom(brand.prefixes);
   const remaining = brand.length - prefix.length - 1;
@@ -98,8 +115,9 @@ export function genNumeroCartao(bandeira?: string): string {
   const middle = Array.from({ length: remaining }, () => randInt(0, 9)).join('');
   const partial = prefix + middle;
   const checkDigit = calcularDigitoLuhn(partial);
+  const finalDigit = luhnInvalido ? (checkDigit + 1) % 10 : checkDigit;
 
-  return partial + checkDigit;
+  return partial + finalDigit;
 }
 
 /**
@@ -135,47 +153,86 @@ export function genCvv(bandeira?: string): string {
 }
 
 /**
- * Gera uma data de validade futura no formato MM/YY (entre 1 e 5
- * anos a partir do ano atual).
+ * Gera uma validade de cartão futura ou vencida.
  *
- * @returns {string} Data de validade no formato MM/YY.
+ * @param {CardValidityFormat} [formato='MM/YY'] Formato da validade.
+ * @param {boolean} [vencida=false] Gera data vencida para testes negativos.
+ * @returns {string} Data de validade no formato selecionado.
  *
  * @example
  * genValidadeCartao() // "08/29"
+ * genValidadeCartao('MM/YYYY') // "08/2030"
+ * genValidadeCartao('MM/YY', true) // "08/23"
  */
-export function genValidadeCartao(): string {
-  const mes = String(randInt(1, 12)).padStart(2, '0');
-  const anoAtual = new Date().getFullYear() % 100;
-  const ano = String(anoAtual + randInt(1, 5)).padStart(2, '0');
+export function genValidadeCartao(
+  formato: CardValidityFormat = 'MM/YY',
+  vencida: boolean = false
+): string {
+  if (formato !== 'MM/YY' && formato !== 'MM/YYYY') {
+    throw new Error(`Formato de validade não suportado: ${formato}`);
+  }
 
-  return `${mes}/${ano}`;
+  const { mes, ano } = gerarPartesValidade(vencida);
+  const anoFormatado = formato === 'MM/YYYY' ? ano : ano.slice(-2);
+  return `${mes}/${anoFormatado}`;
+}
+
+function gerarPartesValidade(vencida: boolean): CardValidityParts {
+  const anoAtual = new Date().getFullYear();
+  const deslocamentoAno = randInt(1, 5) * (vencida ? -1 : 1);
+
+  return {
+    mes: String(randInt(1, 12)).padStart(2, '0'),
+    ano: String(anoAtual + deslocamentoAno)
+  };
 }
 
 /**
  * Gera um conjunto completo de dados de cartão de crédito
- * (número, bandeira, CVV e validade) coerentes entre si.
+ * (número, bandeira, CVV, validade e titular). Por padrão, o número é válido
+ * por Luhn e a validade é futura. Inclui mês e ano em campos separados.
  *
  * @param {string} [bandeira] Nome da bandeira desejada.
- * @returns {{ numero: string; bandeira: string; cvv: string; validade: string }}
+ * @param {CartaoCompletoOptions} [options] Opções para testes negativos e formato da validade.
+ * @returns {{ numero: string; bandeira: string; cvv: string; validade: string; mesValidade: string; anoValidade: string; titular: string }}
  * Objeto com os dados do cartão.
  *
  * @example
  * genCartaoCompleto()
- * // { numero: "4539148803436467", bandeira: "Visa", cvv: "382", validade: "08/29" }
+ * // { numero: "4539148803436467", bandeira: "Visa", cvv: "382", validade: "08/30", mesValidade: "08", anoValidade: "2030", titular: "Ana Souza" }
  */
-export function genCartaoCompleto(bandeira?: string): {
+export function genCartaoCompleto(
+  bandeira?: string,
+  options: CartaoCompletoOptions = {}
+): {
   numero: string;
   bandeira: string;
   cvv: string;
   validade: string;
+  mesValidade: string;
+  anoValidade: string;
+  titular: string;
 } {
   const brand = resolveBrand(bandeira);
+  const validityParts = gerarPartesValidade(options.validadeVencida ?? false);
+  const formato = options.formatoValidade ?? 'MM/YY';
+
+  if (formato !== 'MM/YY' && formato !== 'MM/YYYY') {
+    throw new Error(`Formato de validade não suportado: ${formato}`);
+  }
+
+  const anoValidade = formato === 'MM/YYYY'
+    ? validityParts.ano
+    : validityParts.ano.slice(-2);
 
   return {
-    numero: genNumeroCartao(brand.name),
+    numero: genNumeroCartao(brand.name, options.luhnInvalido ?? false),
     bandeira: brand.name,
     cvv: genCvv(brand.name),
-    validade: genValidadeCartao()
+    validade: `${validityParts.mes}/${anoValidade}`,
+    mesValidade: validityParts.mes,
+    anoValidade: validityParts.ano,
+    titular: genFullName()
   };
 }
 

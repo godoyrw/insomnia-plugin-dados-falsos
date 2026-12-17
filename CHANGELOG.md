@@ -9,9 +9,12 @@ e este projeto segue Semantic Versioning.
 
 ### Added
 - Runner de terminal interativo e direto para executar template tags, informar argumentos e simular variáveis de Environment.
+- Opções para gerar números de cartão com Luhn inválido e validades vencidas em cenários de teste negativo.
+- Campos de mês e ano da validade e nome do titular no objeto `cartaoCompleto`.
 
 ### Changed
 - As tags `cvv` e `cartaoCompleto` aceitam uma bandeira opcional para gerar valores coerentes.
+- `validadeCartao` e `cartaoCompleto` suportam os formatos `MM/YY` e `MM/YYYY`.
 - Documentação sincronizada com o catálogo, os testes e o roadmap de funcionalidades pendentes.
 
 ### Deprecated

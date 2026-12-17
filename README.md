@@ -20,7 +20,7 @@
   ![Zero Dependencies](https://img.shields.io/badge/0-Production%20Dependencies-2ea44f)
   ![Official Algorithms](https://img.shields.io/badge/Algorithms-Official-6f42c1)
   ![108 Template Tags](https://img.shields.io/badge/Template%20Tags-108-orange)
-  ![186 Tests](https://img.shields.io/badge/Tests-186%20Passing-success)
+  ![190 Tests](https://img.shields.io/badge/Tests-190%20Passing-success)
   [![Known Vulnerabilities](https://snyk.io/test/github/godoyrw/insomnia-plugin-dados-falsos/badge.svg)](https://snyk.io/test/github/godoyrw/insomnia-plugin-dados-falsos)
   [![Tests](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/test.yml/badge.svg)](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/test.yml)
   [![Release](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/release.yml/badge.svg)](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/release.yml)
@@ -227,14 +227,16 @@ Todos os geradores completam em **menos de 0,01 ms** — sem I/O, sem rede, sem 
 
 | Tag | Descrição | Exemplo |
 |---|---|---|
-| `{% numeroCartao %}` | Número de cartão válido pelo algoritmo de Luhn | 4539148803436467 |
+| `{% numeroCartao %}` | Número sintético válido por Luhn; a opção de teste negativo gera Luhn inválido | 4539148803436467 |
 | `{% numeroCartao Visa %}` | Número de cartão para uma bandeira específica | 4539148803436467 |
 | `{% bandeiraCartao %}` | Bandeira do cartão | Visa |
 | `{% cvv %}` | CVV do cartão | 382 |
 | `{% cvv American Express %}` | CVV com 4 dígitos para Amex | 3821 |
-| `{% validadeCartao %}` | Validade no formato MM/YY | 08/29 |
-| `{% cartaoCompleto %}` | Objeto completo com número, bandeira, CVV e validade | `{...}` |
-| `{% cartaoCompleto American Express %}` | Objeto completo coerente para uma bandeira específica | `{...}` |
+| `{% validadeCartao %}` | Validade futura em MM/YY ou MM/YYYY; permite gerar validade vencida | 08/29 |
+| `{% cartaoCompleto %}` | Número, bandeira, CVV, validade, mês/ano separados e nome do titular | `{"numero":"4539148803436467","bandeira":"Visa","cvv":"382","validade":"08/30","mesValidade":"08","anoValidade":"2030","titular":"Ana Souza"}` |
+| `{% cartaoCompleto American Express %}` | Objeto coerente para uma bandeira específica, com opções para testes negativos | `{...}` |
+
+`numeroCartao` permite selecionar Luhn válido ou inválido. `validadeCartao` permite escolher validade futura ou vencida e o formato `MM/YY` ou `MM/YYYY`. `cartaoCompleto` oferece essas mesmas opções e inclui `titular`, `mesValidade` e `anoValidade`.
 
 ### Educação
 
@@ -497,7 +499,7 @@ Administração
 │       ├── tituloEleitor.ts         # Título de Eleitor
 │       └── vehicle.ts               # Placas veiculares e listas de placas
 ├── test/
-│   ├── generators.test.ts           # Suite de 186 testes (100%)
+│   ├── generators.test.ts           # Suite de 190 testes (100%)
 │   ├── stress.test.ts               # Teste de stress dos geradores
 │   └── terminal.ts                  # Runner interativo/direto das template tags
 ├── .github/
