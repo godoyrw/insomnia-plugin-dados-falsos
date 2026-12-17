@@ -20,7 +20,7 @@
   ![Zero Dependencies](https://img.shields.io/badge/0-Production%20Dependencies-2ea44f)
   ![Official Algorithms](https://img.shields.io/badge/Algorithms-Official-6f42c1)
   ![108 Template Tags](https://img.shields.io/badge/Template%20Tags-108-orange)
-  ![185 Tests](https://img.shields.io/badge/Tests-185%20Passing-success)
+  ![186 Tests](https://img.shields.io/badge/Tests-186%20Passing-success)
   [![Known Vulnerabilities](https://snyk.io/test/github/godoyrw/insomnia-plugin-dados-falsos/badge.svg)](https://snyk.io/test/github/godoyrw/insomnia-plugin-dados-falsos)
   [![Tests](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/test.yml/badge.svg)](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/test.yml)
   [![Release](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/release.yml/badge.svg)](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/release.yml)
@@ -230,8 +230,10 @@ Todos os geradores completam em **menos de 0,01 ms** — sem I/O, sem rede, sem 
 | `{% numeroCartao Visa %}` | Número de cartão para uma bandeira específica | 4539148803436467 |
 | `{% bandeiraCartao %}` | Bandeira do cartão | Visa |
 | `{% cvv %}` | CVV do cartão | 382 |
+| `{% cvv American Express %}` | CVV com 4 dígitos para Amex | 3821 |
 | `{% validadeCartao %}` | Validade no formato MM/YY | 08/29 |
 | `{% cartaoCompleto %}` | Objeto completo com número, bandeira, CVV e validade | `{...}` |
+| `{% cartaoCompleto American Express %}` | Objeto completo coerente para uma bandeira específica | `{...}` |
 
 ### Educação
 
@@ -492,7 +494,8 @@ Administração
 │       ├── tituloEleitor.ts         # Título de Eleitor
 │       └── vehicle.ts               # Placas veiculares e listas de placas
 ├── test/
-│   └── generators.test.ts           # Suite de 185 testes (100%)
+│   ├── generators.test.ts           # Suite de 186 testes (100%)
+│   └── terminal.ts                  # Runner interativo/direto das template tags
 ├── .github/
 │   └── workflows/
 │       ├── test.yml                 # CI
@@ -529,7 +532,7 @@ Contribuições são bem-vindas. Funcionalidades planejadas para próximas vers�
 
 | # | Feature | Esforço | Razão da ordem | Realizado? |
 |---|---|---|---|---|
-| 1 | **Utilitários HTTP/API** | Muito baixo | Sem validação, só listas estáticas — ganho rápido, e é o diferencial mais alinhado ao produto (Insomnia) | v3.1.3 |
+| 1 | **Utilitários HTTP/API** | Muito baixo | Sem validação, só listas estáticas — ganho rápido, e é o diferencial mais alinhado ao produto (Insomnia) | v3.1.5 |
 | 2 | **Idade** | Trivial | Reaproveita gerador existente, zero risco | Não |
 | 3 | **Bancário Expandido** (banco, tipo conta, Pix por tipo) | Baixo | Reaproveita geradores existentes (CPF/email/celular), completa categoria já existente | v3.0.5 
 | 4 | **Cartão de Crédito** | Médio | Reaproveita algoritmo de Luhn (família dos validadores de CPF/CNPJ), alta demanda de mercado | v3.0.4 |

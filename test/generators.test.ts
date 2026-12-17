@@ -1293,6 +1293,14 @@ test('genCartaoCompleto: deve retornar objeto coerente e válido', () => {
   assert(/^\d{2}\/\d{2}$/.test(cartao.validade), `Validade inválida no objeto: "${cartao.validade}"`);
 });
 
+test('genCartaoCompleto: deve manter coerência com American Express', () => {
+  const cartao = genCartaoCompleto('American Express');
+  assert(cartao.bandeira === 'American Express', `Bandeira incorreta: "${cartao.bandeira}"`);
+  assert(/^3[47]\d{13}$/.test(cartao.numero), `Número Amex inconsistente: "${cartao.numero}"`);
+  assert(validarCartao(cartao.numero), `Número Amex inválido: "${cartao.numero}"`);
+  assert(/^\d{4}$/.test(cartao.cvv), `CVV Amex inconsistente: "${cartao.cvv}"`);
+});
+
 test('validarCartao: deve rejeitar números inválidos', () => {
   assert(!validarCartao('1234567890123456'), 'Deveria rejeitar número com dígito verificador inválido');
   assert(!validarCartao('abc'), 'Deveria rejeitar entrada não numérica');
