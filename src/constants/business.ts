@@ -23,7 +23,7 @@ export const POSITIONS: string[] = [
 /** Sufixos legais de empresa para razão social (LTDA, S.A., ME, EPP, Eireli) */
 export const COMPANY_SUFFIXES: string[] = ['LTDA', 'S.A.', 'ME', 'EPP', 'Eireli'];
 
-/** Domínios corporativos para geração de email corporativo */
+/** Domínios não entregáveis para geração de emails corporativos sintéticos */
 export const CORPORATE_DOMAINS: string[] = [
-  'souzatech.com.br', 'empresa.com.br', 'corp.com.br', 'negocio.com.br'
+  'souzatech.invalid', 'empresa.invalid', 'corp.invalid', 'negocio.invalid'
 ];

@@ -16,6 +16,8 @@ e este projeto segue Semantic Versioning.
 ### Changed
 - As tags `cvv` e `cartaoCompleto` aceitam uma bandeira opcional para gerar valores coerentes.
 - `validadeCartao` e `cartaoCompleto` suportam os formatos `MM/YY` e `MM/YYYY`.
+- A tag `cnpj` permite selecionar o formato numérico tradicional, mantendo o alfanumérico 2026 como padrão.
+- Os domínios aleatórios de `email` e `emailCorporativo` usam `.invalid`; telefones, celulares e WhatsApp sorteiam DDDs atribuídos pela Anatel.
 - Documentação sincronizada com o catálogo, os testes e o roadmap de funcionalidades pendentes.
 
 ### Deprecated

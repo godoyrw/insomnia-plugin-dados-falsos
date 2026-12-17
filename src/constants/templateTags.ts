@@ -277,9 +277,19 @@ export const templateTags: TemplateTag[] = [
   {
     name: 'cnpj',
     displayName: 'dados-falsos → cnpj',
-    description: 'CNPJ válido',
-    args: [],
-    run: async (context?: InsomniaContext) => genCnpj(context)
+    description: 'CNPJ válido (alfanumérico 2026 ou numérico tradicional)',
+    args: [
+      {
+        displayName: 'Formato',
+        type: 'enum',
+        options: [
+          { displayName: 'Alfanumérico (2026)', value: 'alfanumerico' },
+          { displayName: 'Numérico tradicional', value: 'numerico' }
+        ],
+        defaultValue: 'alfanumerico'
+      }
+    ],
+    run: async (context, formato) => genCnpj(context, formato !== 'numerico')
   },
   {
     name: 'cnh',

@@ -20,7 +20,7 @@
   ![Zero Dependencies](https://img.shields.io/badge/0-Production%20Dependencies-2ea44f)
   ![Official Algorithms](https://img.shields.io/badge/Algorithms-Official-6f42c1)
   ![111 Template Tags](https://img.shields.io/badge/Template%20Tags-111-orange)
-  ![196 Tests](https://img.shields.io/badge/Tests-196%20Passing-success)
+  ![199 Tests](https://img.shields.io/badge/Tests-199%20Passing-success)
   [![Known Vulnerabilities](https://snyk.io/test/github/godoyrw/insomnia-plugin-dados-falsos/badge.svg)](https://snyk.io/test/github/godoyrw/insomnia-plugin-dados-falsos)
   [![Tests](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/test.yml/badge.svg)](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/test.yml)
   [![Release](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/release.yml/badge.svg)](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/release.yml)
@@ -181,7 +181,8 @@ Todos os geradores da tabela completam em **menos de 0,01 ms em regime aquecido*
 | `{% usuario %}` | Handle de usuário | joao.silva.42 |
 | `{% nomeUsuario %}` | Username nome.sobrenome.num | joao.silva.42 |
 | `{% cpf %}` | CPF com DV real | 52998224725 |
-| `{% cnpj %}` | CNPJ (numérico ou alfanumérico 2026) | AB12CD34EF5601 |
+| `{% cnpj %}` | CNPJ alfanumérico 2026 (padrão) ou formato selecionável | AB12CD34EF5601 |
+| `{% cnpj numerico %}` | CNPJ numérico tradicional | 12345678000195 |
 | `{% cnh %}` | CNH com 2 DVs reais | 12345678909 |
 | `{% rg %}` | RG com DV (SSP-SP) | 12345678X |
 | `{% tituloEleitor %}` | Título de Eleitor com DV real | 123456780167 |
@@ -266,12 +267,14 @@ Os boletos são apropriados para validar formato e dígitos verificadores em tes
 
 | Tag | Descrição | Exemplo |
 |---|---|---|
-| `{% email %}` | Email aleatório | joao.silva.42@gmail.com |
-| `{% email suaempresa.com.br %}` | Email domínio customizado | joao@suaempresa.com.br |
+| `{% email %}` | Email aleatório em domínio reservado não entregável | joao.silva.42@example.invalid |
+| `{% email suaempresa.invalid %}` | Email em domínio explicitamente selecionado | joao@suaempresa.invalid |
 | `{% emailExemplo %}` | Email example.com | joao@example.com |
 | `{% telefone %}` | Telefone fixo | (11) 3333-4444 |
 | `{% celular %}` | Celular BR | (11) 91234-5678 |
 | `{% whatsapp %}` | WhatsApp +55 | +55 11 91234-5678 |
+
+`email` e `emailCorporativo` usam domínios `.invalid`, reservados para evitar entrega a caixas reais. Domínios customizados e `EMAIL_LIST` são entradas explícitas do usuário; use valores de teste nesses casos.
 
 ### Endereço BR
 
@@ -293,7 +296,7 @@ Os boletos são apropriados para validar formato e dígitos verificadores em tes
 |---|---|---|
 | `{% razaoSocial %}` | Razão social | ACME LTDA |
 | `{% nomeFantasia %}` | Nome fantasia | ACME Tech |
-| `{% emailCorporativo %}` | Email corporativo | contato@empresa.com |
+| `{% emailCorporativo %}` | Email corporativo sintético não entregável | contato@empresa.invalid |
 | `{% cargo %}` | Cargo | Engenheiro de Software |
 | `{% departamento %}` | Departamento | Tecnologia |
 
@@ -420,7 +423,7 @@ Para repetir valores nos testes, defina listas no Environment do Insomnia. O plu
 
 **EMAIL_LIST** — endereços de exemplo para testar fluxos de autenticação:
 ```
-qa1@suaempresa.com qa2@suaempresa.com qa3@suaempresa.com
+qa1@suaempresa.invalid qa2@suaempresa.invalid qa3@suaempresa.invalid
 ```
 
 **UUID_LIST** — UUIDs sintéticos para cenários de teste:
@@ -473,7 +476,7 @@ Administração
 │   ├── utils.ts                     # Funções utilitárias
 │   ├── constants/
 │   │   ├── names.ts                 # Nomes e sobrenomes brasileiros
-│   │   ├── locations.ts             # Cidades, estados, bairros, timezones
+│   │   ├── locations.ts             # Cidades, estados, bairros, DDDs e timezones
 │   │   ├── business.ts              # Cargos, departamentos, sufixos, domínios
 │   │   ├── enums.ts                 # Status, planos, tipos, emojis
 │   │   ├── countries.ts             # Países, códigos ISO, telefones, moedas
@@ -511,7 +514,7 @@ Administração
 │       ├── tituloEleitor.ts         # Título de Eleitor
 │       └── vehicle.ts               # Placas veiculares e listas de placas
 ├── test/
-│   ├── generators.test.ts           # Suite de 196 testes (100%)
+│   ├── generators.test.ts           # Suite de 199 testes (100%)
 │   ├── stress.test.ts               # Teste de stress dos geradores
 │   └── terminal.ts                  # Runner interativo/direto das template tags
 ├── .github/

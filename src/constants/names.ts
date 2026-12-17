@@ -47,10 +47,10 @@ export const SOCIAL_HANDLES: string[] = [
   'eduardoferreira', 'feliperodrigues', 'gabrielaribeiro', 'henriquealves', 'isabelapereira'
 ];
 
-/** Domínios de email para geração de endereços de email aleatórios */
+/** Domínios reservados para não direcionar e-mails sintéticos a caixas reais */
 export const EMAIL_DOMAINS: string[] = [
-  'example.com', 'mail.com', 'empresa.com.br', 'teste.com.br', 'gmail.com', 'hotmail.com',
-  'outlook.com', 'yahoo.com.br', 'empresa.br', 'dev.com.br'
+  'example.invalid', 'mail.invalid', 'empresa.invalid', 'teste.invalid',
+  'qa.invalid', 'dev.invalid'
 ];
 
 /** Gêneros e pronomes para dados demográficos (masculino, feminino, não-binário, prefiro não dizer) */

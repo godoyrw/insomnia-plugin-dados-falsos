@@ -10,7 +10,7 @@
 │   ├── utils.ts                     # Funções utilitárias (randInt, pickRandom, getEnvValue, ...)
 │   ├── constants/
 │   │   ├── names.ts                 # Nomes e sobrenomes brasileiros
-│   │   ├── locations.ts             # Cidades, estados, bairros, timezones
+│   │   ├── locations.ts             # Cidades, estados, bairros, DDDs e timezones
 │   │   ├── banking.ts               # Bancos FEBRABAN/COMPE e tipos de conta
 │   │   ├── business.ts              # Cargos, departamentos, sufixos, domínios
 │   │   ├── enums.ts                 # Status, planos, tipos, emojis
@@ -48,7 +48,7 @@
 │       ├── education.ts             # Dados acadêmicos (instituição, curso, nível, status)
 │       └── creditCard.ts            # Cartões sintéticos, testes negativos e titular
 ├── test/
-│   ├── generators.test.ts           # Suite de 196 testes (100%)
+│   ├── generators.test.ts           # Suite de 199 testes (100%)
 │   ├── stress.test.ts               # Teste de stress dos geradores
 │   └── terminal.ts                  # Runner interativo/direto das template tags
 ├── dist/                            # Código compilado (gerado pelo build)
@@ -83,7 +83,7 @@
 ```bash
 npm install    # instala devDependencies (typescript, tsx, @types/node)
 npm run build  # compila para dist/
-npm test       # executa os 196 testes
+npm test       # executa os 199 testes
 ```
 
 ## Comandos disponíveis
