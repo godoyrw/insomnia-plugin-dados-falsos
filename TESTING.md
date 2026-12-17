@@ -6,7 +6,7 @@ Documentação completa sobre os testes de qualidade do plugin Dados Falsos.
 
 O projeto inclui uma suite de testes de qualidade que valida todos os geradores de dados. Os testes garantem que os dados gerados seguem os padrões brasileiros e formatos esperados.
 
-A suite cobre as 111 template tags do plugin com 200 testes organizados por categoria, cobrindo validação de formato, regras de negócio e cenários de stress para os geradores.
+A suite cobre as 111 template tags do plugin com 202 testes de geradores, além de 6 testes HTTP para o endpoint local de integração. Os testes dos geradores verificam formato, regras de negócio e cenários de stress.
 
 | Categoria | Escopo |
 |-----------|--------|
@@ -43,7 +43,8 @@ Este comando:
 
 1. Compila o arquivo de testes TypeScript
 2. Executa os testes
-3. Exibe um relatório com resultados
+3. Executa os testes HTTP do endpoint local
+4. Exibe os relatórios de resultados
 
 ### Modo Watch (Desenvolvimento)
 
@@ -66,9 +67,23 @@ npm run test:terminal -- --tag cpf --env CPF_LIST=52998224725
 
 Após executar o gerador, o runner usa o validador semântico existente quando disponível. Para tags sem validador semântico, informa essa limitação e confirma apenas que a saída não está vazia. Uma validação semântica com resultado inválido encerra o comando com código de saída diferente de zero.
 
+### Endpoint local de integração das tags
+
+O servidor recebe o body renderizado pelo Insomnia e confere a presença das 111 tags, valores vazios, campos inesperados e objetos JSON. A resposta inclui o relatório e os valores recebidos em `values`, sem persistir o body. O endpoint não repete a validação semântica dos geradores, que permanece coberta pela suite TypeScript. Use somente dados sintéticos.
+
+Em um terminal:
+
+```bash
+npm run test:server:serve
+```
+
+No Insomnia, use o modo **Text/Raw** para o body e envie todas as tags para `POST http://127.0.0.1:3000/test-tags`, mantendo `Content-Type: application/json`. O editor em modo JSON pode sinalizar tags que retornam objetos como erro antes da interpolação. Uma resposta `200` indica que o payload passou nas verificações estruturais; `422` lista campos ausentes, inesperados ou inválidos. Em ambos os casos, `values` contém o body recebido. Para mudar a porta, defina `TEST_TAGS_PORT`.
+
+O servidor escuta apenas no loopback e limita o body a 64 KiB. Os testes automatizados do endpoint rodam com `npm run test:server` e também fazem parte de `npm test`.
+
 ## Estrutura dos Testes
 
-Os testes estão em `test/generators.test.ts` e cobrem as 111 template tags com 200 testes de validação.
+Os 202 testes dos geradores estão em `test/generators.test.ts`. Os 6 testes HTTP do servidor local estão em `test/server/server.test.ts`.
 
 ### Categorias de Testes
 
@@ -93,7 +108,7 @@ Os testes estão em `test/generators.test.ts` e cobrem as 111 template tags com 
 - **Cartão de Crédito**: numeroCartao, bandeiraCartao, cvv, validadeCartao, cartaoCompleto
 - **HTTP e APIs**: statusHttp, metodoHttp, contentType, accept, acceptLanguage, cacheControl, userAgent, authorizationBearer, correlationId, idempotencyKey
 
-## Resultado dos Testes
+## Resultado da Suite de Geradores
 
 ### Última Execução
 
@@ -101,8 +116,8 @@ Os testes estão em `test/generators.test.ts` e cobrem as 111 template tags com 
 ──────────────────────────────────────────────────
   Resultados
 ──────────────────────────────────────────────────
-  Total   200 testes
-  Passou  200
+  Total   202 testes
+  Passou  202
   Score   100%
 ──────────────────────────────────────────────────
 ```

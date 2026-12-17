@@ -1,6 +1,6 @@
 # PROJETO: insomnia-plugin-dados-falsos
 
-**VERSÃO:** v3.2.0
+**VERSÃO:** v3.2.1
 **OBJETIVO:** Plugin Insomnia para gerar dados falsos realistas em português brasileiro com 111 template tags, cobrindo identidade, documentos, saúde, veicular, contato, endereço, empresa, financeiro, e-commerce, geolocalização, educação, cartões e boletos bancários sintéticos.
 
 ---
@@ -10,7 +10,7 @@
 - **Linguagem**: TypeScript 5.0+
 - **Runtime**: Node.js 18+
 - **Build**: `npx tsc` (TypeScript Compiler)
-- **Testes**: Node.js nativo sem framework — assert customizado em `test/generators.test.ts`
+- **Testes**: 202 testes de geradores em `test/generators.test.ts`; 6 testes HTTP com `node:test` em `test/server/`
 - **CI**: GitHub Actions executando `npm test` (`.github/workflows/test.yml`)
 - **Gerenciador**: npm 10+
 - **Dependências de produção**: zero
@@ -74,9 +74,12 @@
 │       ├── education.ts             # Instituição, curso e dados acadêmicos
 │       └── creditCard.ts            # Cartões sintéticos, testes negativos, validade e titular
 ├── test/
-│   ├── generators.test.ts           # Suite de 200 testes (100%)
+│   ├── generators.test.ts           # Suite de 202 testes (100%)
 │   ├── stress.test.ts               # Teste de stress dos geradores
-│   └── terminal.ts                  # Runner interativo/direto das template tags
+│   ├── terminal.ts                  # Runner interativo/direto das template tags
+│   └── server/
+│       ├── server.ts                # Endpoint local POST /test-tags
+│       └── server.test.ts           # Testes HTTP do servidor local
 ├── dist/                            # Código compilado (gerado — não versionar)
 ├── .github/
 │   └── workflows/
@@ -211,7 +214,7 @@ As listas de documentos, contato, UUID e placa usam espaço como separador. As l
 
 - **Execução**: `npm test` (compila com `tsc` e roda com `node`)
 - **CI**: `npm test` (consistência, compilação dos testes e execução no Node.js)
-- **Cobertura atual**: 200 testes, 100% de aprovação
+- **Cobertura atual**: 202 testes, 100% de aprovação
 - **Padrão**:
 
 ```typescript
@@ -242,8 +245,10 @@ test('minhaTag: deve ser válido em 1000 iterações', () => {
 | `npm install` | Instala devDependencies |
 | `npm run build` | Compila TypeScript para `dist/` |
 | `npm run dev` | Watch mode — recompila ao salvar |
-| `npm test` | Executa os 200 testes |
+| `npm test` | Executa 202 testes dos geradores e 6 testes HTTP locais |
 | `npm run test:terminal` | Executa e valida tags manualmente no terminal |
+| `npm run test:server` | Executa os testes HTTP do endpoint local |
+| `npm run test:server:serve` | Inicia o endpoint local em `127.0.0.1:3000` |
 | `npm run test:watch` | Recompila testes ao salvar |
 | `npm run test:stress` | 100 execuções consecutivas |
 | `npm run clean` | Remove `dist/` e arquivos compilados |
@@ -374,7 +379,7 @@ Toda alteração deve manter estes arquivos sincronizados:
 | Generators | 29 |
 | Validadores exportados | 16 |
 | Listas via Environment | 15 |
-| Testes | 200 |
+| Testes | 202 de geradores + 6 HTTP do endpoint local |
 | Taxa de aprovação | 100% |
 | Dependências de produção | 0 |
 | Performance média por gerador | < 0,01 ms |

@@ -20,7 +20,7 @@
   ![Zero Dependencies](https://img.shields.io/badge/0-Production%20Dependencies-2ea44f)
   ![Official Algorithms](https://img.shields.io/badge/Algorithms-Official-6f42c1)
   ![111 Template Tags](https://img.shields.io/badge/Template%20Tags-111-orange)
-  ![200 Tests](https://img.shields.io/badge/Tests-200%20Passing-success)
+  ![202 Tests](https://img.shields.io/badge/Tests-202%20Passing-success)
   [![Known Vulnerabilities](https://snyk.io/test/github/godoyrw/insomnia-plugin-dados-falsos/badge.svg)](https://snyk.io/test/github/godoyrw/insomnia-plugin-dados-falsos)
   [![Tests](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/test.yml/badge.svg)](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/test.yml)
   [![Release](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/release.yml/badge.svg)](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/release.yml)
@@ -366,7 +366,7 @@ Os números Visa gerados evitam os prefixos Elo compartilhados; Mastercard inclu
 
 | Tag | Descrição | Exemplo |
 |---|---|---|
-| `{% uuid %}` | UUID v4 (RFC 4122) | 550e8400-e29b-41d4-a716-446655440000 |
+| `{% uuid %}` | UUID v4 (RFC 4122; gerado sem parâmetro) | 550e8400-e29b-41d4-a716-446655440000 |
 | `{% ulid %}` | ULID (Crockford Base32) | 01ARZ3NDEKTSV4RRFFQ69G5FAV |
 | `{% chaveIdempotencia %}` | Chave idempotente (UUID) | 9f1c2c2e-... |
 | `{% chaveApi %}` | API Key | sk_test_abc123... |
@@ -559,9 +559,12 @@ Administração
 │       ├── tituloEleitor.ts         # Título de Eleitor
 │       └── vehicle.ts               # Placas veiculares e listas de placas
 ├── test/
-│   ├── generators.test.ts           # Suite de 200 testes (100%)
+│   ├── generators.test.ts           # Suite de 202 testes (100%)
 │   ├── stress.test.ts               # Teste de stress dos geradores
-│   └── terminal.ts                  # Runner interativo/direto das template tags
+│   ├── terminal.ts                  # Runner interativo/direto das template tags
+│   └── server/
+│       ├── server.ts                # Endpoint local POST /test-tags
+│       └── server.test.ts           # Testes HTTP do servidor local (6 testes)
 ├── .github/
 │   └── workflows/
 │       ├── test.yml                 # CI
@@ -593,6 +596,43 @@ npm install
 npm run build
 npm test
 ```
+
+### Testar as tags com o servidor local
+
+O servidor local permite confirmar que o Insomnia resolveu as tags e enviou um
+JSON estruturalmente válido com todas as 111 tags.
+
+1. Inicie o servidor em um terminal:
+
+   ```bash
+   npm run test:server:serve
+   ```
+
+2. No Insomnia, crie uma requisição `POST` para
+   `http://127.0.0.1:3000/test-tags`.
+3. Defina o header `Content-Type: application/json`.
+4. No body, selecione o modo **Text/Raw** e use o conteúdo completo de teste
+   com as 111 tags. O modo JSON do editor tenta validar a expressão da tag antes
+   de ela ser renderizada e marca como erro os objetos dinâmicos sem aspas.
+   Mantenha `Content-Type: application/json`. Tags que retornam objetos JSON —
+   `registroAcademico`, `paisCompleto`, `boletoCompleto` e `cartaoCompleto` —
+   devem ficar sem aspas ao redor da expressão.
+5. Envie a requisição. A resposta inclui o relatório e os valores renderizados
+   em `values`. `200` indica que todas as tags passaram nas verificações
+   estruturais. `422` lista campos ausentes, inesperados ou inválidos e também
+   retorna os valores recebidos; `400` indica JSON malformado. O servidor não
+   repete a validação semântica feita pelos testes dos geradores.
+
+O servidor escuta apenas em `127.0.0.1`, aceita bodies de até 64 KiB e não
+armazena os dados. Use somente dados sintéticos. Para usar outra porta, defina
+`TEST_TAGS_PORT`, por exemplo:
+
+```bash
+TEST_TAGS_PORT=3001 npm run test:server:serve
+```
+
+Para executar os testes automatizados do endpoint, use `npm run test:server`;
+eles também fazem parte de `npm test`.
 
 ## Roadmap
 

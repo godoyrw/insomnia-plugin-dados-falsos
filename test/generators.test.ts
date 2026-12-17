@@ -461,6 +461,22 @@ test('tituloEleitor: deve ter dígito verificador válido (algoritmo oficial)', 
   assert(validarTituloEleitor(v), `Título de Eleitor com DV inválido: "${v}"`);
 });
 
+test('tituloEleitor: resto zero no primeiro DV deve resultar em 1 para SP e MG', () => {
+  const titulos = ['000000000116', '000000000213'];
+  for (const titulo of titulos) {
+    assert(validarTituloEleitor(titulo), `Título com primeiro DV de resto zero inválido: "${titulo}"`);
+    assert(!validarTituloEleitor(`${titulo.slice(0, 10)}0${titulo[11]}`), `Aceitou primeiro DV 0: "${titulo}"`);
+  }
+});
+
+test('tituloEleitor: resto zero no segundo DV deve resultar em 1 para SP e MG', () => {
+  const titulos = ['200000000141', '400000000281'];
+  for (const titulo of titulos) {
+    assert(validarTituloEleitor(titulo), `Título com segundo DV de resto zero inválido: "${titulo}"`);
+    assert(!validarTituloEleitor(`${titulo.slice(0, 11)}0`), `Aceitou segundo DV 0: "${titulo}"`);
+  }
+});
+
 test('tituloEleitor: deve ser válido em 1000 iterações', () => {
   for (let i = 0; i < 1000; i++) {
     const v = genTituloEleitor();
@@ -746,9 +762,17 @@ test('datetimeIso: minutos deve estar entre 0-59', () => {
  * Cobre UUIDs, ULIDs, chaves, tokens JWT, senhas e hashes SHA256.
  */
 
-test('uuid: deve ter formato UUID v4 válido', () => {
+test('uuid: deve ter formato UUID v4 válido e a tag não deve exigir parâmetro', async () => {
   const v = genUuid();
   assert(validarUuid(v), `UUID v4 inválido: "${v}"`);
+
+  const uuidTag = templateTags.find(tag => tag.name === 'uuid');
+  assert.ok(uuidTag, 'Tag uuid ausente');
+  assert.deepEqual(uuidTag.args, []);
+
+  const generated = await uuidTag.run(undefined);
+  assert(validarUuid(String(generated)), `UUID v4 inválido: "${generated}"`);
+  assert.equal(String(generated)[14], '4', `UUID não é versão 4: "${generated}"`);
 });
 
 test('uuid: deve ter 5 segmentos separados por hífen', () => {
