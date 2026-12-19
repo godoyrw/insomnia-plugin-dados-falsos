@@ -16,18 +16,10 @@
  *  • Ano
  *  • Registro completo
  *
- * Variáveis de ambiente suportadas:
- *  • EDUCATION_INSTITUTION_LIST
- *  • EDUCATION_COURSE_LIST
- *  • EDUCATION_LEVEL_LIST
- *  • EDUCATION_STATUS_LIST
- *  • EDUCATION_PERIOD_LIST
- *
  * @module generators/education
  */
 
-import { pickRandom, getEnvValue, parseList, randInt } from '../utils';
-import { InsomniaContext } from '../types';
+import { pickRandom, randInt } from '../utils';
 
 
 /**
@@ -95,54 +87,22 @@ const COURSES = [
 /**
  * Retorna uma Instituição de Ensino.
  *
- * Caso EDUCATION_INSTITUTION_LIST esteja configurada,
- * será utilizado um valor da lista personalizada.
- *
- * @param {InsomniaContext} [context] - Contexto do Insomnia com lista opcional de instituições.
  * @returns {string} Nome da instituição.
  * @example
  * genEducationInstitution() // "Universidade de São Paulo (USP)"
  */
-export function genEducationInstitution(
-  context?: InsomniaContext
-): string {
-  const list = getEnvValue(context, 'EDUCATION_INSTITUTION_LIST');
-
-  if (list?.trim()) {
-    const values = parseList(list);
-
-    if (values.length > 0) {
-      return pickRandom(values);
-    }
-  }
-
+export function genEducationInstitution(): string {
   return pickRandom(INSTITUTIONS);
 }
 
 /**
  * Retorna um Curso.
  *
- * Caso EDUCATION_COURSE_LIST esteja configurada,
- * será utilizado um valor da lista personalizada.
- *
- * @param {InsomniaContext} [context] - Contexto do Insomnia com lista opcional de cursos.
  * @returns {string} Nome do curso.
  * @example
  * genEducationCourse() // "Análise e Desenvolvimento de Sistemas"
  */
-export function genEducationCourse(
-  context?: InsomniaContext
-): string {
-  const list = getEnvValue(context, 'EDUCATION_COURSE_LIST');
-
-  if (list?.trim()) {
-    const values = parseList(list);
-
-    if (values.length > 0) {
-      return pickRandom(values);
-    }
-  }
-
+export function genEducationCourse(): string {
   return pickRandom(COURSES);
 }
 
@@ -175,56 +135,35 @@ export interface EducationData {
 }
 
 /**
- * Obtém uma lista personalizada das variáveis de ambiente.
+ * Gera um nível de formação.
  *
- * @param {InsomniaContext | undefined} context - Contexto do Insomnia.
- * @param {string} key - Nome da variável de ambiente.
- * @returns {string[]} Lista personalizada ou array vazio.
- */
-function fromEnv(context: InsomniaContext | undefined, key: string): string[] {
-  const list = getEnvValue(context, key);
-  return list?.trim() ? parseList(list) : [];
-}
-
-/**
- * Gera um nível de formação ou seleciona um valor de EDUCATION_LEVEL_LIST.
- *
- * @param {InsomniaContext} [context] - Contexto do Insomnia.
  * @returns {string} Nível de formação.
  * @example
  * genEducationLevel() // "Graduação"
  */
-export function genEducationLevel(context?: InsomniaContext): string {
-  const list = fromEnv(context, 'EDUCATION_LEVEL_LIST');
-  if (list.length > 0) return pickRandom(list);
+export function genEducationLevel(): string {
   return pickRandom(LEVELS);
 }
 
 /**
- * Gera um status acadêmico ou seleciona um valor de EDUCATION_STATUS_LIST.
+ * Gera um status acadêmico.
  *
- * @param {InsomniaContext} [context] - Contexto do Insomnia.
  * @returns {string} Status acadêmico.
  * @example
  * genEducationStatus() // "Cursando"
  */
-export function genEducationStatus(context?: InsomniaContext): string {
-  const list = fromEnv(context, 'EDUCATION_STATUS_LIST');
-  if (list.length > 0) return pickRandom(list);
+export function genEducationStatus(): string {
   return pickRandom(STATUS);
 }
 
 /**
- * Gera um período de estudo ou seleciona um valor de EDUCATION_PERIOD_LIST.
+ * Gera um período de estudo.
  *
- * @param {InsomniaContext} [context] - Contexto do Insomnia.
  * @returns {string} Período acadêmico.
  * @example
  * genEducationPeriod() // "Manhã"
  */
-export function genEducationPeriod(context?: InsomniaContext): string {
-  const list = fromEnv(context, 'EDUCATION_PERIOD_LIST');
-  if (list.length > 0) return pickRandom(list);
+export function genEducationPeriod(): string {
   return pickRandom(PERIODS);
 }
 
@@ -253,20 +192,19 @@ export function genEducationYear(): number {
 /**
  * Gera um registro acadêmico completo.
  *
- * @param {InsomniaContext} [context] - Contexto do Insomnia para listas personalizadas.
  * @returns {EducationData} Objeto contendo todos os dados acadêmicos.
  * @example
  * genEducation()
  * // { institution: "Universidade de São Paulo (USP)", course: "Direito", ... }
  */
-export function genEducation(context?: InsomniaContext): EducationData {
+export function genEducation(): EducationData {
   return {
-    institution: genEducationInstitution(context),
-    course: genEducationCourse(context),
-    level: genEducationLevel(context),
-    status: genEducationStatus(context),
+    institution: genEducationInstitution(),
+    course: genEducationCourse(),
+    level: genEducationLevel(),
+    status: genEducationStatus(),
     semester: genEducationSemester(),
     year: genEducationYear(),
-    period: genEducationPeriod(context)
+    period: genEducationPeriod()
   };
 }

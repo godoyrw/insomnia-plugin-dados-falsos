@@ -139,6 +139,18 @@ test('POST /test-tags aceita variações de tags e aponta as inválidas', async 
   assert.deepEqual(rejected.body.unexpectedFields, ['inexistente__a', 'cpf__']);
 });
 
+test('POST /test-tags aceita listas somente nas tags com quantidade', async () => {
+  const payload = { ...buildValidPayload(), cpf: ['a', 'b'], cnpj__lista: ['a', 'b'] };
+  const response = await sendRequest(baseUrl, 'POST', '/test-tags', JSON.stringify(payload));
+  assert.equal(response.statusCode, 200);
+
+  const invalid = { ...buildValidPayload(), cpf: [], uuid: ['a', ''], cnh: ['a', 'b'] };
+  const invalidResponse = await sendRequest(baseUrl, 'POST', '/test-tags', JSON.stringify(invalid));
+  assert.equal(invalidResponse.statusCode, 422);
+  assert.ok(isRecord(invalidResponse.body));
+  assert.deepEqual([...(invalidResponse.body.invalidFields as string[])].sort(), ['cnh', 'cpf', 'uuid']);
+});
+
 test('POST /test-tags rejeita JSON malformado', async () => {
   const response = await sendRequest(baseUrl, 'POST', '/test-tags', '{');
 

@@ -2,13 +2,11 @@
  * Gerador de PIS/PASEP
  * ====================
  * Responsável por gerar e validar números de PIS/PASEP válidos.
- * Suporta PIS_LIST via variável de ambiente do Insomnia.
  *
  * @module generators/pis
  */
 
-import { pickRandom, getEnvValue, parseNumbersByLength, randInt } from '../utils';
-import { InsomniaContext } from '../types';
+import { randInt } from '../utils';
 
 /**
  * Calcula o dígito verificador de um número de PIS/PASEP.
@@ -67,21 +65,13 @@ export function generateValidPis(primeiroDigito: number = randInt(0, 9)): string
 
 /**
  * Gera um número de PIS/PASEP válido.
- * Se PIS_LIST estiver definida no contexto, seleciona um PIS da lista.
  *
- * @param {InsomniaContext} [context] - Contexto do Insomnia
  * @returns {string} Número de PIS/PASEP válido com 11 dígitos.
  *
  * @example
  * genPIS()         // "12345678900"
- * genPIS(context)  // usa PIS_LIST se disponível
  */
-export function genPIS(context?: InsomniaContext): string {
-  const list = getEnvValue(context, 'PIS_LIST');
-  if (list && list.trim()) {
-    const values = parseNumbersByLength(list, 11);
-    if (values.length > 0) return pickRandom(values);
-  }
+export function genPIS(): string {
   return generateValidPis();
 }
 

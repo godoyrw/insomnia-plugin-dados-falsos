@@ -1,6 +1,4 @@
-# Security Policy
-
-## Política de Segurança
+# Política de Segurança
 
 Obrigado por ajudar a manter o **Insomnia Plugin Dados Falsos** seguro.
 
@@ -10,7 +8,7 @@ A segurança dos usuários, ambientes de desenvolvimento e dados manipulados dur
 
 ---
 
-# Escopo do Projeto
+## Escopo do Projeto
 
 O plugin:
 
@@ -21,14 +19,13 @@ O plugin:
 - Executa localmente dentro do ambiente do Insomnia.
 
 Os dados gerados possuem finalidade exclusiva de desenvolvimento e testes.
-Valores inseridos pelo usuário em variáveis de Environment são processados localmente pelo gerador e não são transmitidos pelo plugin. Esses valores são fornecidos pelo usuário, não gerados nem validados quanto à privacidade pelo plugin.
 
 ---
 
-# Dados Sensíveis
+## Dados Sensíveis
 
 Este plugin **não deve ser utilizado para gerar, armazenar ou manipular dados reais de pessoas físicas ou jurídicas em ambientes produtivos**.
-Prefira dados sintéticos nas listas de Environment. Se um fluxo de homologação exigir registros existentes, utilize somente dados autorizados e minimizados, seguindo as políticas de privacidade e acesso do ambiente. Nunca use dados produtivos sem autorização.
+Se um fluxo de homologação exigir registros existentes, utilize somente dados autorizados e minimizados, seguindo as políticas de privacidade e acesso do ambiente. Nunca use dados produtivos sem autorização.
 
 Recomenda-se utilizar os dados gerados apenas em:
 
@@ -39,7 +36,7 @@ Recomenda-se utilizar os dados gerados apenas em:
 
 ---
 
-# Versões Suportadas
+## Versões Suportadas
 
 As correções de segurança serão aplicadas preferencialmente na versão mais recente disponível.
 
@@ -50,7 +47,7 @@ As correções de segurança serão aplicadas preferencialmente na versão mais 
 
 ---
 
-# Reportando uma Vulnerabilidade
+## Reportando uma Vulnerabilidade
 
 Caso encontre uma vulnerabilidade de segurança, **não publique detalhes em uma Issue pública**.
 
@@ -67,7 +64,7 @@ Inclua, quando possível:
 
 ---
 
-# Exemplos de Vulnerabilidades Relevantes
+## Exemplos de Vulnerabilidades Relevantes
 
 São considerados relevantes:
 
@@ -79,7 +76,7 @@ São considerados relevantes:
 
 ---
 
-# Processo de Tratamento
+## Processo de Tratamento
 
 Após o recebimento de um reporte:
 
@@ -92,34 +89,35 @@ Após o recebimento de um reporte:
 
 ---
 
-# Práticas de Segurança Adotadas
+## Práticas de Segurança Adotadas
 
 O projeto busca seguir boas práticas de desenvolvimento seguro:
 
-## Código
+### Código
 
 - Revisão de alterações;
 - Código aberto para inspeção da comunidade;
 - Dependências mantidas atualizadas;
 - Evitar permissões desnecessárias.
 
-## Privacidade
+### Privacidade
 
 - Nenhuma coleta de dados do usuário;
 - Nenhum armazenamento externo;
 - Nenhum envio automático de informações.
 
-## Dependências
+### Dependências
+
 São adotadas práticas como:
 
-- Em produção deve ser ZERO DEPENDÊNCIAS.
+- Zero dependências de produção;
 - Avaliação periódica de dependências;
 - Redução de bibliotecas desnecessárias;
 - Atualização de pacotes vulneráveis quando identificado risco.
 
 ---
 
-# Divulgação Responsável
+## Divulgação Responsável
 
 Solicitamos que pesquisadores:
 
@@ -131,7 +129,7 @@ A divulgação coordenada ajuda a proteger todos os usuários.
 
 ---
 
-# Reconhecimento
+## Reconhecimento
 
 Agradecemos aos pesquisadores e colaboradores que contribuem para tornar este projeto mais seguro.
 

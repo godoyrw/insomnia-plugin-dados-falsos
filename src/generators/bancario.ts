@@ -13,7 +13,6 @@
 
 import { pickRandom, randInt } from '../utils';
 import { ACCOUNT_TYPES, BANKS } from '../constants/banking';
-import { InsomniaContext } from '../types';
 import { genCpf } from './cpf';
 import { genEmail, genCellphone } from './contact';
 import { genUuid } from './identifiers';
@@ -85,40 +84,36 @@ export function genPixAleatoria(): string {
 
 /**
  * Gera uma chave Pix CPF válida.
- * Reaproveita `genCpf`, incluindo o suporte a `CPF_LIST` do Insomnia.
+ * Reaproveita `genCpf`.
  *
- * @param {InsomniaContext} [context] - Contexto do Insomnia.
  * @returns {string} CPF de 11 dígitos válido como chave Pix.
  * @example
  * genChavePixCpf() // "12345678909"
  */
-export function genChavePixCpf(context?: InsomniaContext): string {
-  return genCpf(context);
+export function genChavePixCpf(): string {
+  return genCpf();
 }
 
 /**
  * Gera uma chave Pix de e-mail válida.
- * Reaproveita `genEmail`, incluindo o suporte a `EMAIL_LIST` do Insomnia.
+ * Reaproveita `genEmail`.
  *
- * @param {InsomniaContext} [context] - Contexto do Insomnia.
  * @returns {string} E-mail válido como chave Pix.
  * @example
  * genChavePixEmail() // "ana.souza.1234@example.com"
  */
-export function genChavePixEmail(context?: InsomniaContext): string {
-  return genEmail(undefined, context);
+export function genChavePixEmail(): string {
+  return genEmail();
 }
 
 /**
  * Gera uma chave Pix de telefone brasileiro no formato internacional E.164.
- * Reaproveita `genCellphone`, incluindo o suporte a `CELULAR_LIST` do Insomnia.
+ * Reaproveita `genCellphone`.
  *
- * @param {InsomniaContext} [context] - Contexto do Insomnia.
  * @returns {string} Telefone no formato +55XXXXXXXXXXX.
  * @example
  * genChavePixTelefone() // "+5511998765432"
  */
-export function genChavePixTelefone(context?: InsomniaContext): string {
-  const digits = genCellphone(context).replace(/\D/g, '');
-  return digits.startsWith('55') && digits.length === 13 ? `+${digits}` : `+55${digits}`;
+export function genChavePixTelefone(): string {
+  return `+55${genCellphone().replace(/\D/g, '')}`;
 }

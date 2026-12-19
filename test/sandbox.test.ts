@@ -81,7 +81,3 @@ test('boletos são válidos com o crypto restrito do sandbox', async () => {
   assert.ok(validarCodigoBarrasBoleto(boleto.codigoBarras), boleto.codigoBarras);
   assert.ok(validarLinhaDigitavelBoleto(boleto.linhaDigitavel), boleto.linhaDigitavel);
 });
-
-test('listas do Environment funcionam no sandbox', async () => {
-  assert.equal(await findTag('cpf').run({ context: { CPF_LIST: '52998224725' } }), '52998224725');
-});
