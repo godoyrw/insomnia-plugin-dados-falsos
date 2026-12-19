@@ -34,101 +34,19 @@
 
 ## 2. ESTRUTURA DE PASTAS
 
-```
-.
-├── src/
-│   ├── main.ts                      # Entry point — exporta templateTags para o Insomnia
-│   ├── types.ts                     # Interfaces: TemplateTag, TemplateTagArg
-│   ├── utils.ts                     # Helpers: randInt, pickRandom, pad, genLista,
-│   │                                #          slugifyEmailPart,
-│   │                                #          validarUuid, validarData, validarEmail,
-│   │                                #          validarSenha, validarEan13
-│   ├── constants/
-│   │   ├── names.ts                 # Nomes, sobrenomes, apelidos, gêneros, domínios de email
-│   │   ├── locations.ts             # Cidades, bairros, ruas, UF, DDDs, timezones
-│   │   ├── banking.ts               # Bancos FEBRABAN/COMPE e tipos de conta
-│   │   ├── business.ts              # Departamentos, cargos, sufixos legais, domínios corporativos
-│   │   ├── enums.ts                 # Planos, status, tipos de frete, emojis, etc.
-│   │   ├── countries.ts             # Países com código ISO, DDI, moeda
-│   │   ├── http.ts                  # Status HTTP e valores comuns de headers
-│   │   └── templateTags.ts          # Definição das 122 template tags
-│   └── generators/
-│       ├── identity.ts              # Nomes, username, gênero, data de nascimento
-│       ├── numeroProcesso.ts        # Processo judicial CNJ e validarNumeroProcesso
-│       ├── cpf.ts                   # CPF — geração, validarCpf, genCpf
-│       ├── cnpj.ts                  # CNPJ — geração, validarCnpj, genCnpj
-│       ├── cnh.ts                   # CNH — genCnh, validarCnh
-│       ├── rg.ts                    # RG — genRg, validarRg
-│       ├── passaporte.ts            # Número sintético de passaporte
-│       ├── ctps.ts                  # Identificador sintético da CTPS Digital
-│       ├── cin.ts                   # Número sintético da CIN
-│       ├── pis.ts                   # PIS/PASEP — genPIS, validarPis
-│       ├── cns.ts                   # CNS — genCNS, validarCns
-│       ├── vehicle.ts               # Placas — genPlaca, genPlacaAntiga,
-│       │                            #          genPlacaMercosul, validarPlaca
-│       ├── contact.ts               # Email, telefone, celular, WhatsApp
-│       ├── address.ts               # CEP, logradouro, número, complemento, bairro,
-│       │                            #          cidade, estado, timezone
-│       ├── company.ts               # Empresa e RH: salario, cargaHoraria, tipoContrato, matriculaFuncional, dataAdmissao
-│       ├── consentimentoLgpd.ts     # Registro sintético de consentimento para testes
-│       ├── financial.ts             # Moeda, valor, plano, status pagamento, cupom
-│       ├── datetime.ts              # DateTime ISO
-│       ├── identifiers.ts           # UUID, ULID, chave idempotência,
-│       │                            #          API Key, JWT, senha, hash SHA256
-│       ├── content.ts               # Cor hex, booleano, título, descrição, texto longo, emoji
-│       ├── ecommerce.ts             # SKU, EAN, pedido, status pedido, quantidade, frete
-│       ├── geo.ts                   # Latitude, longitude, IPv4, IPv6
-│       ├── countries.ts             # Nome, código, DDI, moeda e objeto completo de país
-│       ├── bloodType.ts             # Tipo sanguíneo
-│       ├── healthPlan.ts            # Convênio de saúde
-│       ├── http.ts                  # Status HTTP, headers e identificadores de request
-│       ├── allergy.ts               # Alergias
-│       ├── medicalRecordNumber.ts   # Número de prontuário
-│       ├── professionalRegistration.ts  # Conselhos profissionais (CRM, CREA, OAB, CRO, COREN)
-│       ├── tituloEleitor.ts         # Título de Eleitor — genTituloEleitor, validarTituloEleitor
-│       ├── bancario.ts              # Agência, conta e Pix
-│       ├── boleto.ts                # Código de barras, linha digitável e DVs de boleto
-│       ├── education.ts             # Instituição, curso e dados acadêmicos
-│       └── creditCard.ts            # Cartões sintéticos, testes negativos, validade e titular
-├── test/
-│   ├── generators.test.ts           # Suite de 226 testes (100%)
-│   ├── stress.test.ts               # Teste de stress dos geradores
-│   ├── sandbox.test.ts              # Compatibilidade com o sandbox de plugins do Insomnia
-│   ├── terminal.ts                  # Runner interativo/direto das template tags
-│   ├── check_consistency.js         # Valida consistência do pacote e documentação
-│   └── server/
-│       ├── server.ts                # Endpoint local POST /test-tags
-│       ├── body.txt                # Body de exemplo com todas as tags, para o Insomnia
-│       └── server.test.ts           # Testes HTTP do servidor local
-├── dist/                            # Código compilado (gerado — não versionar)
-├── .github/
-│   ├── dependabot.yml               # Atualizações mensais de dependências e actions
-│   ├── scripts/
-│   │   ├── check-package.js         # Confere o conteúdo do pacote npm
-│   │   └── release-notes.js         # Confere tag e versão e extrai notas do CHANGELOG
-│   └── workflows/
-│       ├── test.yml                 # CI: testes (Node 18 a 24), typecheck, build e pacote
-│       └── release.yml              # CD: publica no npm e cria release via tag
-├── AGENTS.md                        # Contexto para agentes de IA (lido automaticamente)
-├── AUDIT_PROTOCOL.md                # Protocolo de auditoria e evolução (antigo ABOUT.md)
-├── assets/
-│   └── images/
-│       ├── icon.png
-│       ├── insomnia-plugin-dados-falsos.jpg
-│       ├── insomnia-plugin-dados-falsos-run.png
-│       ├── logo.png
-│       └── logo_full.png
-├── tsconfig.json
-├── package.json
-├── README.md
-├── CHANGELOG.md
-├── CONTRIBUTING.md
-├── DEVELOPMENT.md
-├── TESTING.md
-├── INSTALL.md
-├── SECURITY.md
-└── LICENSE
-```
+| Caminho | Conteúdo |
+|---|---|
+| `src/main.ts` | Entry point: exporta `templateTags` para o Insomnia |
+| `src/types.ts` | Interfaces `TemplateTag` e `TemplateTagArg` |
+| `src/utils.ts` | `randInt`, `pickRandom`, `pad`, `genLista` e validadores genéricos (UUID, data, email, senha, EAN-13) |
+| `src/constants/` | Dados estáticos; `templateTags.ts` define as 122 template tags |
+| `src/generators/` | Um arquivo por domínio, com o gerador e o validador (`cpf.ts`, `boleto.ts`) |
+| `test/` | Testes de geradores, stress e sandbox, runner de terminal e `check_consistency.js` |
+| `test/server/` | Endpoint local `POST /test-tags`, seus testes e o body de exemplo com todas as tags |
+| `.github/` | Workflows de CI e release, scripts de pacote e notas, Dependabot |
+| `dist/` | Código compilado (gerado — não versionar) |
+
+A árvore completa, arquivo por arquivo, está somente no `DEVELOPMENT.md`, seção "Estrutura do Projeto". Ao criar, renomear ou remover arquivos, atualize-a.
 
 ---
 
@@ -337,12 +255,12 @@ Toda alteração deve manter estes arquivos sincronizados:
 | Arquivo | O que atualizar |
 |---|---|
 | `README.md` | Tabela de tags, contadores, seção Gerar listas, benchmarks |
-| `DEVELOPMENT.md` | Estrutura de pastas, lista de generators |
+| `DEVELOPMENT.md` | Árvore completa do projeto (única), arquitetura, comandos |
 | `TESTING.md` | Tabela de categorias/testes, detalhes por categoria |
 | `CONTRIBUTING.md` | Padrões caso mudem |
 | `src/main.ts` | Descrição e contagem de tags no JSDoc |
 | `package.json` | `version` e `insomnia.version` |
-| `AGENTS.md` | Este arquivo — estrutura, contagens, regras |
+| `AGENTS.md` | Este arquivo — resumo das pastas, contagens, regras |
 | `AUDIT_PROTOCOL.md` | Processo, fases, regras de Git (só se o processo mudar) |
 
 **Checklist mínimo para qualquer nova tag:**

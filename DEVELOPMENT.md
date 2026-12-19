@@ -88,6 +88,7 @@
 ├── TESTING.md
 ├── INSTALL.md
 ├── SECURITY.md
+├── AGENTS.md                        # Contexto para agentes de IA (lido automaticamente)
 ├── AUDIT_PROTOCOL.md                # Protocolo de auditoria e evolução (antigo ABOUT.md)
 └── LICENSE
 ```

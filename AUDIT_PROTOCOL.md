@@ -41,7 +41,7 @@ Não invente funcionalidades, requisitos ou comportamentos.
 
 O Dados Falsos é um plugin para o Insomnia, desenvolvido integralmente em TypeScript.
 
-Para stack, estrutura de pastas, categorias de tags, contagens atuais e regras de negócio, consulte `AGENTS.md` (seções 1, 2, 3 e 7). Este arquivo não duplica essas informações — elas mudam com frequência e têm uma única fonte de verdade.
+Para stack, resumo das pastas, categorias de tags, contagens atuais e regras de negócio, consulte `AGENTS.md` (seções 1, 2, 3 e 7). Este arquivo não duplica essas informações — elas mudam com frequência e têm uma única fonte de verdade.
 
 A contagem atual de template tags, a versão e o número de testes são validados automaticamente por `npm run check:consistency` (ver `AGENTS.md` §6). Não hardcodar esses números neste arquivo — consulte a saída do comando.
 
@@ -57,7 +57,7 @@ A contagem atual de template tags, a versão e o número de testes são validado
 
 ## 3. ARQUITETURA
 
-A estrutura de pastas detalhada está em `AGENTS.md` §2. Não duplicar aqui.
+A estrutura de pastas detalhada está em `DEVELOPMENT.md`, seção "Estrutura do Projeto". Não duplicar aqui.
 
 **Princípios arquiteturais** (auditar contra estes):
 
