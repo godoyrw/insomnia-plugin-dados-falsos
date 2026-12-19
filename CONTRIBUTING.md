@@ -49,7 +49,7 @@ npm run check:consistency
 7. **Commit** suas mudanças com mensagens claras:
 
 ```bash
-git commit -m "Add: descrição clara da feature"
+git commit -m "feat: descrição clara da feature"
 ```
 
 8. **Push** para sua branch:
@@ -88,23 +88,28 @@ O projeto é **minimalista** com 3 devDependencies:
 
 ## Diretrizes de Commit
 
-Use mensagens descritivas seguindo este padrão:
+Use mensagens descritivas no padrão [Conventional Commits](https://www.conventionalcommits.org/pt-br/v1.0.0/):
 
-- `Add: nova funcionalidade` - Para novos tags ou features
-- `Fix: correção de bug` - Para correções
-- `Docs: atualização de documentação` - Para docs
-- `Refactor: melhoria de código` - Para refatorações
-- `Test: adição de testes` - Para testes
+- `feat:` novas tags ou funcionalidades
+- `fix:` correções
+- `docs:` documentação
+- `refactor:` refatorações
+- `test:` testes
+- `ci:` workflows e automações
+- `chore:` manutenção e dependências
+
+Para mudanças incompatíveis, use `!` após o tipo, como `refactor!:`, e descreva o impacto em `BREAKING CHANGE:`.
 
 Exemplo:
 
 ```bash
-git commit -m "Add: novo tag para gerar placa"
+git commit -m "feat: adiciona tag para gerar placa"
 ```
 
-> **Não altere a versão do `package.json` manualmente.** O bump de versão é
-> feito no processo de release (tag `v*` → `release.yml`). Alterações de versão
-> em PRs de feature são rejeitadas. Consulte `AUDIT_PROTOCOL.md` §10.
+> **Não altere a versão do `package.json` em PRs.** O mantenedor atualiza a
+> versão e o `CHANGELOG.md` antes de criar a tag `v*`. O `release.yml` apenas
+> confere se a tag corresponde à versão e publica. Registre sua mudança em
+> `[Unreleased]` no `CHANGELOG.md`. Consulte `AUDIT_PROTOCOL.md` §10.
 
 ## Reportar Bugs
 

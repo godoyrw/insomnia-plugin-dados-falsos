@@ -88,49 +88,56 @@ Veja o `README.md` para a lista completa de 122 tags.
 ```
 dist/insomnia-plugin-dados-falsos/
 ├── src/
-    ├── main.js
-    ├── types.js
-    ├── utils.js
-    ├── constants/
-    │   ├── names.js
-    │   ├── locations.js
-    │   ├── business.js
-    │   ├── enums.js
-    │   ├── countries.js
-    │   ├── http.js
-    │   ├── banking.js
-    │   └── templateTags.js
-    └── generators/
-        ├── identity.js
-        ├── cpf.js
-        ├── cnpj.js
-        ├── cnh.js
-        ├── rg.js
-        ├── pis.js
-        ├── cns.js
-        ├── vehicle.js
-        ├── contact.js
-        ├── address.js
-        ├── company.js
-        ├── financial.js
-        ├── datetime.js
-        ├── identifiers.js
-        ├── content.js
-        ├── ecommerce.js
-        ├── geo.js
-        ├── countries.js
-        ├── http.js
-        ├── bloodType.js
-        ├── healthPlan.js
-        ├── allergy.js
-        ├── medicalRecordNumber.js
-        ├── professionalRegistration.js
-        ├── tituloEleitor.js
-        ├── education.js
-        ├── bancario.js
-        └── creditCard.js
+│   ├── main.js
+│   ├── types.js
+│   ├── utils.js
+│   ├── constants/
+│   │   ├── names.js
+│   │   ├── locations.js
+│   │   ├── business.js
+│   │   ├── enums.js
+│   │   ├── countries.js
+│   │   ├── http.js
+│   │   ├── banking.js
+│   │   └── templateTags.js
+│   └── generators/
+│       ├── identity.js
+│       ├── numeroProcesso.js
+│       ├── cpf.js
+│       ├── cnpj.js
+│       ├── cnh.js
+│       ├── rg.js
+│       ├── passaporte.js
+│       ├── ctps.js
+│       ├── cin.js
+│       ├── pis.js
+│       ├── cns.js
+│       ├── vehicle.js
+│       ├── contact.js
+│       ├── address.js
+│       ├── company.js
+│       ├── consentimentoLgpd.js
+│       ├── financial.js
+│       ├── datetime.js
+│       ├── identifiers.js
+│       ├── content.js
+│       ├── ecommerce.js
+│       ├── geo.js
+│       ├── countries.js
+│       ├── http.js
+│       ├── bloodType.js
+│       ├── healthPlan.js
+│       ├── allergy.js
+│       ├── medicalRecordNumber.js
+│       ├── professionalRegistration.js
+│       ├── tituloEleitor.js
+│       ├── education.js
+│       ├── bancario.js
+│       ├── boleto.js
+│       └── creditCard.js
 └── test/
     ├── generators.test.js
+    ├── sandbox.test.js
     ├── stress.test.js
     └── terminal.js
 ```

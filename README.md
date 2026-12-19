@@ -210,7 +210,7 @@ Benchmark dos geradores listados abaixo realizado em 1.000 execuções consecuti
 
 * Boleto completo medido em Node.js 26.15.0 após 1.000 execuções de aquecimento e 10.000 execuções cronometradas.
 
-Todos os geradores da tabela completam em **menos de 0,01 ms em regime aquecido** — sem I/O, sem rede, sem dependências externas.
+Todos os geradores da tabela têm tempo médio **abaixo de 0,01 ms** — sem I/O, sem rede, sem dependências externas.
 
 ## Template Tags
 
@@ -235,9 +235,9 @@ Todos os geradores da tabela completam em **menos de 0,01 ms em regime aquecido*
 | `{% cin %}` | Número da Carteira de Identidade Nacional (CPF sintético) | 52998224725 |
 | `{% tituloEleitor %}` | Título de Eleitor com DV real | 123456780191 |
 | `{% dataNascimento %}` | Data ISO (YYYY-MM-DD) | 1985-03-15 |
-| `{% dataNascimento DD/MM/YYYY %}` | Data formatada | 15/03/1985 |
-| `{% dataNascimento YYYYMMDD %}` | Data sem separadores | 19850315 |
-| `{% dataNascimento ISO %}` | Data ISO com timestamp | 1985-03-15T00:00:00Z |
+| `{% dataNascimento 'DD/MM/YYYY' %}` | Data formatada | 15/03/1985 |
+| `{% dataNascimento 'YYYYMMDD' %}` | Data sem separadores | 19850315 |
+| `{% dataNascimento 'ISO' %}` | Data ISO com timestamp | 1985-03-15T00:00:00Z |
 | `{% idade %}` | Idade atual em anos completos (18 a 70) | 34 |
 | `{% genero %}` | masculino / feminino / nao_binario / prefiro_nao_dizer | masculino |
 
@@ -263,11 +263,11 @@ nem garante conformidade com a LGPD.
 | `{% convenio %}` | Convênio de saúde | Amil |
 | `{% alergia %}` | Alergia comum | Penicilina |
 | `{% conselhoProfissional %}` | Conselho aleatório | CRM-SP 12345 |
-| `{% conselhoProfissional CRM %}` | CRM (Medicina) | CRM-SP 12345 |
-| `{% conselhoProfissional CREA %}` | CREA (Engenharia) | CREA-RJ 67890-3 |
-| `{% conselhoProfissional OAB %}` | OAB (Direito) | OAB/SP 12345 |
-| `{% conselhoProfissional CRO %}` | CRO (Odontologia) | CRO-MG 12345 |
-| `{% conselhoProfissional COREN %}` | COREN (Enfermagem) | COREN-DF 12345 |
+| `{% conselhoProfissional 'CRM' %}` | CRM (Medicina) | CRM-SP 12345 |
+| `{% conselhoProfissional 'CREA' %}` | CREA (Engenharia) | CREA-RJ 67890-3 |
+| `{% conselhoProfissional 'OAB' %}` | OAB (Direito) | OAB/SP 12345 |
+| `{% conselhoProfissional 'CRO' %}` | CRO (Odontologia) | CRO-MG 12345 |
+| `{% conselhoProfissional 'COREN' %}` | COREN (Enfermagem) | COREN-DF 12345 |
 
 ### Veicular
 
@@ -287,7 +287,7 @@ nem garante conformidade com a LGPD.
 | `{% codigoBanco %}` | Banco no formato código FEBRABAN/COMPE e nome | 341 - Itaú Unibanco |
 | `{% tipoConta %}` | Tipo de conta: corrente, poupança ou pagamento | corrente |
 | `{% chavePixCpf %}` | Chave Pix CPF válida (11 dígitos) | 12345678909 |
-| `{% chavePixEmail %}` | Chave Pix de e-mail válida | ana.souza.1234@example.com |
+| `{% chavePixEmail %}` | Chave Pix de e-mail válida | ana.souza.1234@example.invalid |
 | `{% chavePixTelefone %}` | Chave Pix de telefone no formato E.164 | +5511998765432 |
 | `{% linhaDigitavel %}` | Linha digitável bancária sintética com 47 dígitos e DVs | `34198.80590 09681.458726 08761.537565 5 18710022749584` |
 | `{% codigoBarrasBoleto %}` | Código de barras bancário sintético com 44 dígitos e DV geral | `34195187100227495848805909681458720876153756` |
@@ -300,13 +300,13 @@ Os boletos são apropriados para validar formato e dígitos verificadores em tes
 | Tag | Descrição | Exemplo |
 |---|---|---|
 | `{% numeroCartao %}` | Número sintético válido por Luhn; a opção de teste negativo gera Luhn inválido | 4539148803436467 |
-| `{% numeroCartao Visa %}` | Número de cartão para uma bandeira específica | 4539148803436467 |
+| `{% numeroCartao 'Visa' %}` | Número de cartão para uma bandeira específica | 4539148803436467 |
 | `{% bandeiraCartao %}` | Bandeira do cartão | Visa |
 | `{% cvv %}` | CVV do cartão | 382 |
-| `{% cvv American Express %}` | CVV com 4 dígitos para Amex | 3821 |
+| `{% cvv 'American Express' %}` | CVV com 4 dígitos para Amex | 3821 |
 | `{% validadeCartao %}` | Validade futura em MM/YY ou MM/YYYY; permite gerar validade vencida | 08/29 |
 | `{% cartaoCompleto %}` | Número, bandeira, CVV, validade, mês/ano separados e nome do titular | `{"numero":"4539148803436467","bandeira":"Visa","cvv":"382","validade":"08/30","mesValidade":"08","anoValidade":"2030","titular":"Ana Souza"}` |
-| `{% cartaoCompleto American Express %}` | Objeto coerente para uma bandeira específica, com opções para testes negativos | `{...}` |
+| `{% cartaoCompleto 'American Express' %}` | Objeto coerente para uma bandeira específica, com opções para testes negativos | `{...}` |
 
 `numeroCartao` permite selecionar Luhn válido ou inválido. `validadeCartao` permite escolher validade futura ou vencida e o formato `MM/YY` ou `MM/YYYY`. `cartaoCompleto` oferece essas mesmas opções e inclui `titular`, `mesValidade` e `anoValidade`.
 Os números Visa gerados evitam os prefixos Elo compartilhados; Mastercard inclui as séries 51–55 e 2221–2720.
@@ -329,7 +329,7 @@ Os números Visa gerados evitam os prefixos Elo compartilhados; Mastercard inclu
 | Tag | Descrição | Exemplo |
 |---|---|---|
 | `{% email %}` | Email aleatório em domínio reservado não entregável | joao.silva.42@example.invalid |
-| `{% email suaempresa.invalid %}` | Email em domínio explicitamente selecionado | joao@suaempresa.invalid |
+| `{% email 'suaempresa.invalid' %}` | Email em domínio explicitamente selecionado | joao@suaempresa.invalid |
 | `{% emailExemplo %}` | Email example.com | joao@example.com |
 | `{% telefone %}` | Telefone fixo | (11) 3333-4444 |
 | `{% celular %}` | Celular BR | (11) 91234-5678 |
@@ -451,7 +451,7 @@ matrícula e data não representam vínculo empregatício real nem regras legais
 | `{% pais %}` | Nome do país | Brasil |
 | `{% codigoPais %}` | ISO 3166-1 alpha-2 | BR |
 | `{% codigoTelefonePais %}` | Código DDI | +55 |
-| `{% moedaPais %}` | Moeda ISO 4220 | BRL |
+| `{% moedaPais %}` | Moeda ISO 4217 | BRL |
 | `{% paisCompleto %}` | JSON com todos os campos | {...} |
 
 ## Gerar listas
@@ -543,7 +543,7 @@ Disponível em `nomeCompleto`, `primeiroNome`, `sobrenome`, `cpf`, `cnpj`, `pis`
 │   ├── check_consistency.js         # Valida consistência do pacote e documentação
 │   └── server/
 │       ├── server.ts                # Endpoint local POST /test-tags
-│       └── server.test.ts           # Testes HTTP do servidor local (7 testes)
+│       └── server.test.ts           # Testes HTTP do servidor local (8 testes)
 ├── .github/
 │   ├── dependabot.yml               # Atualizações mensais de dependências e actions
 │   ├── scripts/

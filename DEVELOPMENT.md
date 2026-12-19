@@ -60,7 +60,7 @@
 │   ├── check_consistency.js         # Valida consistência do pacote e documentação
 │   └── server/
 │       ├── server.ts                # Endpoint local para testar o body com todas as tags
-│       └── server.test.ts           # Testes HTTP do endpoint local (7 testes)
+│       └── server.test.ts           # Testes HTTP do endpoint local (8 testes)
 ├── dist/                            # Código compilado (gerado pelo build)
 ├── .github/
 │   ├── dependabot.yml               # Atualizações mensais de dependências e actions
@@ -275,7 +275,7 @@ export function genMeuDado() { ... }
 
 - **Push para `production` ou PR** → `test.yml` executa `npm test` em Node.js 18, 20, 22 e 24, além de typecheck, build e `check:package`
 - **Tag `v*`** → `release.yml` verifica a tag, executa os testes, publica no npm e cria a release GitHub
-- Registre as mudanças em `[Unreleased]` no `CHANGELOG.md`. O script de release move o conteúdo para `[X.Y.Z] - AAAA-MM-DD`; sem essa seção, o `npm test` e a publicação falham
+- Registre as mudanças em `[Unreleased]` no `CHANGELOG.md`. No release, o mantenedor atualiza a versão e move o conteúdo para `[X.Y.Z] - AAAA-MM-DD`; sem essa seção, o `npm test` e a publicação falham
 
 ## Licença
 

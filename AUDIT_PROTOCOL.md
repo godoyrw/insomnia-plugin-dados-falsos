@@ -227,20 +227,13 @@ Verifique a correspondência entre:
 - Estrutura de diretórios documentada.
 - Arquivos incluídos no pacote NPM.
 
-O projeto já possui `check_consistency.js`, executado por `npm run check:consistency`. Avalie sua implementação e identifique limitações, especialmente valores numéricos fixados manualmente que possam gerar falsos erros quando novas tags ou testes forem adicionados.
+`npm run check:consistency` (`test/check_consistency.js`) já roda no CI e confere, a partir do código: tags registradas, documentadas e duplicadas, contagens de tags e de testes, versões, geradores listados e assets. `npm run check:package` confere o conteúdo do pacote.
 
-Proponha uma validação automatizada, preferencialmente baseada nos dados reais do código, que:
+Avalie as limitações dessas verificações. Ainda não são automáticas:
 
-1. Identifique todas as tags registradas.
-2. Identifique todas as tags documentadas.
-3. Detecte tags ausentes.
-4. Detecte tags inexistentes na documentação.
-5. Verifique duplicidades.
-6. Valide argumentos e opções documentadas.
-7. Verifique versões.
-8. Verifique arquivos e assets.
-9. Valide informações do pacote.
-10. Falhe no CI quando houver inconsistência.
+- Argumentos e opções documentados.
+- Exemplos de uso das tags.
+- Quantidade de testes por categoria no `TESTING.md`.
 
 Não utilize expressões regulares frágeis quando uma validação estruturada for mais apropriada.
 
@@ -267,14 +260,16 @@ Verifique:
 - GitHub Releases.
 - Integridade dos artefatos.
 
+Já implementado, e não deve regredir:
+
+- Testes em todas as versões suportadas do Node.js.
+- Verificação do conteúdo do pacote antes da publicação.
+- Bloqueio da publicação quando houver falhas ou divergência entre tag, versão e `CHANGELOG.md`.
+
 Avalie a possibilidade de:
 
-- Testes em múltiplas versões suportadas do Node.js.
-- Validação automática antes da publicação.
-- Verificação do pacote com `npm pack`.
 - Publicação utilizando provenance, quando suportado.
 - Uso de Trusted Publishing do NPM.
-- Bloqueio de publicação quando houver falhas.
 
 Nunca publique uma versão ou altere credenciais e permissões sem autorização explícita.
 

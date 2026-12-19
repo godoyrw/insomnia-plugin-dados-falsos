@@ -360,7 +360,7 @@ Toda alteração deve manter estes arquivos sincronizados:
 - **Push para `production` ou PR** → `test.yml`: `npm test` em Node.js 18, 20, 22 e 24; typecheck, build e `check:package` no 24
 - **Tag `v*`** → `release.yml`: verificação da tag, testes, build, publicação npm e criação da release GitHub
   - A tag precisa apontar para um commit da `production` e corresponder à versão do `package.json`
-  - O `CHANGELOG.md` precisa ter a seção `## [X.Y.Z]` da versão, usada como notas da release. Registre as mudanças em `[Unreleased]`; o script de release cria a seção da versão
+  - O `CHANGELOG.md` precisa ter a seção `## [X.Y.Z]` da versão, usada como notas da release. Registre as mudanças em `[Unreleased]`; o mantenedor cria a seção da versão no release
 
 ---
 
@@ -376,11 +376,11 @@ Toda alteração deve manter estes arquivos sincronizados:
 | Dependências de produção | 0 |
 | Performance média por gerador | < 0,01 ms |
 
-> **Nota:** os números desta tabela são validados por `npm run check:consistency`,
-> que lê a versão do `package.json`. Se o `package.json` estiver desatualizado
-> em relação à versão de referência do produto, o `check_consistency` passa
-> mesmo assim — ele valida consistência interna, não a versão de referência.
-> A versão de referência do produto é declarada em `AUDIT_PROTOCOL.md`.
+> **Nota:** a versão de referência do produto é a do `package.json`.
+> `npm run check:consistency` confere com ela a `insomnia.version`, o
+> `src/main.ts` e o `CHANGELOG.md`, e compara com o código as contagens de tags
+> e de testes de geradores. A versão no topo deste arquivo e os demais números
+> desta tabela não são conferidos automaticamente.
 
 **Última atualização:** 2026-12-19
 

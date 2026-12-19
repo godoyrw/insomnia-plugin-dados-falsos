@@ -145,12 +145,12 @@ Os 225 testes dos geradores estão em `test/generators.test.ts`. Os 8 testes HTT
 **Listas geradas (7 testes)**
 - genLista (4), argumento Quantidade nas tags (3)
 
-**Identidade, educação e documentos (51 testes)**
+**Identidade, educação e documentos (55 testes)**
 - nomeCompleto (2), primeiroNome (2), sobrenome (1), nomeSocial (1), usuario (2), nomeUsuario (2)
-- cpf (3), cnpj (5), cnh (3), rg (3), numeroProcesso (3), passaporte (1), ctps (1), cin (1)
-- dataNascimento (3), genero (1)
+- cpf (3), cnpj (6), cnh (3), rg (3), numeroProcesso (3), passaporte (1), ctps (1), cin (1)
+- dataNascimento (3), idade (2), genero (1)
 - instituicaoEnsino (2), curso (2), nivelFormacao (1), statusAcademico (1), periodoAcademico (1), semestreAcademico (1), anoAcademico (1), registroAcademico (1)
-- pis (2), tituloEleitor (4)
+- pis (2), tituloEleitor (6)
 
 **Privacidade e LGPD (1 teste)**
 - consentimentoLgpd (1)
@@ -205,7 +205,7 @@ Os 225 testes dos geradores estão em `test/generators.test.ts`. Os 8 testes HTT
 - placaMercosul: formato AAA9A99 (1), letra na 5ª posição (1)
 
 **Cartão de Crédito (15 testes)**
-- numeroCartao (4), bandeiraCartao (1), cvv (2), validadeCartao (3), cartaoCompleto (3), validarCartao (1)
+- numeroCartao (5), bandeiraCartao (1), cvv (2), validadeCartao (3), cartaoCompleto (3), validarCartao (1)
 
 **HTTP e APIs (10 testes)**
 - statusHttp (1), metodoHttp (1), contentType (1), accept (1), acceptLanguage (1)
