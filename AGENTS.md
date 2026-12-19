@@ -14,7 +14,7 @@
 > comandos, checklist de documentação.
 > **Não é fonte de verdade para:** processo, priorização, regras de Git.
 
-**VERSÃO:** v3.3.0
+**VERSÃO:** v3.4.0
 **OBJETIVO:** Plugin Insomnia para gerar dados falsos realistas em português brasileiro com 122 template tags, cobrindo identidade, documentos, saúde, veicular, contato, endereço, empresa, RH, financeiro, e-commerce, geolocalização, educação, privacidade, cartões e boletos bancários sintéticos.
 
 ---
