@@ -87,7 +87,7 @@ No Insomnia:
 
 1. Crie uma requisição `POST` para `http://127.0.0.1:3000/test-tags`.
 2. Defina o header `Content-Type: application/json`.
-3. No body, selecione o modo **Text/Raw** e cole o conteúdo de `test/server/body.txt`, que tem as 122 tags e variações de argumentos. O editor em modo JSON pode sinalizar como erro as tags sem aspas, que retornam objetos ou listas.
+3. No body, selecione o modo **JSON** e cole o conteúdo de `test/server/body.txt`, que tem as 122 tags e variações de argumentos. O aviso vermelho nas tags sem aspas, que retornam objetos ou listas, é só visual.
 4. Envie a requisição.
 
 | Resposta | Significado |

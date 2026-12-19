@@ -57,7 +57,7 @@ Use as tags em qualquer campo da requisição: URL, headers ou body. No body JSO
 ```
 
 - **Argumentos vão entre aspas:** `{% numeroCartao 'Visa' %}`. Sem aspas, a opção é ignorada ou a tag falha.
-- **Listas e tags que retornam JSON vão sem aspas ao redor:** veja [Gerar listas](#gerar-listas). Nesses casos, use o body no modo **Text/Raw** com o header `Content-Type: application/json`, pois o editor JSON pode marcar a tag como erro.
+- **Listas e tags que retornam JSON vão sem aspas ao redor:** veja [Gerar listas](#gerar-listas). No modo **JSON**, o editor pode marcar a primeira delas com um aviso vermelho. É só visual: o valor é gerado normalmente.
 
 Exemplos de valores gerados:
 
@@ -92,7 +92,7 @@ Para receber vários valores de uma vez, informe a **Quantidade** (de 2 a 100). 
 }
 ```
 
-> **Atenção às aspas:** um valor único vai **com** aspas; uma lista vai **sem** aspas. Use o body no modo **Text/Raw**.
+> **Atenção às aspas:** um valor único vai **com** aspas; uma lista vai **sem** aspas.
 
 Disponível em `nomeCompleto`, `primeiroNome`, `sobrenome`, `cpf`, `cnpj`, `pis`, `numeroCNS`, `placa`, `email`, `telefone`, `celular`, `whatsapp` e `uuid`.
 
