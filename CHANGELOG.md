@@ -7,6 +7,8 @@ e este projeto segue [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+## [3.4.1] - 2026-12-18
+
 ### Added
 - CI testa Node.js 18, 20, 22 e 24 e valida typecheck, build e conteúdo do pacote (`npm run check:package`).
 - Dependabot mensal para dependências de desenvolvimento e GitHub Actions.
