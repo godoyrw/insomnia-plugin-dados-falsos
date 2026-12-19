@@ -5,7 +5,7 @@
  *
  * @author Roberto Godoy
  * @license MIT
- * @version 3.4.1
+ * @version 4.0.0
  *
  * Este plugin fornece 122 template tags para gerar dados sintéticos em português,
  * com suporte a validação de documentos, formatação brasileira e casos de uso

@@ -372,22 +372,41 @@ O `{% authorizationBearer %}` também contém esse JWT estrutural. Não o envie 
 
 ## Documentos suportados
 
-| Documento | Gerador | Validador | Algoritmo |
-|---|---|---|---|
-| CPF | ✅ | ✅ | Receita Federal |
-| CNPJ (numérico e alfanumérico 2026) | ✅ | ✅ | Receita Federal |
-| CNH | ✅ | ✅ | CONTRAN / DENATRAN |
-| RG | ✅ | ✅ | SSP-SP |
-| PIS/PASEP | ✅ | ✅ | Caixa Econômica Federal |
-| Título de Eleitor | ✅ | ✅ | Justiça Eleitoral |
-| CNS | ✅ | ✅ | Ministério da Saúde |
-| EAN-13 | ✅ | ✅ | GS1 |
-| Boleto bancário sintético | ✅ | ✅ | Código de barras e linha digitável — módulos 10/11 |
-| UUID v4 | ✅ | ✅ | RFC 4122 / RFC 9562 |
-| Placa Antiga (AAA9999) | ✅ | ✅ | CONTRAN |
-| Placa Mercosul (AAA9A99) | ✅ | ✅ | CONTRAN |
+### Com dígito verificador ou formato oficial
+
+Os validadores são usados nos testes do plugin para conferir os valores gerados.
+
+| Documento | Tag | Gerador | Validador | Regra |
+|---|---|:---:|:---:|---|
+| CPF | `cpf`, `chavePixCpf` | ✅ | ✅ | Receita Federal — módulo 11 |
+| CNPJ (numérico e alfanumérico 2026) | `cnpj` | ✅ | ✅ | Receita Federal — módulo 11 |
+| CIN — Carteira de Identidade Nacional | `cin` | ✅ | ✅ | Mesmo número do CPF |
+| CTPS Digital | `ctps` | ✅ | ✅ | Mesmo número do CPF |
+| RG | `rg` | ✅ | ✅ | SSP-SP — módulo 11 |
+| CNH | `cnh` | ✅ | ✅ | CONTRAN / DENATRAN |
+| Título de Eleitor | `tituloEleitor` | ✅ | ✅ | Justiça Eleitoral — módulo 11 |
+| PIS/PASEP | `pis` | ✅ | ✅ | Caixa Econômica Federal — módulo 11 |
+| CNS — Cartão Nacional de Saúde | `numeroCNS` | ✅ | ✅ | Ministério da Saúde — módulo 11 |
+| Processo judicial | `numeroProcesso` | ✅ | ✅ | CNJ — módulo 97 |
+| Placa antiga (AAA9999) e Mercosul (AAA9A99) | `placa`, `placaAntiga`, `placaMercosul` | ✅ | ✅ | CONTRAN — formato |
+| Cartão de crédito | `numeroCartao`, `cartaoCompleto` | ✅ | ✅ | Luhn — módulo 10 |
+| Boleto bancário | `linhaDigitavel`, `codigoBarrasBoleto`, `boletoCompleto` | ✅ | ✅ | Módulos 10 e 11 |
+| EAN-13 | `ean` | ✅ | ✅ | GS1 — módulo 10 |
+| UUID v4 | `uuid`, `pixAleatoria` | ✅ | ✅ | RFC 4122 / RFC 9562 |
 
 Boletos gerados são dados estruturais sintéticos, com campo livre aleatório; não representam cobranças registradas e não podem ser pagos.
+
+### Somente formato
+
+Estes números seguem apenas o formato do documento. Não têm validador, e um sistema que confira o número pode recusá-los.
+
+| Documento | Tag | Formato |
+|---|---|---|
+| Passaporte | `passaporte` | 2 letras e 6 dígitos |
+| Registro profissional (CRM, CREA, OAB, CRO e COREN) | `conselhoProfissional` | Sigla, UF e 5 dígitos; o dígito final do CREA é ilustrativo |
+| Prontuário médico | `numeroProntuario` | Prefixo e número |
+| Agência e conta bancária | `agencia`, `conta` | 4 dígitos e XXXXX-X; o dígito da conta é ilustrativo |
+| Matrícula funcional | `matriculaFuncional` | MAT-000000 |
 
 ## Algoritmos implementados
 
@@ -402,6 +421,10 @@ as regras oficiais de validação definidas pelos respectivos órgãos regulador
 - **Ministério da Saúde** — gera CNS definitivo derivado do PIS; o validador também reconhece CNS provisório
 - **Caixa Econômica Federal** — PIS/PASEP (módulo 11, pesos 3-2-9-8-7-6-5-4-3-2)
 - **SSP-SP** — RG com dígito verificador (módulo 11)
+- **Justiça Eleitoral** — Título de Eleitor com dois dígitos verificadores (módulo 11)
+- **CNJ** — número de processo judicial (módulo 97)
+- **Luhn** — número de cartão de crédito (módulo 10)
+- **Boleto bancário** — linha digitável (módulo 10) e código de barras (módulo 11)
 - **GS1** — EAN-13 com dígito verificador
 - **RFC 4122 / RFC 9562** — UUID v4
 - **RFC 5737 / RFC 3849** — IPv4 e IPv6 de documentação
