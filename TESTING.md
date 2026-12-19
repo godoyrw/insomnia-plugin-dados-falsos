@@ -6,7 +6,7 @@ Documentação completa sobre os testes de qualidade do plugin Dados Falsos.
 
 O projeto inclui uma suite de testes de qualidade que valida todos os geradores de dados. Os testes garantem que os dados gerados seguem os padrões brasileiros e formatos esperados.
 
-A suite cobre as 122 template tags do plugin com 225 testes de geradores, além de 8 testes HTTP para o endpoint local de integração. Os testes dos geradores verificam formato, regras de negócio e cenários de stress.
+A suite cobre as 122 template tags do plugin com 226 testes de geradores, além de 8 testes HTTP para o endpoint local de integração. Os testes dos geradores verificam formato, regras de negócio e cenários de stress.
 
 | Categoria | Escopo |
 |-----------|--------|
@@ -116,7 +116,7 @@ A opção experimental "Sandbox all plugin code" do Insomnia executa plugins iso
 
 ## Estrutura dos Testes
 
-Os 225 testes dos geradores estão em `test/generators.test.ts`. Os 8 testes HTTP do servidor local estão em `test/server/server.test.ts`.
+Os 226 testes dos geradores estão em `test/generators.test.ts`. Os 8 testes HTTP do servidor local estão em `test/server/server.test.ts`.
 
 ### Categorias de Testes
 
@@ -150,8 +150,8 @@ Os 225 testes dos geradores estão em `test/generators.test.ts`. Os 8 testes HTT
 ──────────────────────────────────────────────────
   Resultados
 ──────────────────────────────────────────────────
-  Total   225 testes
-  Passou  225
+  Total   226 testes
+  Passou  226
   Score   100%
 ──────────────────────────────────────────────────
 ```
@@ -191,8 +191,8 @@ Os 225 testes dos geradores estão em `test/generators.test.ts`. Os 8 testes HTT
 **Datas e Tempo (4 testes)**
 - datetimeIso (4)
 
-**Identificadores (13 testes)**
-- uuid (2), ulid (3), chaveIdempotencia (1), chaveApi (2), tokenJwt (2), senha (2), hashSha256 (1)
+**Identificadores (14 testes)**
+- uuid (3), ulid (3), chaveIdempotencia (1), chaveApi (2), tokenJwt (2), senha (2), hashSha256 (1)
 
 **Conteúdo (9 testes)**
 - corHex (2), booleano (1), titulo (2), descricao (1), textoLongo (2), emoji (1)

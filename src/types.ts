@@ -27,5 +27,7 @@ export interface TemplateTag {
   displayName: string;
   description: string;
   args: TemplateTagArg[];
+  /** Ordem no editor do Insomnia; as tags nativas começam em 0. */
+  priority?: number;
   run: (context?: unknown, ...args: TemplateTagArgValue[]) => Promise<string | number>;
 }

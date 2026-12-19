@@ -20,7 +20,7 @@
   ![Zero Dependencies](https://img.shields.io/badge/0-Production%20Dependencies-2ea44f)
   ![Official Algorithms](https://img.shields.io/badge/Algorithms-Official-6f42c1)
   ![122 Template Tags](https://img.shields.io/badge/Template%20Tags-122-orange)
-  ![225 Tests](https://img.shields.io/badge/Tests-225%20Passing-success)
+  ![226 Tests](https://img.shields.io/badge/Tests-226%20Passing-success)
   [![Known Vulnerabilities](https://snyk.io/test/github/godoyrw/insomnia-plugin-dados-falsos/badge.svg)](https://snyk.io/test/github/godoyrw/insomnia-plugin-dados-falsos)
   [![Tests](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/test.yml/badge.svg)](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/test.yml)
   [![Release](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/release.yml/badge.svg)](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/release.yml)
@@ -100,6 +100,8 @@ Disponível em `nomeCompleto`, `primeiroNome`, `sobrenome`, `cpf`, `cnpj`, `pis`
 - Sem quantidade, ou com `1`, a tag devolve um valor único.
 - Os valores não se repetem, exceto quando a tag não tem opções suficientes, o que pode ocorrer em listas grandes de `primeiroNome` e `sobrenome`.
 - Quantidades fora de 1 a 100 resultam em erro.
+
+O Insomnia também tem uma tag nativa chamada `uuid`. Com o plugin instalado, a do plugin é usada no lugar dela, e `{% uuid 'v4' %}` continua gerando um UUID.
 
 ## Template Tags
 
@@ -492,7 +494,7 @@ Para compilar ou contribuir:
 │       ├── tituloEleitor.ts         # Título de Eleitor
 │       └── vehicle.ts               # Placas veiculares
 ├── test/
-│   ├── generators.test.ts           # Suite de 225 testes (100%)
+│   ├── generators.test.ts           # Suite de 226 testes (100%)
 │   ├── stress.test.ts               # Teste de stress dos geradores
 │   ├── sandbox.test.ts              # Compatibilidade com o sandbox de plugins do Insomnia
 │   ├── terminal.ts                  # Runner interativo/direto das template tags

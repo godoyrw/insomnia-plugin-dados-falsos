@@ -133,7 +133,7 @@ for (const label of ['README.md', 'DEVELOPMENT.md', 'AGENTS.md']) {
   }
 }
 
-// Sem aspas, o Nunjucks trata o argumento como variável: a opção é ignorada ou a tag falha.
+// Sem aspas, o Insomnia trata o argumento como variável, e a tag falha ou ignora a opção.
 const body = fs.readFileSync('test/server/body.txt', 'utf8');
 for (const [label, content] of Object.entries({
   ...docs,

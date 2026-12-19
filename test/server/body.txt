@@ -124,6 +124,8 @@
   "cpf__lista": {% cpf '3' %},
   "cnpj__lista": {% cnpj 'numerico', '3' %},
   "email__lista": {% email 'empresa.invalid', '2' %},
+  "uuid__lista": {% uuid '3' %},
+  "uuid__nativo": "{% uuid 'v4' %}",
   "cnpj__numerico": "{% cnpj 'numerico' %}",
   "dataNascimento__YYYY_MM_DD": "{% dataNascimento 'YYYY-MM-DD' %}",
   "dataNascimento__YYYYMMDD": "{% dataNascimento 'YYYYMMDD' %}",

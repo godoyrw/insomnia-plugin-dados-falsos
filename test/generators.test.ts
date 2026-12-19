@@ -990,6 +990,16 @@ test('uuid: deve ter formato UUID v4 válido e a tag não deve exigir parâmetro
   assert.equal(String(generated)[14], '4', `UUID não é versão 4: "${generated}"`);
 });
 
+test('uuid: deve sobrepor a tag nativa do Insomnia e aceitar seus argumentos', async () => {
+  const uuidTag = templateTags.find(tag => tag.name === 'uuid');
+  assert.ok(uuidTag, 'Tag uuid ausente');
+  assert((uuidTag.priority ?? 0) < 0, 'Prioridade deve ser menor que a das tags nativas');
+  for (const versao of ['v4', 'v1']) {
+    const valor = String(await uuidTag.run({}, versao));
+    assert(validarUuid(valor), `UUID inválido com '${versao}': "${valor}"`);
+  }
+});
+
 test('uuid: deve ter 5 segmentos separados por hífen', () => {
   const v = genUuid();
   const segs = v.split('-');

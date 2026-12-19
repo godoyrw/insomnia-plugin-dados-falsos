@@ -24,7 +24,7 @@
 - **Linguagem**: TypeScript 5.0+
 - **Runtime**: Node.js 18+
 - **Build**: `npx tsc` (TypeScript Compiler)
-- **Testes**: 225 testes de geradores em `test/generators.test.ts`; 8 testes HTTP com `node:test` em `test/server/`
+- **Testes**: 226 testes de geradores em `test/generators.test.ts`; 8 testes HTTP com `node:test` em `test/server/`
 - **CI**: GitHub Actions em Node.js 18, 20, 22 e 24 (`.github/workflows/test.yml`)
 - **Gerenciador**: npm 10+
 - **Dependências de produção**: zero
@@ -91,7 +91,7 @@
 │       ├── education.ts             # Instituição, curso e dados acadêmicos
 │       └── creditCard.ts            # Cartões sintéticos, testes negativos, validade e titular
 ├── test/
-│   ├── generators.test.ts           # Suite de 225 testes (100%)
+│   ├── generators.test.ts           # Suite de 226 testes (100%)
 │   ├── stress.test.ts               # Teste de stress dos geradores
 │   ├── sandbox.test.ts              # Compatibilidade com o sandbox de plugins do Insomnia
 │   ├── terminal.ts                  # Runner interativo/direto das template tags
@@ -203,10 +203,10 @@ Disponível em `nomeCompleto`, `primeiroNome`, `sobrenome`, `cpf`, `cnpj`, `pis`
 ## 5. TESTES
 
 - **Execução**: `npm test` = `check:consistency` + compilação de `test/generators.test.ts`
-  para `dist/insomnia-plugin-dados-falsos/` + execução dos 225 testes de geradores
+  para `dist/insomnia-plugin-dados-falsos/` + execução dos 226 testes de geradores
   + `test:server` (8 testes HTTP) + `test:sandbox` (2 testes), ambos via `tsx --test`.
 - **CI**: `npm test` em Node.js 18, 20, 22 e 24, mais typecheck, build e `check:package`
-- **Cobertura atual**: 225 testes, 100% de aprovação
+- **Cobertura atual**: 226 testes, 100% de aprovação
 - **Padrão**:
 
 ```typescript
@@ -237,7 +237,7 @@ test('minhaTag: deve ser válido em 1000 iterações', () => {
 | `npm install` | Instala devDependencies |
 | `npm run build` | Compila TypeScript para `dist/` |
 | `npm run dev` | Watch mode — recompila ao salvar |
-| `npm test` | Executa 225 testes dos geradores, 8 testes HTTP locais e 2 do sandbox |
+| `npm test` | Executa 226 testes dos geradores, 8 testes HTTP locais e 2 do sandbox |
 | `npm run test:terminal` | Executa e valida tags manualmente no terminal |
 | `npm run test:server` | Executa os testes HTTP do endpoint local |
 | `npm run test:sandbox` | Verifica as tags com as restrições do sandbox de plugins do Insomnia |
@@ -267,7 +267,8 @@ test('minhaTag: deve ser válido em 1000 iterações', () => {
 - **Boletos bancários**: código de barras com 44 dígitos e DV geral módulo 11; linha digitável com 47 dígitos, três DVs módulo 10 e DV geral. Fator de vencimento reiniciado em 1000 em 22/02/2025. O campo livre é aleatório, portanto os valores são estruturais e não pagáveis.
 - **Placas**: formato antigo `AAA9999` e Mercosul `AAA9A99` — letras sem I, O, Q.
 - **Aleatoriedade**: usar sempre `randInt`/`pickRandom`. O sandbox de plugins do Insomnia não oferece `randomInt`, e seu `randomBytes` só permite `toString`; não importar `node:crypto` nos geradores.
-- **UUID**: padrão RFC 4122 v4.
+- **UUID**: padrão RFC 4122 v4. A tag `uuid` sobrepõe a nativa do Insomnia com `priority: -1` e aceita `'v4'` e `'v1'`, os argumentos da nativa.
+- **Nomes de tags**: não usar nomes de tags nativas do Insomnia (`base64`, `cookie`, `faker`, `file`, `hash`, `jsonpath`, `now`, `os`, `prompt`, `request`, `response`).
 - **ULID**: 10 caracteres de timestamp (ms) + 16 aleatórios em Crockford Base32.
 - **Consentimento LGPD**: registro JSON fictício; não representa consentimento real nem garante conformidade.
 - **Senha**: mínimo 12 caracteres, maiúscula + minúscula + número + especial.
@@ -373,7 +374,7 @@ Toda alteração deve manter estes arquivos sincronizados:
 | Template Tags | 122 |
 | Generators | 34 |
 | Validadores exportados | 17 |
-| Testes | 225 de geradores + 8 HTTP do endpoint local |
+| Testes | 226 de geradores + 8 HTTP do endpoint local |
 | Taxa de aprovação | 100% |
 | Dependências de produção | 0 |
 | Performance média por gerador | < 0,01 ms |

@@ -733,8 +733,13 @@ export const templateTags: TemplateTag[] = [
     name: 'uuid',
     displayName: 'dados-falsos → uuid',
     description: 'Identificador único (UUID v4)',
+    // O Insomnia tem uma tag nativa `uuid`. Sem prioridade menor que a dela, o editor
+    // usa a definição nativa e marca `{% uuid %}` como erro.
+    priority: -1,
     args: [ARG_QUANTIDADE],
-    run: async (_context, quantidade) => genLista(genUuid, quantidade)
+    // 'v4' e 'v1' são os argumentos que o Insomnia insere pela tag nativa.
+    run: async (_context, quantidade) =>
+      genLista(genUuid, quantidade === 'v4' || quantidade === 'v1' ? 1 : quantidade)
   },
   {
     name: 'ulid',

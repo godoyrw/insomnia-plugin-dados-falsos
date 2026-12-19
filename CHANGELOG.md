@@ -21,6 +21,7 @@ e este projeto segue [Semantic Versioning](https://semver.org/lang/pt-BR/).
 - Opção `--env` do runner de terminal (`npm run test:terminal`).
 
 ### Fixed
+- `{% uuid %}` deixa de aparecer como erro no editor do Insomnia, por conflito com a tag nativa de mesmo nome.
 - Exemplos do README com argumentos sem aspas, que causavam erro ou eram ignorados; o correto é `{% numeroCartao 'Visa' %}`.
 - Documentação: código ISO 4217 de `moedaPais`, exemplo de `chavePixEmail`, contagem de testes por categoria, árvore do build e processo de release.
 
