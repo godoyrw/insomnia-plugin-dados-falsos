@@ -60,6 +60,7 @@
 │   ├── check_consistency.js         # Valida consistência do pacote e documentação
 │   └── server/
 │       ├── server.ts                # Endpoint local para testar o body com todas as tags
+│       ├── body.txt                # Body de exemplo com todas as tags, para o Insomnia
 │       └── server.test.ts           # Testes HTTP do endpoint local (8 testes)
 ├── dist/                            # Código compilado (gerado pelo build)
 ├── .github/
@@ -79,7 +80,9 @@
 │       └── logo_full.png
 ├── tsconfig.json
 ├── package.json
+├── package-lock.json
 ├── README.md
+├── CHANGELOG.md
 ├── CONTRIBUTING.md
 ├── DEVELOPMENT.md                   # Este arquivo
 ├── TESTING.md
@@ -124,13 +127,7 @@ npm test       # executa 225 testes de geradores e 8 testes HTTP locais
 | `npm run check:package` | Gera o pacote npm e confere arquivos e tags (requer build) |
 | `npm run clean` | Remove `dist/` e arquivos compilados |
 
-O endpoint único `POST /test-tags` verifica se o body contém as 122 tags,
-valores não vazios e objetos JSON válidos para as tags que os retornam. Ele
-retorna o relatório de validação e os valores recebidos em `values`. Ele escuta
-somente em `127.0.0.1`; no Insomnia, use o body em modo Text/Raw e mantenha
-`Content-Type: application/json`. O modo JSON do editor pode sinalizar os
-objetos dinâmicos como erros antes da interpolação. O servidor não armazena os
-dados e é excluído do build e do pacote do plugin.
+O uso do servidor local com o Insomnia está no [TESTING.md](TESTING.md#endpoint-local-de-integração-das-tags). Ele é excluído do build e do pacote do plugin.
 
 ## Arquitetura
 
@@ -141,7 +138,7 @@ Cada domínio tem seu próprio arquivo em `src/generators/`. Regra geral:
 - Documentos com DV (CPF, CNPJ, CNH, RG, PIS, CNS) → arquivo próprio com gerador **e** validador
 - Dados sem validação formal → geradores simples sem validador exportado
 
-## Adicionando um Novo Template Tag
+## Adicionando uma nova Template Tag
 
 O fluxo abaixo é obrigatório para toda tag pública. Antes de criar um arquivo,
 verifique se o dado pertence a um domínio já existente: quando pertencer,
@@ -176,9 +173,9 @@ import { genMeuDado } from '../generators/meuDado';
 
 // ...no array templateTags:
 {
-  name: 'meuTag',
-  displayName: 'dados-falsos → meuTag',
-  description: 'Descrição do tag',
+  name: 'minhaTag',
+  displayName: 'dados-falsos → minhaTag',
+  description: 'Descrição da tag',
   args: [],
   run: async () => genMeuDado()
 }
@@ -205,7 +202,8 @@ import { genMeuDado } from '../generators/meuDado';
 
 4. Atualize a documentação e os metadados afetados:
 
-   - `README.md`: tabela da tag, exemplo JSON e contadores;
+   - `README.md`: tabela da tag e contadores;
+   - `test/server/body.txt`: campo da nova tag;
    - `TESTING.md`: escopo e quantidade de testes;
    - `DEVELOPMENT.md`, `AGENTS.md`, `CONTRIBUTING.md` e `AUDIT_PROTOCOL.md`
      (este último só se o processo mudar): estrutura ou regras que
@@ -219,7 +217,6 @@ import { genMeuDado } from '../generators/meuDado';
 npm run typecheck
 npm run build
 npm test
-npm run check:consistency
 ```
 
 Use `npm run test:stress` quando a feature introduzir aleatoriedade, limites ou

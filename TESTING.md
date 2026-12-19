@@ -83,7 +83,26 @@ Em um terminal:
 npm run test:server:serve
 ```
 
-No Insomnia, use o modo **Text/Raw** para o body e envie todas as tags para `POST http://127.0.0.1:3000/test-tags`, mantendo `Content-Type: application/json`. O editor em modo JSON pode sinalizar tags que retornam objetos como erro antes da interpolação. Uma resposta `200` indica que o payload passou nas verificações estruturais; `422` lista campos ausentes, inesperados ou inválidos. Em ambos os casos, `values` contém o body recebido. Campos opcionais no formato `tag__variacao` (por exemplo, `cnpj__numerico`) testam argumentos diferentes da mesma tag. As tags com o argumento Quantidade também aceitam um array de textos. Para mudar a porta, defina `TEST_TAGS_PORT`.
+No Insomnia:
+
+1. Crie uma requisição `POST` para `http://127.0.0.1:3000/test-tags`.
+2. Defina o header `Content-Type: application/json`.
+3. No body, selecione o modo **Text/Raw** e cole o conteúdo de `test/server/body.txt`, que tem as 122 tags e variações de argumentos. O editor em modo JSON pode sinalizar como erro as tags sem aspas, que retornam objetos ou listas.
+4. Envie a requisição.
+
+| Resposta | Significado |
+|---|---|
+| `200` | O payload passou nas verificações estruturais |
+| `422` | Há campos ausentes, inesperados ou inválidos, listados no relatório |
+| `400` | O body não é um JSON válido |
+
+Nas respostas `200` e `422`, `values` contém o body recebido. Campos opcionais no formato `tag__variacao` (por exemplo, `cnpj__numerico`) testam argumentos diferentes da mesma tag. As tags com o argumento Quantidade também aceitam um array de textos.
+
+Para mudar a porta:
+
+```bash
+TEST_TAGS_PORT=3001 npm run test:server:serve
+```
 
 O servidor escuta apenas no loopback e limita o body a 64 KiB. Os testes automatizados do endpoint rodam com `npm run test:server` e também fazem parte de `npm test`.
 
@@ -270,4 +289,4 @@ O workflow `.github/workflows/test.yml` executa automaticamente em pushes para `
 
 ## Performance
 
-Os testes executam em menos de 1 segundo e incluem verificações de 1.000 iterações para título de eleitor, agência, conta e chave Pix aleatória.
+Os testes executam em menos de 1 segundo e incluem verificações de 1.000 iterações nos geradores com regra formal.

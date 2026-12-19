@@ -10,6 +10,11 @@ e este projeto segue [Semantic Versioning](https://semver.org/lang/pt-BR/).
 ### Added
 - Geração de listas: argumento **Quantidade** (1 a 100) em `nomeCompleto`, `primeiroNome`, `sobrenome`, `cpf`, `cnpj`, `pis`, `numeroCNS`, `placa`, `email`, `telefone`, `celular`, `whatsapp` e `uuid`. A partir de 2, a tag devolve um array JSON, usado sem aspas no body: `{% cpf '3' %}`. O padrão continua sendo um valor único.
 - O endpoint local de testes aceita arrays nas tags com Quantidade.
+- Body de exemplo com todas as tags em `test/server/body.txt`.
+- `check:consistency` acusa argumentos sem aspas, somas erradas no `TESTING.md` e tags ausentes no body de exemplo.
+
+### Changed
+- README reorganizado para quem usa o plugin; instalação local, servidor de testes e criação de tags ficam em `INSTALL.md`, `TESTING.md` e `DEVELOPMENT.md`.
 
 ### Removed
 - **Incompatível:** removidas as 15 variáveis `*_LIST` do Environment (`CPF_LIST`, `CNPJ_LIST`, `EMAIL_LIST`, `UUID_LIST`, `PHONE_LIST`, `CELULAR_LIST`, `WHATSAPP_LIST`, `PIS_LIST`, `CNS_LIST`, `PLACA_LIST` e as cinco `EDUCATION_*_LIST`). Se ainda estiverem definidas, são ignoradas sem aviso e as tags geram valores aleatórios. Para usar um valor fixo, crie uma variável no Environment, como `cpf`, e use `{{ _.cpf }}` no lugar da tag.

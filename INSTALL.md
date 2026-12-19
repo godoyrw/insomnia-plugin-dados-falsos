@@ -79,7 +79,7 @@ Em qualquer campo de requisição use a sintaxe de template tag:
 {% uuid %}
 ```
 
-Veja o `README.md` para a lista completa de 122 tags.
+Veja no [README.md](README.md#template-tags) a lista completa de 122 tags e como usar argumentos e listas.
 
 ---
 
@@ -172,11 +172,11 @@ Reinicie o Insomnia.
 
 **Erro ao usar template tags**
 - Recompile: `npm run build`
-- Verifique a sintaxe: `{% nomeTag %}`
+- Verifique a sintaxe: `{% nomeTag %}` ou, com argumentos, `{% nomeTag 'valor' %}`
 
 **"Module not found"**
 - Execute `npm run build` e verifique se todos os arquivos em `dist/` estão presentes
 
 ---
 
-Veja também: `README.md` · `DEVELOPMENT.md` · `CONTRIBUTING.md` · `AUDIT_PROTOCOL.md`
+Veja também: [README.md](README.md) · [DEVELOPMENT.md](DEVELOPMENT.md) · [CONTRIBUTING.md](CONTRIBUTING.md)

@@ -133,6 +133,40 @@ for (const label of ['README.md', 'DEVELOPMENT.md', 'AGENTS.md']) {
   }
 }
 
+// Sem aspas, o Nunjucks trata o argumento como variável: a opção é ignorada ou a tag falha.
+const body = fs.readFileSync('test/server/body.txt', 'utf8');
+for (const [label, content] of Object.entries({
+  ...docs,
+  'CONTRIBUTING.md': fs.readFileSync('CONTRIBUTING.md', 'utf8'),
+  'test/server/body.txt': body
+})) {
+  const unquoted = [...content.matchAll(/\{% ?([A-Za-z]\w*) +([^%\n]+?) *%\}/g)]
+    .filter(([, name, args]) => tagNameSet.has(name) && !/^'[^']*'(?:, *'[^']*')*$/.test(args))
+    .map(([tag]) => tag);
+  if (unquoted.length > 0) {
+    failures.push(`${label} tem argumentos sem aspas: ${unquoted.join(', ')}`);
+  }
+}
+
+const bodyFields = new Set([...body.matchAll(/^ {2}"([^"]+)":/gm)].map(match => match[1]));
+const missingBodyTags = tagNames.filter(name => !bodyFields.has(name));
+if (missingBodyTags.length > 0) {
+  failures.push(`test/server/body.txt não tem estas tags: ${missingBodyTags.join(', ')}`);
+}
+
+// No TESTING.md, os itens devem somar o total da categoria, e as categorias, o total da suíte.
+const categories = [...docs['TESTING.md'].matchAll(/^\*\*(.+) \((\d+) testes?\)\*\*\n((?:- .*\n)+)/gm)];
+const categoryTotal = categories.reduce((sum, [, , count]) => sum + Number(count), 0);
+if (categoryTotal !== testCount) {
+  failures.push(`TESTING.md: as categorias somam ${categoryTotal} testes; o código contém ${testCount}`);
+}
+for (const [, name, count, items] of categories) {
+  const total = [...items.matchAll(/\((\d+)\)/g)].reduce((sum, match) => sum + Number(match[1]), 0);
+  if (total !== Number(count)) {
+    failures.push(`TESTING.md: "${name}" declara ${count} testes, mas os itens somam ${total}`);
+  }
+}
+
 if (failures.length > 0) {
   console.error('Falha de consistência:');
   failures.forEach(failure => console.error(`- ${failure}`));

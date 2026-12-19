@@ -39,12 +39,9 @@ git checkout -b feature/sua-feature
 npm run typecheck
 npm run build
 npm test
-npm run check:consistency
 ```
 
-> `npm test` já executa `check:consistency` internamente. Rodar
-> `npm run check:consistency` explicitamente é útil para ver a saída isolada
-> (versão, contagem de tags, contagem de testes).
+> `npm test` já inclui `check:consistency`, o servidor local e o sandbox.
 
 7. **Commit** suas mudanças com mensagens claras:
 
@@ -63,7 +60,7 @@ git push origin feature/sua-feature
 ## Tipos de Contribuição
 
 - 🐛 **Bug fixes**: Correções de erros e problemas
-- ✨ **Features**: Novos template tags ou funcionalidades
+- ✨ **Features**: Novas template tags ou funcionalidades
 - 📚 **Documentação**: Melhorias no README, CONTRIBUTING ou comentários
 - 🧪 **Testes**: Adicionar testes e validações
 - 🎨 **Melhorias**: Refatoração e otimizações de código
@@ -121,47 +118,9 @@ Abra uma issue descrevendo:
 - **Ambiente**: Node.js version, SO, Insomnia version
 - **Screenshots**: Se aplicável
 
-## Padrão para Novos Template Tags
+## Nova Template Tag
 
-Se estiver adicionando um novo tag, siga este padrão:
-
-1. Crie a função geradora em `src/generators/seu-arquivo.ts`:
-
-```typescript
-/**
- * Gera meu dado
- * @returns {string} Valor gerado
- */
-export function genMeuDado(): string {
-  return 'valor gerado';
-}
-```
-
-2. Importe em `src/constants/templateTags.ts`
-
-3. Adicione à lista `templateTags`:
-
-```typescript
-{
-  name: 'meuTag',
-  displayName: 'dados-falsos → meuTag',
-  description: 'Descrição clara do tag',
-  args: [],
-  run: async () => genMeuDado()
-}
-```
-
-4. Adicione testes em `test/generators.test.ts` (registro, formato e regra de
-   negócio; 1.000 iterações para regras formais quando aplicável)
-
-5. Atualize `README.md`, `TESTING.md`, `DEVELOPMENT.md`, `AGENTS.md` e
-   `AUDIT_PROTOCOL.md` (este último só se o processo mudar) quando a nova tag
-   alterar tabelas, estrutura, listas ou contadores. Atualize também
-   `src/main.ts` e `package.json` se a descrição pública ou a contagem mudar.
-
-6. Compile: `npm run typecheck && npm run build`
-
-7. Teste: `npm test` (inclui `check:consistency` e `test:server`)
+Siga o passo a passo e o checklist em [DEVELOPMENT.md](DEVELOPMENT.md#adicionando-uma-nova-template-tag).
 
 ## Licença
 
@@ -182,12 +141,12 @@ Quando seu PR for aceito:
 
 1. Adicione uma linha na tabela de contribuidores
 2. Inclua seu nome, link do GitHub e tipo de contribuição
-3. Exemplo: `| João Silva | [@joaosilva](https://github.com/joaosilva) | Feature: novo tag |`
+3. Exemplo: `| João Silva | [@joaosilva](https://github.com/joaosilva) | Feature: nova tag |`
 
 ## Dúvidas?
 
 - Abra uma issue com a tag `question`
-- Consulte a documentação em DEVELOPMENT.md
-- Veja exemplos no README.md
+- Consulte a documentação em [DEVELOPMENT.md](DEVELOPMENT.md)
+- Veja exemplos no [README.md](README.md)
 
 Obrigado por contribuir! 🚀

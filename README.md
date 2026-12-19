@@ -30,136 +30,36 @@
 
 </div>
 
-## Segurança e LGPD
-
-Este plugin gera dados de forma local, a partir de constantes e algoritmos internos; nenhuma informação é obtida da internet nem de bases de dados externas. Documentos e identificadores podem ser matematicamente válidos para testes, mas podem coincidir com valores reais. Não os utilize para representar pessoas, empresas ou contas reais, e não os considere identificadores oficialmente emitidos.
-
-Cada tag gera seu valor de forma independente. Nome, CPF, endereço, CEP, cidade e demais campos não formam automaticamente um cadastro coerente. As tags compostas já existentes preservam coerência internamente; as tags simples não estabelecem relações entre execuções.
-
-### Não há comunicação com APIs externas durante a geração dos dados.
-
-### Limites dos identificadores estruturais
-
-O `{% tokenJwt %}` gera um JWT estrutural sem assinatura criptográfica válida. Ele serve apenas para testes de parsing e estrutura; não é utilizável para autenticação ou autorização.
-
-O `{% authorizationBearer %}` também contém esse JWT estrutural. Não o envie a sistemas que exijam credenciais reais.
-
-## Diferenciais
-
-| Característica                                 | Status |
-| ---------------------------------------------- | :----: |
-| Documentos brasileiros matematicamente válidos |    ✅   |
-| Algoritmos oficiais implementados              |    ✅   |
-| Suporte ao novo CNPJ Alfanumérico 2026         |    ✅   |
-| Geração e validação de documentos              |    ✅   |
-| Zero dependências de produção                  |    ✅   |
-| Código do plugin em TypeScript                 |    ✅   |
-| Compatível com Insomnia                        |    ✅   |
-| Dados sintéticos para testes                   |    ✅   |
-
-### Zero dependências de produção.
-
-```json
-"devDependencies": {
-  "@types/node": "...",
-  "tsx": "...",
-  "typescript": "..."
-}
-```
-## Documentos suportados
-
-| Documento | Gerador | Validador | Algoritmo |
-|---|---|---|---|
-| CPF | ✅ | ✅ | Receita Federal |
-| CNPJ (numérico e alfanumérico 2026) | ✅ | ✅ | Receita Federal |
-| CNH | ✅ | ✅ | CONTRAN / DENATRAN |
-| RG | ✅ | ✅ | SSP-SP |
-| PIS/PASEP | ✅ | ✅ | Caixa Econômica Federal |
-| Título de Eleitor | ✅ | ✅ | Justiça Eleitoral |
-| CNS | ✅ | ✅ | Ministério da Saúde |
-| EAN-13 | ✅ | ✅ | GS1 |
-| Boleto bancário sintético | ✅ | ✅ | Código de barras e linha digitável — módulos 10/11 |
-| UUID v4 | ✅ | ✅ | RFC 4122 / RFC 9562 |
-| Placa Antiga (AAA9999) | ✅ | ✅ | CONTRAN |
-| Placa Mercosul (AAA9A99) | ✅ | ✅ | CONTRAN |
-
-Boletos gerados são dados estruturais sintéticos, com campo livre aleatório; não representam cobranças registradas e não podem ser pagos.
-
 ## Instalação
 
-### Via NPM no Insomnia (Recomendado)
-
-**Preferences → Plugins → Install Plugin** e digite:
+No Insomnia, abra **Preferences → Plugins → Install Plugin** e digite:
 
 ```
 insomnia-plugin-dados-falsos
 ```
 
-### Instalação Local (Desenvolvimento)
-
-```bash
-git clone https://github.com/godoyrw/insomnia-plugin-dados-falsos.git
-cd insomnia-plugin-dados-falsos
-npm install && npm run build
-```
-
-### Instalação Local (Manual)
-
-Pasta de plugins do Insomnia:
-
-| Sistema | Caminho |
-|---|---|
-| macOS | `~/Library/Application Support/Insomnia/plugins/` |
-| Windows | `%APPDATA%\Insomnia\plugins\` |
-| Linux | `$XDG_CONFIG_HOME/Insomnia/plugins/` ou `~/.config/Insomnia/plugins/` |
-
-Clone e compile o projeto:
-
-```bash
-git clone https://github.com/godoyrw/insomnia-plugin-dados-falsos.git
-cd insomnia-plugin-dados-falsos
-npm ci
-npm run build
-```
-
-Depois, copie o plugin para a pasta do seu sistema.
-
-**macOS**
-
-```bash
-PLUGIN_DIR="$HOME/Library/Application Support/Insomnia/plugins/insomnia-plugin-dados-falsos"
-mkdir -p "$PLUGIN_DIR"
-cp -r package.json assets dist "$PLUGIN_DIR/"
-```
-
-**Linux**
-
-```bash
-PLUGIN_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/Insomnia/plugins/insomnia-plugin-dados-falsos"
-mkdir -p "$PLUGIN_DIR"
-cp -r package.json assets dist "$PLUGIN_DIR/"
-```
-
-**Windows (PowerShell)**
-
-```powershell
-$PluginDir = "$env:APPDATA\Insomnia\plugins\insomnia-plugin-dados-falsos"
-New-Item -ItemType Directory -Force -Path $PluginDir
-Copy-Item -Path package.json, assets, dist -Destination $PluginDir -Recurse -Force
-```
-
 Reinicie o Insomnia e confirme em **Preferences → Plugins**.
 
-## Compatibilidade
-
-| Requisito | Versão mínima |
-|-----------|---------------|
-| Node.js | 18 ou superior |
-| npm | 10 ou superior |
-| Insomnia | 2021.7.0 ou superior |
-| TypeScript | 5.x (desenvolvimento) |
+Para instalar a partir do código-fonte ou desinstalar, veja o [INSTALL.md](INSTALL.md).
 
 ## Uso rápido
+
+Use as tags em qualquer campo da requisição: URL, headers ou body. No body JSON:
+
+```
+{
+  "nome": "{% nomeCompleto %}",
+  "cpf": "{% cpf %}",
+  "email": "{% email %}",
+  "cartao": "{% numeroCartao 'Visa' %}",
+  "cnpjs": {% cnpj 'numerico', '3' %}
+}
+```
+
+- **Argumentos vão entre aspas:** `{% numeroCartao 'Visa' %}`. Sem aspas, a opção é ignorada ou a tag falha.
+- **Listas e tags que retornam JSON vão sem aspas ao redor:** veja [Gerar listas](#gerar-listas). Nesses casos, use o body no modo **Text/Raw** com o header `Content-Type: application/json`, pois o editor JSON pode marcar a tag como erro.
+
+Exemplos de valores gerados:
 
 ```
 {% cpf %}              → 52998224725
@@ -174,43 +74,32 @@ Reinicie o Insomnia e confirme em **Preferences → Plugins**.
 {% datetimeIso %}      → 2026-07-16T14:35:20Z
 ```
 
-## Algoritmos implementados
+## Gerar listas
 
-Os documentos que possuem algoritmos oficiais são gerados conforme suas especificações de referência,
-produzindo identificadores matematicamente válidos para uso em testes e homologação.
+Para receber vários valores de uma vez, informe a **Quantidade** (de 2 a 100). A tag devolve um array JSON:
 
-Os documentos que possuem dígitos verificadores implementam integralmente
-as regras oficiais de validação definidas pelos respectivos órgãos reguladores e entidades normativas.
+```
+{
+  "cpf": "{% cpf %}",
+  "cpfs": {% cpf '3' %}
+}
+```
 
-- **Receita Federal** — CPF (módulo 11), CNPJ numérico e alfanumérico 2026
-- **CONTRAN / DENATRAN** — CNH (dois dígitos verificadores), Placas (antiga e Mercosul)
-- **Ministério da Saúde** — gera CNS definitivo derivado do PIS; o validador também reconhece CNS provisório
-- **Caixa Econômica Federal** — PIS/PASEP (módulo 11, pesos 3-2-9-8-7-6-5-4-3-2)
-- **SSP-SP** — RG com dígito verificador (módulo 11)
-- **GS1** — EAN-13 com dígito verificador
-- **RFC 4122 / RFC 9562** — UUID v4
-- **RFC 5737 / RFC 3849** — IPv4 e IPv6 de documentação
+```json
+{
+  "cpf": "52998224725",
+  "cpfs": ["11144477735", "12345678909", "98765432100"]
+}
+```
 
-## Performance
+> **Atenção às aspas:** um valor único vai **com** aspas; uma lista vai **sem** aspas. Use o body no modo **Text/Raw**.
 
-Benchmark dos geradores listados abaixo realizado em 1.000 execuções consecutivas (Node.js 24, AMD Ryzen), sem warm-up. O boleto foi medido separadamente após aquecimento.
+Disponível em `nomeCompleto`, `primeiroNome`, `sobrenome`, `cpf`, `cnpj`, `pis`, `numeroCNS`, `placa`, `email`, `telefone`, `celular`, `whatsapp` e `uuid`.
 
-| Gerador | Tempo médio |
-|---|---|
-| CPF | 0,002 ms |
-| PIS/PASEP | 0,002 ms |
-| RG | 0,002 ms |
-| UUID | 0,003 ms |
-| CNS | 0,004 ms |
-| CNH | 0,005 ms |
-| CNPJ | 0,005 ms |
-| Nome completo | 0,001 ms |
-| Placa veicular | 0,001 ms |
-| Boleto completo | 0,007 ms* |
-
-* Boleto completo medido em Node.js 26.15.0 após 1.000 execuções de aquecimento e 10.000 execuções cronometradas.
-
-Todos os geradores da tabela têm tempo médio **abaixo de 0,01 ms** — sem I/O, sem rede, sem dependências externas.
+- A quantidade é sempre o último argumento: `{% cnpj 'numerico', '3' %}` e `{% email 'empresa.invalid', '2' %}`.
+- Sem quantidade, ou com `1`, a tag devolve um valor único.
+- Os valores não se repetem, exceto quando a tag não tem opções suficientes, o que pode ocorrer em listas grandes de `primeiroNome` e `sobrenome`.
+- Quantidades fora de 1 a 100 resultam em erro.
 
 ## Template Tags
 
@@ -454,32 +343,99 @@ matrícula e data não representam vínculo empregatício real nem regras legais
 | `{% moedaPais %}` | Moeda ISO 4217 | BRL |
 | `{% paisCompleto %}` | JSON com todos os campos | {...} |
 
-## Gerar listas
+## Segurança e LGPD
 
-Para receber vários valores de uma vez, informe a **Quantidade** (de 2 a 100). A tag devolve um array JSON:
+Este plugin gera dados de forma local, a partir de constantes e algoritmos internos; nenhuma informação é obtida da internet nem de bases de dados externas. Documentos e identificadores podem ser matematicamente válidos para testes, mas podem coincidir com valores reais. Não os utilize para representar pessoas, empresas ou contas reais, e não os considere identificadores oficialmente emitidos.
 
-```json
-{
-  "cpf": "{% cpf %}",
-  "cpfs": {% cpf '3' %}
-}
-```
+Cada tag gera seu valor de forma independente. Nome, CPF, endereço, CEP, cidade e demais campos não formam automaticamente um cadastro coerente. As tags compostas já existentes preservam coerência internamente; as tags simples não estabelecem relações entre execuções.
 
-```json
-{
-  "cpf": "52998224725",
-  "cpfs": ["11144477735", "12345678909", "98765432100"]
-}
-```
+### Limites dos identificadores estruturais
 
-> **Atenção às aspas:** um valor único vai **com** aspas; uma lista vai **sem** aspas. No Insomnia, use o body no modo **Text/Raw** com o header `Content-Type: application/json`, pois o editor JSON pode marcar a tag sem aspas como erro.
+O `{% tokenJwt %}` gera um JWT estrutural sem assinatura criptográfica válida. Ele serve apenas para testes de parsing e estrutura; não é utilizável para autenticação ou autorização.
 
-Disponível em `nomeCompleto`, `primeiroNome`, `sobrenome`, `cpf`, `cnpj`, `pis`, `numeroCNS`, `placa`, `email`, `telefone`, `celular`, `whatsapp` e `uuid`.
+O `{% authorizationBearer %}` também contém esse JWT estrutural. Não o envie a sistemas que exijam credenciais reais.
 
-- A quantidade é sempre o último argumento: `{% cnpj 'numerico', '3' %}` e `{% email 'empresa.invalid', '2' %}`.
-- Sem quantidade, ou com `1`, a tag devolve um valor único.
-- Os valores não se repetem, exceto quando a tag não tem opções suficientes, o que pode ocorrer em listas grandes de `primeiroNome` e `sobrenome`.
-- Quantidades fora de 1 a 100 resultam em erro.
+## Diferenciais
+
+| Característica                                 | Status |
+| ---------------------------------------------- | :----: |
+| Documentos brasileiros matematicamente válidos |    ✅   |
+| Algoritmos oficiais implementados              |    ✅   |
+| Suporte ao novo CNPJ Alfanumérico 2026         |    ✅   |
+| Geração e validação de documentos              |    ✅   |
+| Zero dependências de produção                  |    ✅   |
+| Código do plugin em TypeScript                 |    ✅   |
+| Compatível com Insomnia                        |    ✅   |
+| Dados sintéticos para testes                   |    ✅   |
+
+## Documentos suportados
+
+| Documento | Gerador | Validador | Algoritmo |
+|---|---|---|---|
+| CPF | ✅ | ✅ | Receita Federal |
+| CNPJ (numérico e alfanumérico 2026) | ✅ | ✅ | Receita Federal |
+| CNH | ✅ | ✅ | CONTRAN / DENATRAN |
+| RG | ✅ | ✅ | SSP-SP |
+| PIS/PASEP | ✅ | ✅ | Caixa Econômica Federal |
+| Título de Eleitor | ✅ | ✅ | Justiça Eleitoral |
+| CNS | ✅ | ✅ | Ministério da Saúde |
+| EAN-13 | ✅ | ✅ | GS1 |
+| Boleto bancário sintético | ✅ | ✅ | Código de barras e linha digitável — módulos 10/11 |
+| UUID v4 | ✅ | ✅ | RFC 4122 / RFC 9562 |
+| Placa Antiga (AAA9999) | ✅ | ✅ | CONTRAN |
+| Placa Mercosul (AAA9A99) | ✅ | ✅ | CONTRAN |
+
+Boletos gerados são dados estruturais sintéticos, com campo livre aleatório; não representam cobranças registradas e não podem ser pagos.
+
+## Algoritmos implementados
+
+Os documentos que possuem algoritmos oficiais são gerados conforme suas especificações de referência,
+produzindo identificadores matematicamente válidos para uso em testes e homologação.
+
+Os documentos que possuem dígitos verificadores implementam integralmente
+as regras oficiais de validação definidas pelos respectivos órgãos reguladores e entidades normativas.
+
+- **Receita Federal** — CPF (módulo 11), CNPJ numérico e alfanumérico 2026
+- **CONTRAN / DENATRAN** — CNH (dois dígitos verificadores), Placas (antiga e Mercosul)
+- **Ministério da Saúde** — gera CNS definitivo derivado do PIS; o validador também reconhece CNS provisório
+- **Caixa Econômica Federal** — PIS/PASEP (módulo 11, pesos 3-2-9-8-7-6-5-4-3-2)
+- **SSP-SP** — RG com dígito verificador (módulo 11)
+- **GS1** — EAN-13 com dígito verificador
+- **RFC 4122 / RFC 9562** — UUID v4
+- **RFC 5737 / RFC 3849** — IPv4 e IPv6 de documentação
+
+## Performance
+
+Benchmark dos geradores listados abaixo realizado em 1.000 execuções consecutivas (Node.js 24, AMD Ryzen), sem warm-up. O boleto foi medido separadamente após aquecimento.
+
+| Gerador | Tempo médio |
+|---|---|
+| CPF | 0,002 ms |
+| PIS/PASEP | 0,002 ms |
+| RG | 0,002 ms |
+| UUID | 0,003 ms |
+| CNS | 0,004 ms |
+| CNH | 0,005 ms |
+| CNPJ | 0,005 ms |
+| Nome completo | 0,001 ms |
+| Placa veicular | 0,001 ms |
+| Boleto completo | 0,007 ms* |
+
+* Boleto completo medido em Node.js 26.15.0 após 1.000 execuções de aquecimento e 10.000 execuções cronometradas.
+
+Todos os geradores da tabela têm tempo médio **abaixo de 0,01 ms** — sem I/O, sem rede, sem dependências externas.
+
+## Compatibilidade
+
+Para usar o plugin, basta o **Insomnia 2021.7.0 ou superior**.
+
+Para compilar ou contribuir:
+
+| Requisito | Versão |
+|-----------|--------|
+| Node.js | 18 ou superior |
+| npm | 10 ou superior |
+| TypeScript | 5.x (instalado pelo `npm ci`) |
 
 ## Desenvolvimento
 
@@ -543,6 +499,7 @@ Disponível em `nomeCompleto`, `primeiroNome`, `sobrenome`, `cpf`, `cnpj`, `pis`
 │   ├── check_consistency.js         # Valida consistência do pacote e documentação
 │   └── server/
 │       ├── server.ts                # Endpoint local POST /test-tags
+│       ├── body.txt                # Body de exemplo com todas as tags, para o Insomnia
 │       └── server.test.ts           # Testes HTTP do servidor local (8 testes)
 ├── .github/
 │   ├── dependabot.yml               # Atualizações mensais de dependências e actions
@@ -575,56 +532,20 @@ Disponível em `nomeCompleto`, `primeiroNome`, `sobrenome`, `cpf`, `cnpj`, `pis`
 ### Setup
 
 ```bash
-npm install
+npm ci
 npm run build
 npm test
 ```
 
-### Testar as tags com o servidor local
+Guias para quem vai contribuir:
 
-O servidor local permite confirmar que o Insomnia resolveu as tags e enviou um
-JSON estruturalmente válido com todas as 122 tags.
-
-1. Inicie o servidor em um terminal:
-
-   ```bash
-   npm run test:server:serve
-   ```
-
-2. No Insomnia, crie uma requisição `POST` para
-   `http://127.0.0.1:3000/test-tags`.
-3. Defina o header `Content-Type: application/json`.
-4. No body, selecione o modo **Text/Raw** e use o conteúdo completo de teste
-   com as 122 tags. O modo JSON do editor tenta validar a expressão da tag antes
-   de ela ser renderizada e marca como erro os objetos dinâmicos sem aspas.
-   Mantenha `Content-Type: application/json`. Tags que retornam objetos JSON —
-   `registroAcademico`, `paisCompleto`, `boletoCompleto`, `cartaoCompleto` e
-   `consentimentoLgpd` —
-   devem ficar sem aspas ao redor da expressão.
-5. Envie a requisição. A resposta inclui o relatório e os valores renderizados
-   em `values`. `200` indica que todas as tags passaram nas verificações
-   estruturais. `422` lista campos ausentes, inesperados ou inválidos e também
-   retorna os valores recebidos; `400` indica JSON malformado. O servidor não
-   repete a validação semântica feita pelos testes dos geradores.
-
-Campos opcionais no formato `tag__variacao` (por exemplo, `cnpj__numerico`) testam argumentos diferentes da mesma tag.
-
-O servidor escuta apenas em `127.0.0.1`, aceita bodies de até 64 KiB e não
-armazena os dados. Use somente dados sintéticos. Para usar outra porta, defina
-`TEST_TAGS_PORT`, por exemplo:
-
-```bash
-TEST_TAGS_PORT=3001 npm run test:server:serve
-```
-
-Para executar os testes automatizados do endpoint, use `npm run test:server`;
-eles também fazem parte de `npm test`.
+- [CONTRIBUTING.md](CONTRIBUTING.md): fluxo de branches, commits e pull requests
+- [DEVELOPMENT.md](DEVELOPMENT.md): arquitetura, comandos e como adicionar uma tag
+- [TESTING.md](TESTING.md): testes, terminal e servidor local para conferir as tags no Insomnia
 
 ## Roadmap
 
-Contribuições são bem-vindas. Funcionalidades planejadas para próximas versões:
-
-## Ordem de Implementação Sugerida
+Contribuições são bem-vindas. Funcionalidades planejadas, na ordem sugerida:
 
 | # | Feature pendente | Esforço | Razão da ordem |
 |---|---|---|---|

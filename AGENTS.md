@@ -98,6 +98,7 @@
 │   ├── check_consistency.js         # Valida consistência do pacote e documentação
 │   └── server/
 │       ├── server.ts                # Endpoint local POST /test-tags
+│       ├── body.txt                # Body de exemplo com todas as tags, para o Insomnia
 │       └── server.test.ts           # Testes HTTP do servidor local
 ├── dist/                            # Código compilado (gerado — não versionar)
 ├── .github/
@@ -144,7 +145,7 @@
 3. Importar em `constants/templateTags.ts`.
 4. Adicionar objeto ao array `templateTags`.
 5. Adicionar testes em `test/generators.test.ts`.
-6. Atualizar `README.md`, `DEVELOPMENT.md` e este arquivo.
+6. Atualizar `test/server/body.txt`, `README.md`, `DEVELOPMENT.md` e este arquivo.
 
 **Regra de ouro:** zero dependências externas. O plugin funciona sem instalação adicional além do Node.js.
 
@@ -279,7 +280,7 @@ test('minhaTag: deve ser válido em 1000 iterações', () => {
 ## 8. EXEMPLO COMPLETO — ADICIONANDO UMA NOVA TAG
 
 ```typescript
-// 1. src/generators/vehiclePlate.ts
+// 1. src/generators/vehicle.ts
 import { randInt } from '../utils';
 
 /**
@@ -334,7 +335,7 @@ Toda alteração deve manter estes arquivos sincronizados:
 
 | Arquivo | O que atualizar |
 |---|---|
-| `README.md` | Tabela de tags, contadores, exemplo JSON, benchmarks |
+| `README.md` | Tabela de tags, contadores, seção Gerar listas, benchmarks |
 | `DEVELOPMENT.md` | Estrutura de pastas, lista de generators |
 | `TESTING.md` | Tabela de categorias/testes, detalhes por categoria |
 | `CONTRIBUTING.md` | Padrões caso mudem |
@@ -348,7 +349,8 @@ Toda alteração deve manter estes arquivos sincronizados:
 - [ ] JSDoc completo
 - [ ] Testes adicionados (formato + DV/regra + 1000 iterações se aplicável)
 - [ ] `templateTags.ts` atualizado
-- [ ] `README.md` — tabela e exemplo JSON
+- [ ] `README.md` — tabela
+- [ ] `test/server/body.txt` — campo da nova tag
 - [ ] Contadores atualizados (tags e testes)
 - [ ] `npm run build` sem erros
 - [ ] `npm test` — 100%

@@ -1,5 +1,4 @@
-# AUDIT PROTOCOL — SOFTWARE ENGINEERING & ARCHITECTURE
-## Projeto: insomnia-plugin-dados-falsos
+# Protocolo de Auditoria — insomnia-plugin-dados-falsos
 
 > **PROPÓSITO DESTE ARQUIVO**
 > Protocolo de auditoria, evolução e comunicação para agentes de IA que atuam
@@ -17,9 +16,9 @@
 
 ---
 
-# 1. PRINCÍPIOS OBRIGATÓRIOS
+## 1. PRINCÍPIOS OBRIGATÓRIOS
 
-Antes de qualquer alteração:
+Antes de uma auditoria ou de uma mudança ampla (arquitetura, regras de negócio, pacote ou release), siga todos os itens. Em tarefas pontuais, leia o `AGENTS.md` e os arquivos afetados.
 
 1. Leia integralmente o `AGENTS.md`.
 2. Analise o `package.json` e `package-lock.json`.
@@ -38,7 +37,7 @@ Não invente funcionalidades, requisitos ou comportamentos.
 
 ---
 
-# 2. CONTEXTO TÉCNICO DO PRODUTO
+## 2. CONTEXTO TÉCNICO DO PRODUTO
 
 O Dados Falsos é um plugin para o Insomnia, desenvolvido integralmente em TypeScript.
 
@@ -56,7 +55,7 @@ A contagem atual de template tags, a versão e o número de testes são validado
 
 ---
 
-# 3. ARQUITETURA
+## 3. ARQUITETURA
 
 A estrutura de pastas detalhada está em `AGENTS.md` §2. Não duplicar aqui.
 
@@ -81,17 +80,13 @@ A estrutura de pastas detalhada está em `AGENTS.md` §2. Não duplicar aqui.
 - Processo de compilação.
 - Estrutura final do pacote NPM.
 
-Não introduza camadas arquiteturais desnecessárias.
-
-Priorize simplicidade, coesão, baixo acoplamento, responsabilidade única e facilidade de manutenção.
-
 ---
 
-# 4. ENGENHARIA DE SOFTWARE
+## 4. ENGENHARIA DE SOFTWARE
 
 Faça uma avaliação técnica considerando:
 
-## Clean Code
+### Clean Code
 
 - Clareza e legibilidade.
 - Funções pequenas e coesas.
@@ -102,13 +97,13 @@ Faça uma avaliação técnica considerando:
 - Ausência de código morto.
 - Ausência de abstrações desnecessárias.
 
-## SOLID
+### SOLID
 
 Avalie a aplicação dos princípios SOLID onde realmente fizer sentido.
 
 Não force padrões de projeto sem necessidade.
 
-## TypeScript
+### TypeScript
 
 - Tipagem explícita.
 - Evitar `any`.
@@ -119,7 +114,7 @@ Não force padrões de projeto sem necessidade.
 - Tratamento correto de `null` e `undefined`.
 - Contratos bem definidos entre módulos.
 
-## Performance
+### Performance
 
 - Complexidade dos algoritmos.
 - Operações desnecessárias.
@@ -133,7 +128,7 @@ Preserve a característica de execução local, rápida e sem I/O externo.
 
 ---
 
-# 5. SEGURANÇA E LGPD
+## 5. SEGURANÇA E LGPD
 
 A segurança é um requisito arquitetural, não uma funcionalidade adicional.
 
@@ -153,7 +148,7 @@ Não apresente dados sintéticos como documentos ou credenciais reais emitidos p
 
 ---
 
-# 6. ALGORITMOS E REGRAS DE NEGÓCIO
+## 6. ALGORITMOS E REGRAS DE NEGÓCIO
 
 Audite especialmente os geradores que implementam regras formais:
 
@@ -191,7 +186,7 @@ Não considere um teste de formato suficiente para comprovar a validade matemát
 
 ---
 
-# 7. QUALIDADE E TESTES
+## 7. QUALIDADE E TESTES
 
 Execute e analise os comandos listados em `AGENTS.md` §6 (tabela de comandos). Este arquivo não repete a tabela — ela é fonte de verdade do `AGENTS.md`.
 
@@ -199,15 +194,13 @@ Execute e analise os comandos listados em `AGENTS.md` §6 (tabela de comandos). 
 
 - Cobertura funcional de todas as Template Tags.
 - Testes de argumentos, valores inválidos, limites, algoritmos, integração, regressão, stress, compatibilidade e segurança.
-- Reproducibilidade: a suíte não pode depender de serviços externos.
+- Reprodutibilidade: a suíte não pode depender de serviços externos.
 - Não confundir quantidade de testes com qualidade de testes.
 - Não inventar métricas de cobertura; se não houver ferramenta configurada, informar a limitação.
 
-A suíte deve ser reproduzível e não depender de serviços externos.
-
 ---
 
-# 8. CONSISTÊNCIA ENTRE CÓDIGO E DOCUMENTAÇÃO
+## 8. CONSISTÊNCIA ENTRE CÓDIGO E DOCUMENTAÇÃO
 
 Este ponto é obrigatório.
 
@@ -227,19 +220,18 @@ Verifique a correspondência entre:
 - Estrutura de diretórios documentada.
 - Arquivos incluídos no pacote NPM.
 
-`npm run check:consistency` (`test/check_consistency.js`) já roda no CI e confere, a partir do código: tags registradas, documentadas e duplicadas, contagens de tags e de testes, versões, geradores listados e assets. `npm run check:package` confere o conteúdo do pacote.
+`npm run check:consistency` (`test/check_consistency.js`) já roda no CI e confere, a partir do código: tags registradas, documentadas e duplicadas, contagens de tags e de testes, versões, geradores listados, assets, aspas nos argumentos das tags, soma de testes por categoria no `TESTING.md` e campos de `test/server/body.txt`. `npm run check:package` confere o conteúdo do pacote.
 
 Avalie as limitações dessas verificações. Ainda não são automáticas:
 
-- Argumentos e opções documentados.
-- Exemplos de uso das tags.
-- Quantidade de testes por categoria no `TESTING.md`.
+- Correspondência entre argumentos documentados e os aceitos pelo código (só as aspas são conferidas).
+- Valores de exemplo das tabelas do `README.md`.
 
 Não utilize expressões regulares frágeis quando uma validação estruturada for mais apropriada.
 
 ---
 
-# 9. CI/CD E RELEASE
+## 9. CI/CD E RELEASE
 
 Audite os workflows existentes.
 
@@ -275,7 +267,7 @@ Nunca publique uma versão ou altere credenciais e permissões sem autorização
 
 ---
 
-# 10. VERSIONAMENTO E COMPATIBILIDADE
+## 10. VERSIONAMENTO E COMPATIBILIDADE
 
 O pacote é público e possui consumidores externos.
 
@@ -298,7 +290,7 @@ Não altere a versão do pacote automaticamente.
 
 ---
 
-# 11. REGRAS DE GIT
+## 11. REGRAS DE GIT
 
 Preserve o histórico e o fluxo de trabalho existente.
 
@@ -325,11 +317,11 @@ Não faça commit ou push automaticamente.
 
 ---
 
-# 12. PROCESSO DE TRABALHO
+## 12. PROCESSO DE TRABALHO
 
 Trabalhe em etapas.
 
-## FASE 1 — DISCOVERY
+### FASE 1 — DISCOVERY
 
 Faça uma leitura completa do projeto.
 
@@ -348,7 +340,7 @@ Entregue:
 9. Estratégia de build e release.
 10. Dependências entre código e documentação.
 
-## FASE 2 — AUDITORIA
+### FASE 2 — AUDITORIA
 
 Identifique problemas reais.
 
@@ -372,7 +364,7 @@ Para cada problema, informe:
 
 Diferencie problemas comprovados de oportunidades de melhoria.
 
-## FASE 3 — PLANO DE EVOLUÇÃO
+### FASE 3 — PLANO DE EVOLUÇÃO
 
 Crie um plano técnico priorizado.
 
@@ -389,7 +381,7 @@ Considere:
 
 Evite refatorações cosméticas sem benefício mensurável.
 
-## FASE 4 — IMPLEMENTAÇÃO
+### FASE 4 — IMPLEMENTAÇÃO
 
 **Não inicie esta fase sem aprovação explícita do plano.**
 
@@ -404,7 +396,7 @@ Após aprovação:
 - Explique as decisões técnicas.
 - Informe riscos residuais.
 
-## FASE 5 — VALIDAÇÃO FINAL
+### FASE 5 — VALIDAÇÃO FINAL
 
 Antes de considerar qualquer trabalho concluído:
 
@@ -421,7 +413,7 @@ Apresente um relatório final com evidências.
 
 ---
 
-# 13. PADRÃO DE COMUNICAÇÃO
+## 13. PADRÃO DE COMUNICAÇÃO
 
 Responda em português brasileiro.
 
@@ -441,7 +433,9 @@ Priorize soluções simples, seguras e sustentáveis.
 
 ---
 
-# 14. PRIMEIRA MISSÃO
+## 14. PRIMEIRA EXECUÇÃO DE UMA AUDITORIA
+
+Esta seção vale quando for pedida uma auditoria do projeto. Não se aplica a tarefas pontuais.
 
 Comece exclusivamente pela FASE 1 — DISCOVERY.
 
