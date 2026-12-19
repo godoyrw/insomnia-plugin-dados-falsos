@@ -25,7 +25,7 @@
 - **Runtime**: Node.js 18+
 - **Build**: `npx tsc` (TypeScript Compiler)
 - **Testes**: 220 testes de geradores em `test/generators.test.ts`; 7 testes HTTP com `node:test` em `test/server/`
-- **CI**: GitHub Actions executando `npm test` (`.github/workflows/test.yml`)
+- **CI**: GitHub Actions em Node.js 18, 20, 22 e 24 (`.github/workflows/test.yml`)
 - **Gerenciador**: npm 10+
 - **Dependências de produção**: zero
 - **devDependencies**: `typescript`, `@types/node`, `tsx`
@@ -102,8 +102,12 @@
 │       └── server.test.ts           # Testes HTTP do servidor local
 ├── dist/                            # Código compilado (gerado — não versionar)
 ├── .github/
+│   ├── dependabot.yml               # Atualizações mensais de dependências e actions
+│   ├── scripts/
+│   │   ├── check-package.js         # Confere o conteúdo do pacote npm
+│   │   └── release-notes.js         # Confere tag e versão e extrai notas do CHANGELOG
 │   └── workflows/
-│       ├── test.yml                 # CI: roda testes em push/PR
+│       ├── test.yml                 # CI: testes (Node 18 a 24), typecheck, build e pacote
 │       └── release.yml              # CD: publica no npm e cria release via tag
 ├── AGENTS.md                        # Contexto para agentes de IA (lido automaticamente)
 ├── AUDIT_PROTOCOL.md                # Protocolo de auditoria e evolução (antigo ABOUT.md)
@@ -238,7 +242,7 @@ O Insomnia expõe as variáveis em `context.context.<VARIAVEL>`. `getEnvValue` l
 - **Execução**: `npm test` = `check:consistency` + compilação de `test/generators.test.ts`
   para `dist/insomnia-plugin-dados-falsos/` + execução dos 220 testes de geradores
   + `test:server` (7 testes HTTP) + `test:sandbox` (3 testes), ambos via `tsx --test`.
-- **CI**: `npm test` (consistência, compilação dos testes e execução no Node.js)
+- **CI**: `npm test` em Node.js 18, 20, 22 e 24, mais typecheck, build e `check:package`
 - **Cobertura atual**: 220 testes, 100% de aprovação
 - **Padrão**:
 
@@ -279,6 +283,7 @@ test('minhaTag: deve ser válido em 1000 iterações', () => {
 | `npm run test:stress` | 100 execuções consecutivas |
 | `npm run typecheck` | `tsc --noEmit` no projeto + checagem estrita de `test/server/` |
 | `npm run check:consistency` | Valida versão, contagem de tags e de testes contra o código |
+| `npm run check:package` | Gera o pacote npm e confere arquivos e tags (requer build) |
 | `npm run clean` | Remove `dist/` e arquivos compilados |
 
 ---
@@ -398,9 +403,10 @@ Toda alteração deve manter estes arquivos sincronizados:
 
 ## 11. CI/CD
 
-- **Push para `main`/`production` ou PR** → `test.yml`: `npm test`
-  - Falha se algum teste falhar (código de saída 1) ou se `Score   100%` não aparecer no output
-- **Tag `v*`** → `release.yml`: testes, build, publicação npm e criação da release GitHub em sequência
+- **Push para `production` ou PR** → `test.yml`: `npm test` em Node.js 18, 20, 22 e 24; typecheck, build e `check:package` no 24
+- **Tag `v*`** → `release.yml`: verificação da tag, testes, build, publicação npm e criação da release GitHub
+  - A tag precisa apontar para um commit da `production` e corresponder à versão do `package.json`
+  - O `CHANGELOG.md` precisa ter a seção `## [X.Y.Z]` da versão, usada como notas da release. Registre as mudanças em `[Unreleased]`; o script de release cria a seção da versão
 
 ---
 

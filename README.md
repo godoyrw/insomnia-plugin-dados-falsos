@@ -597,9 +597,13 @@ Administração
 │       ├── server.ts                # Endpoint local POST /test-tags
 │       └── server.test.ts           # Testes HTTP do servidor local (7 testes)
 ├── .github/
+│   ├── dependabot.yml               # Atualizações mensais de dependências e actions
+│   ├── scripts/
+│   │   ├── check-package.js         # Confere o conteúdo do pacote npm
+│   │   └── release-notes.js         # Confere tag e versão e extrai notas do CHANGELOG
 │   └── workflows/
-│       ├── test.yml                 # CI
-│       └── release.yml              # Publicação npm e release GitHub via tag
+│       ├── test.yml                 # CI: testes (Node 18 a 24), typecheck, build e pacote
+│       └── release.yml              # CD: publica no npm e cria release via tag
 ├── assets/
 │   └── images/
 │       ├── icon.png

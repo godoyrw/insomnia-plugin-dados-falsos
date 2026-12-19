@@ -5,6 +5,7 @@ const main = fs.readFileSync('src/main.ts', 'utf8');
 const tags = fs.readFileSync('src/constants/templateTags.ts', 'utf8');
 const tests = fs.readFileSync('test/generators.test.ts', 'utf8');
 const readme = fs.readFileSync('README.md', 'utf8');
+const changelog = fs.readFileSync('CHANGELOG.md', 'utf8');
 
 const tagCount = (tags.match(/\n\s+\{\s*\n\s+name:/g) || []).length;
 const testCount = (tests.match(/^\s*test\(/gm) || []).length;
@@ -26,6 +27,10 @@ const failures = [];
 
 if (pkg.insomnia.version !== expectedVersion) {
   failures.push(`package.json (${expectedVersion}) != insomnia.version (${pkg.insomnia.version})`);
+}
+
+if (!changelog.includes(`\n## [${expectedVersion}]`)) {
+  failures.push(`CHANGELOG.md não tem a seção [${expectedVersion}]`);
 }
 
 if (!main.includes(`@version ${expectedVersion}`)) {

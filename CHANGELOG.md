@@ -8,6 +8,16 @@ e este projeto segue [Semantic Versioning](https://semver.org/lang/pt-BR/).
 ## [Unreleased]
 
 ### Added
+- CI testa Node.js 18, 20, 22 e 24 e valida typecheck, build e conteúdo do pacote (`npm run check:package`).
+- Dependabot mensal para dependências de desenvolvimento e GitHub Actions.
+
+### Changed
+- A release só é publicada se a tag pertencer à `production`, corresponder à versão do `package.json` e tiver uma seção no `CHANGELOG.md`.
+- As notas da release no GitHub passam a vir do `CHANGELOG.md`.
+
+## [3.4.0] - 2026-12-18
+
+### Added
 - Tag `consentimentoLgpd`, com registro sintético de consentimento em JSON (`4a77d2b`).
 - Servidor local de testes aceita campos `tag__variacao` para validar argumentos diferentes da mesma tag.
 
