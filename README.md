@@ -6,7 +6,7 @@
 
 ✔ CPF &nbsp;✔ CNPJ 2026 &nbsp;✔ CNH &nbsp;✔ CNS &nbsp;✔ PIS &nbsp;✔ RG &nbsp;✔ CEP &nbsp;✔ UUID &nbsp;✔ JWT &nbsp;✔ Placas Mercosul &nbsp;✔ Cartões de Crédito
 
-**122 Template Tags &nbsp;·&nbsp; 0 dependências de produção &nbsp;·&nbsp; Plugin em TypeScript**
+**123 Template Tags &nbsp;·&nbsp; 0 dependências de produção &nbsp;·&nbsp; Plugin em TypeScript**
 
 <div>
 
@@ -19,8 +19,8 @@
   ![LGPD Friendly](https://img.shields.io/badge/LGPD-Friendly-0052cc)
   ![Zero Dependencies](https://img.shields.io/badge/0-Production%20Dependencies-2ea44f)
   ![Official Algorithms](https://img.shields.io/badge/Algorithms-Official-6f42c1)
-  ![122 Template Tags](https://img.shields.io/badge/Template%20Tags-122-orange)
-  ![226 Tests](https://img.shields.io/badge/Tests-226%20Passing-success)
+  ![123 Template Tags](https://img.shields.io/badge/Template%20Tags-123-orange)
+  ![232 Tests](https://img.shields.io/badge/Tests-232%20Passing-success)
   [![Known Vulnerabilities](https://snyk.io/test/github/godoyrw/insomnia-plugin-dados-falsos/badge.svg)](https://snyk.io/test/github/godoyrw/insomnia-plugin-dados-falsos)
   [![Tests](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/test.yml/badge.svg)](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/test.yml)
   [![Release](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/release.yml/badge.svg)](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/release.yml)
@@ -241,6 +241,47 @@ Os números Visa gerados evitam os prefixos Elo compartilhados; Mastercard inclu
 | `{% bairro %}` | Bairro | Bela Vista |
 | `{% cidade %}` | Cidade | São Paulo |
 | `{% estado %}` | UF | SP |
+| `{% enderecoCompleto %}` | Objeto JSON com cidade, UF e CEP relacionados | `{"cep":"80240-317","logradouro":"Rua Machado de Assis",...,"cidade":"Curitiba","uf":"PR"}` |
+| `{% enderecoCompleto 'PR' %}` | O mesmo, em uma UF escolhida | `{...,"cidade":"Curitiba","uf":"PR"}` |
+
+#### Endereço completo: o que combina e o que não combina
+
+As tags `cep`, `cidade`, `estado` e `bairro` são sorteadas **separadamente**. Usadas juntas, podem gerar Manaus, RS e um CEP de Salvador. Quando os campos precisam combinar, use `enderecoCompleto`:
+
+```
+{
+  "endereco": {% enderecoCompleto %},
+  "entrega": {% enderecoCompleto 'PR' %}
+}
+```
+
+Cada tag devolve um objeto JSON, por isso vai **sem** aspas ao redor:
+
+```json
+{
+  "cep": "80240-317",
+  "logradouro": "Rua Machado de Assis",
+  "numero": "1578",
+  "complemento": "Apto 52",
+  "bairro": "Centro",
+  "cidade": "Curitiba",
+  "uf": "PR"
+}
+```
+
+**Como funciona:** a tag sorteia uma capital, e dela saem a UF e a faixa em que o CEP é gerado.
+
+| Campos | Combinam? |
+|---|---|
+| `cidade` e `uf` | **Sim.** A UF é sempre a da cidade. |
+| `cep` e `cidade` | **Sim, pela faixa.** O CEP está na faixa da cidade, mas pode não existir. |
+| `logradouro` e `bairro` | **Não.** São nomes comuns, sem relação com o CEP nem garantia de que existam na cidade. |
+
+- **Serve para** testar cadastros, cálculo de frete por faixa de CEP e regras por estado.
+- **Não serve para** testar consulta de CEP: serviços como ViaCEP e Correios podem não encontrar o CEP ou devolver outra rua. Nesse caso, use um CEP real conhecido.
+- **Cidades:** somente as 26 capitais estaduais e Brasília. Por isso, a mesma UF devolve sempre a mesma cidade: `'PR'` é sempre Curitiba.
+- **Cada uso da tag gera um endereço novo.** Para ter os campos do mesmo endereço, use o objeto inteiro.
+- Uma UF que não existe, como `'XX'`, resulta em erro.
 
 ### Empresa
 
@@ -349,7 +390,7 @@ matrícula e data não representam vínculo empregatício real nem regras legais
 
 Este plugin gera dados de forma local, a partir de constantes e algoritmos internos; nenhuma informação é obtida da internet nem de bases de dados externas. Documentos e identificadores podem ser matematicamente válidos para testes, mas podem coincidir com valores reais. Não os utilize para representar pessoas, empresas ou contas reais, e não os considere identificadores oficialmente emitidos.
 
-Cada tag gera seu valor de forma independente. Nome, CPF, endereço, CEP, cidade e demais campos não formam automaticamente um cadastro coerente. As tags compostas já existentes preservam coerência internamente; as tags simples não estabelecem relações entre execuções.
+Cada tag gera seu valor de forma independente. Nome, CPF, endereço, CEP, cidade e demais campos não formam automaticamente um cadastro coerente; para cidade, UF e CEP relacionados, use [`enderecoCompleto`](#endereço-completo-o-que-combina-e-o-que-não-combina). As tags compostas já existentes preservam coerência internamente; as tags simples não estabelecem relações entre execuções.
 
 ### Limites dos identificadores estruturais
 

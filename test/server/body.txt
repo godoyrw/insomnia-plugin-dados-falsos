@@ -40,6 +40,8 @@
   "bairro": "{% bairro %}",
   "cidade": "{% cidade %}",
   "estado": "{% estado %}",
+  "enderecoCompleto": {% enderecoCompleto %},
+  "enderecoCompleto__PR": {% enderecoCompleto 'PR' %},
   "razaoSocial": "{% razaoSocial %}",
   "nomeFantasia": "{% nomeFantasia %}",
   "emailCorporativo": "{% emailCorporativo %}",

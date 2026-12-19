@@ -7,6 +7,9 @@ e este projeto segue [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+### Added
+- Tag `enderecoCompleto`: objeto JSON com cidade, UF e CEP relacionados, para as 26 capitais estaduais e Brasília, com escolha opcional da UF. O CEP está na faixa da cidade, mas pode não existir; rua e bairro são nomes comuns, sem relação com ele.
+
 ## [4.0.0] - 2026-12-19
 
 ### Added

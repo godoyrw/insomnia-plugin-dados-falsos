@@ -10,6 +10,7 @@ export const JSON_OUTPUT_TAGS: ReadonlySet<string> = new Set([
   'registroAcademico',
   'paisCompleto',
   'boletoCompleto',
+  'enderecoCompleto',
   'cartaoCompleto',
   'consentimentoLgpd'
 ]);

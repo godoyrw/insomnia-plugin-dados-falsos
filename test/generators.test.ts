@@ -32,7 +32,7 @@ import { strict as assert } from 'node:assert';
 // IMPORTS — CONSTANTS
 // ============================================================================
 
-import { DDD_CODES, STREET_TYPES, UF, TIMEZONES } from '../src/constants/locations';
+import { DDD_CODES, STREET_TYPES, UF, TIMEZONES, LOCALIDADES } from '../src/constants/locations';
 import { COUNTRIES } from '../src/constants/countries';
 import { EMAIL_DOMAINS } from '../src/constants/names';
 import { CORPORATE_DOMAINS } from '../src/constants/business';
@@ -69,7 +69,7 @@ import { genConsentimentoLgpd } from '../src/generators/consentimentoLgpd';
 import { genEmail, genEmailExample, genPhone, genCellphone, genWhatsapp } from '../src/generators/contact';
 
 // Endereço
-import { genCep, genStreet, genAddressNumber, genComplement, genAddress, genNeighborhood, genCity, genStateUf, genTimezone } from '../src/generators/address';
+import { genCep, genStreet, genAddressNumber, genComplement, genAddress, genNeighborhood, genCity, genStateUf, genTimezone, genEnderecoCompleto, validarEnderecoCompleto } from '../src/generators/address';
 
 // Empresa e trabalho
 import {
@@ -805,6 +805,47 @@ test('cidade: deve ter pelo menos 2 caracteres', () => {
 test('estado: deve ser uma UF brasileira válida', () => {
   const v = genStateUf();
   assert(UF.includes(v), `UF inválida: "${v}"`);
+});
+
+test('enderecoCompleto: deve ter todos os campos preenchidos', () => {
+  const v = genEnderecoCompleto();
+  assert.deepStrictEqual(Object.keys(v), ['cep', 'logradouro', 'numero', 'complemento', 'bairro', 'cidade', 'uf']);
+  assert(Object.values(v).every(campo => campo.length > 0), `Campo vazio: ${JSON.stringify(v)}`);
+});
+
+test('enderecoCompleto: cidade, UF e CEP devem combinar em 1000 iterações', () => {
+  for (let i = 0; i < 1000; i++) {
+    const v = genEnderecoCompleto();
+    assert(validarEnderecoCompleto(v), `Sem relação na iteração ${i}: ${JSON.stringify(v)}`);
+  }
+});
+
+test('enderecoCompleto: deve respeitar cada UF informada', () => {
+  for (const uf of UF) {
+    for (let i = 0; i < 50; i++) {
+      const v = genEnderecoCompleto(uf);
+      assert(v.uf === uf && validarEnderecoCompleto(v), `UF ${uf}: ${JSON.stringify(v)}`);
+    }
+  }
+});
+
+test('enderecoCompleto: deve recusar UF inexistente', () => {
+  assert.throws(() => genEnderecoCompleto('XX'), RangeError);
+});
+
+test('enderecoCompleto: validador deve recusar cidade, UF ou CEP que não combinam', () => {
+  const ok = { cep: '80240-317', cidade: 'Curitiba', uf: 'PR' };
+  assert(validarEnderecoCompleto(ok), 'Recusou endereço coerente');
+  for (const troca of [{ cep: '69005-060' }, { cidade: 'Manaus' }, { uf: 'AM' }, { cep: '80240317' }]) {
+    assert(!validarEnderecoCompleto({ ...ok, ...troca }), `Aceitou: ${JSON.stringify(troca)}`);
+  }
+});
+
+test('enderecoCompleto: faixas de CEP não devem se sobrepor', () => {
+  const faixas = LOCALIDADES.flatMap(local => [...local.faixasCep]).sort((a, b) => a[0] - b[0]);
+  faixas.forEach(([inicio, fim], i) => {
+    assert(inicio <= fim && (i === 0 || inicio > faixas[i - 1][1]), `Faixa inválida: ${inicio}-${fim}`);
+  });
 });
 
 test('timezone: deve ser uma timezone IANA válida', () => {
