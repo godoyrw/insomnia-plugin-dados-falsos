@@ -1,136 +1,51 @@
 # Política de Segurança
 
-Obrigado por ajudar a manter o **Insomnia Plugin Dados Falsos** seguro.
+## Versões suportadas
 
-Este projeto tem como objetivo auxiliar desenvolvedores na criação de dados fictícios para testes, desenvolvimento e homologação de APIs utilizando o Insomnia.
+| Versão | Correções de segurança |
+|---|:---:|
+| 4.x | ✅ |
+| 3.x e anteriores | ❌ |
 
-A segurança dos usuários, ambientes de desenvolvimento e dados manipulados durante o uso do plugin é uma prioridade.
+As correções saem sempre em uma nova versão 4.x. Se você usa uma versão anterior, atualize: o [CHANGELOG](CHANGELOG.md) mostra o que mudou e o que é incompatível.
 
----
+Para ver a versão instalada, abra **Preferences → Plugins** no Insomnia.
 
-## Escopo do Projeto
+## Como relatar uma vulnerabilidade
 
-O plugin:
+**Não publique os detalhes em uma issue, discussão ou pull request.**
 
-- Gera dados fictícios para testes;
-- Não consulta bases externas;
-- Não coleta informações pessoais dos usuários;
-- Não envia dados para serviços de terceiros;
-- Executa localmente dentro do ambiente do Insomnia.
+1. Abra um [relato privado no GitHub](https://github.com/godoyrw/insomnia-plugin-dados-falsos/security/advisories/new). Só você e o mantenedor terão acesso.
+2. Se o link não funcionar, abra uma [issue](https://github.com/godoyrw/insomnia-plugin-dados-falsos/issues/new) pedindo um canal privado, **sem descrever a falha**.
 
-Os dados gerados possuem finalidade exclusiva de desenvolvimento e testes.
+Inclua no relato:
 
----
+- versão do plugin, do Insomnia e do sistema operacional;
+- passos para reproduzir;
+- impacto: o que alguém conseguiria fazer com a falha;
+- evidências, como logs ou capturas de tela, sem dados reais.
 
-## Dados Sensíveis
+O relato é analisado e, se a falha for confirmada, a correção sai em uma nova versão e é registrada no CHANGELOG. Aguarde essa versão antes de divulgar os detalhes.
 
-Este plugin **não deve ser utilizado para gerar, armazenar ou manipular dados reais de pessoas físicas ou jurídicas em ambientes produtivos**.
-Se um fluxo de homologação exigir registros existentes, utilize somente dados autorizados e minimizados, seguindo as políticas de privacidade e acesso do ambiente. Nunca use dados produtivos sem autorização.
+## O que é uma vulnerabilidade
 
-Recomenda-se utilizar os dados gerados apenas em:
+| Relate em privado | Abra uma issue comum |
+|---|---|
+| Execução de código inesperada | Documento gerado com dígito verificador errado |
+| Acesso a arquivos, variáveis ou credenciais do Insomnia | Tag com erro ou valor fora do formato |
+| Envio de dados para fora da máquina | Erro na documentação |
+| Pacote do npm diferente do código deste repositório | Sugestão de nova tag |
 
-- Desenvolvimento local;
-- Ambientes de testes;
-- Ambientes de homologação;
-- Automação de testes.
+## Como o plugin protege você
 
----
+- **Funciona offline:** os valores são gerados na sua máquina, sem consultar nem enviar dados a serviços externos.
+- **Não coleta dados:** as tags não leem o Environment, as requisições nem as respostas do Insomnia.
+- **Zero dependências de produção:** instalar o plugin não traz código de terceiros.
+- **Publicação automatizada:** cada versão é publicada no npm pelo GitHub Actions, depois de passar nos testes.
 
-## Versões Suportadas
+## Uso dos dados gerados
 
-As correções de segurança serão aplicadas preferencialmente na versão mais recente disponível.
+Os dados são sintéticos e servem para desenvolvimento, testes e homologação.
 
-| Versão | Status |
-|--------|--------|
-| Última versão publicada | ✅ Suportada |
-| Versões antigas | ⚠️ Sem garantia de correção |
-
----
-
-## Reportando uma Vulnerabilidade
-
-Caso encontre uma vulnerabilidade de segurança, **não publique detalhes em uma Issue pública**.
-
-Use o recurso de reporte privado de vulnerabilidades do GitHub, quando disponível no repositório. Caso ele não esteja habilitado, não abra uma Issue pública: contate o mantenedor pelo perfil informado no `package.json` para combinar um canal privado.
-
-Inclua, quando possível:
-
-- Descrição da vulnerabilidade;
-- Passos para reprodução;
-- Versão do plugin afetada;
-- Versão do Insomnia utilizada;
-- Impacto identificado;
-- Evidências técnicas.
-
----
-
-## Exemplos de Vulnerabilidades Relevantes
-
-São considerados relevantes:
-
-- Execução inesperada de código;
-- Acesso indevido a informações do ambiente;
-- Vazamento de dados;
-- Uso inseguro de dependências;
-- Comportamentos que comprometam o ambiente do desenvolvedor.
-
----
-
-## Processo de Tratamento
-
-Após o recebimento de um reporte:
-
-1. A vulnerabilidade será analisada;
-2. O impacto será avaliado;
-3. A correção será implementada quando aplicável;
-4. Testes serão realizados;
-5. Uma nova versão poderá ser publicada;
-6. O histórico da correção será documentado.
-
----
-
-## Práticas de Segurança Adotadas
-
-O projeto busca seguir boas práticas de desenvolvimento seguro:
-
-### Código
-
-- Revisão de alterações;
-- Código aberto para inspeção da comunidade;
-- Dependências mantidas atualizadas;
-- Evitar permissões desnecessárias.
-
-### Privacidade
-
-- Nenhuma coleta de dados do usuário;
-- Nenhum armazenamento externo;
-- Nenhum envio automático de informações.
-
-### Dependências
-
-São adotadas práticas como:
-
-- Zero dependências de produção;
-- Avaliação periódica de dependências;
-- Redução de bibliotecas desnecessárias;
-- Atualização de pacotes vulneráveis quando identificado risco.
-
----
-
-## Divulgação Responsável
-
-Solicitamos que pesquisadores:
-
-- Não divulguem vulnerabilidades antes da correção;
-- Não utilizem o plugin para acessar dados de terceiros;
-- Não realizem testes contra ambientes ou sistemas sem autorização.
-
-A divulgação coordenada ajuda a proteger todos os usuários.
-
----
-
-## Reconhecimento
-
-Agradecemos aos pesquisadores e colaboradores que contribuem para tornar este projeto mais seguro.
-
-Toda contribuição responsável para melhoria da segurança é bem-vinda.
+- **Podem coincidir com dados reais:** um CPF ou CNPJ matematicamente válido pode pertencer a alguém. Não use os valores para identificar, consultar ou contatar pessoas e empresas.
+- **Não servem como credenciais:** `tokenJwt` e `authorizationBearer` têm só a estrutura de um JWT, sem assinatura válida. Não use valores gerados, como `senha` e `chaveApi`, para proteger sistemas reais.
