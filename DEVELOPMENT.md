@@ -62,9 +62,14 @@
 │       ├── server.ts                # Endpoint local para testar o body com todas as tags
 │       └── server.test.ts           # Testes HTTP do endpoint local (7 testes)
 ├── dist/                            # Código compilado (gerado pelo build)
-├── .github/workflows/
-│   ├── test.yml                     # CI — executa testes em todo push/PR
-│   └── release.yml                  # CD — publica no npm e cria release ao criar tag v*
+├── .github/
+│   ├── dependabot.yml               # Atualizações mensais de dependências e actions
+│   ├── scripts/
+│   │   ├── check-package.js         # Confere o conteúdo do pacote npm
+│   │   └── release-notes.js         # Confere tag e versão e extrai notas do CHANGELOG
+│   └── workflows/
+│       ├── test.yml                 # CI: testes (Node 18 a 24), typecheck, build e pacote
+│       └── release.yml              # CD: publica no npm e cria release via tag
 ├── assets/
 │   └── images/
 │       ├── icon.png
@@ -116,6 +121,7 @@ npm test       # executa 220 testes de geradores e 7 testes HTTP locais
 | `npm run test:server:serve` | Inicia o servidor local em `127.0.0.1:3000` |
 | `npm run test:watch` | Recompila testes ao salvar |
 | `npm run test:stress` | 100 execuções consecutivas para detectar flakiness |
+| `npm run check:package` | Gera o pacote npm e confere arquivos e tags (requer build) |
 | `npm run clean` | Remove `dist/` e arquivos compilados |
 
 O endpoint único `POST /test-tags` verifica se o body contém as 122 tags,
@@ -282,9 +288,9 @@ export function genMeuDado() { ... }
 
 ## CI/CD
 
-- **Push para `main`/`production` ou PR** → `test.yml` executa `npm test`
-- **Tag `v*`** → `release.yml` executa testes, build, publicação npm e criação da release GitHub em sequência
-- O CI falha se algum teste falhar (código de saída 1) ou se `Score 100%` não aparecer no output
+- **Push para `production` ou PR** → `test.yml` executa `npm test` em Node.js 18, 20, 22 e 24, além de typecheck, build e `check:package`
+- **Tag `v*`** → `release.yml` verifica a tag, executa os testes, publica no npm e cria a release GitHub
+- Registre as mudanças em `[Unreleased]` no `CHANGELOG.md`. O script de release move o conteúdo para `[X.Y.Z] - AAAA-MM-DD`; sem essa seção, o `npm test` e a publicação falham
 
 ## Licença
 

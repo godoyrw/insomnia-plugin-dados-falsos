@@ -259,11 +259,10 @@ npm run build
 
 ## Integração Contínua
 
-O workflow `.github/workflows/test.yml` executa automaticamente em pushes para `main` e `production` e em pull requests:
+O workflow `.github/workflows/test.yml` executa automaticamente em pushes para `production` e em pull requests:
 
-```bash
-npm test
-```
+- `npm test` em Node.js 18, 20, 22 e 24;
+- `npm run typecheck`, `npm run build` e `npm run check:package` em Node.js 24.
 
 ## Performance
 

@@ -4,28 +4,53 @@ on:
   workflow_call:
   push:
     branches:
-      - main
       - production
   pull_request:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: test-${{ github.workflow }}-${{ github.ref }}
+  # Em PRs, um novo push cancela a execução anterior. Releases nunca são canceladas.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   quality:
+    name: quality (Node ${{ matrix.node }})
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [18, 20, 22, 24]
     steps:
-      - uses: actions/checkout@v5
-
-      - uses: actions/setup-node@v6
+      - uses: actions/checkout@v7
         with:
-          node-version: 24
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
 
       - run: npm ci
+      - run: npm test
 
-      - name: Run quality tests
-        run: |
-          set -o pipefail
-          npm test | tee /tmp/test-output.log
-          if ! grep -q "Score   100%" /tmp/test-output.log; then
-            echo "❌ Testes não atingiram 100% — abortando workflow."
-            exit 1
-          fi
-          echo "✅ 100% dos testes passaram."
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npm run check:package

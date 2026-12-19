@@ -98,6 +98,7 @@
     "typecheck": "tsc --noEmit && tsc --noEmit --target ES2020 --module commonjs --types node --strict --esModuleInterop --skipLibCheck test/server/server.ts test/server/server.test.ts",
     "dev": "tsc --watch",
     "check:consistency": "node test/check_consistency.js",
+    "check:package": "node .github/scripts/check-package.js",
     "test": "npm run check:consistency && tsc test/generators.test.ts --outDir dist/insomnia-plugin-dados-falsos && node dist/insomnia-plugin-dados-falsos/test/generators.test.js && npm run test:server && npm run test:sandbox",
     "test:server": "tsx --test test/server/server.test.ts",
     "test:sandbox": "tsx --test test/sandbox.test.ts",
