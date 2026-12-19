@@ -9,7 +9,7 @@
  * @module generators/cnpj
  */
 
-import { randInt, pickRandom, parseNumbersByLength, getEnvValue } from '../utils';
+import { randInt, pickRandom, getEnvValue } from '../utils';
 import { InsomniaContext } from '../types';
 
 /**
@@ -88,6 +88,16 @@ export function validarCnpj(cnpj: string): boolean {
 }
 
 /**
+ * Extrai CNPJs numéricos ou alfanuméricos de 14 caracteres de uma lista textual.
+ *
+ * @param {string} input - Lista de CNPJs sem máscara
+ * @returns {string[]} CNPJs encontrados, em maiúsculas
+ */
+function parseCnpjList(input: string): string[] {
+  return input.toUpperCase().match(/(?<![0-9A-Z])[0-9A-Z]{12}\d{2}(?![0-9A-Z])/g) ?? [];
+}
+
+/**
  * Gera CNPJ com suporte a lista de variáveis de ambiente.
  * Se CNPJ_LIST estiver definida no contexto Insomnia, seleciona um CNPJ da lista.
  * Caso contrário, gera um CNPJ válido aleatório.
@@ -115,7 +125,7 @@ export function genCnpj(contextOrAlphanumeric?: InsomniaContext | boolean, alpha
   } else {
     const list = getEnvValue(contextOrAlphanumeric, 'CNPJ_LIST');
     if (list && list.trim()) {
-      const values = parseNumbersByLength(list, 14);
+      const values = parseCnpjList(list);
       cnpj = values.length > 0 ? pickRandom(values) : generateValidCnpj(alphanumeric);
     } else {
       cnpj = generateValidCnpj(alphanumeric);

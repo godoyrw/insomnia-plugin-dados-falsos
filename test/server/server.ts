@@ -4,6 +4,8 @@ import { templateTags } from '../../src/constants/templateTags';
 const ENDPOINT_PATH = '/test-tags';
 const MAX_BODY_BYTES = 64 * 1024;
 const TAG_NAMES = templateTags.map((tag) => tag.name);
+/** Separa a tag da variação em campos opcionais, como `cnpj__numerico`. */
+const VARIATION_SEPARATOR = '__';
 export const JSON_OUTPUT_TAGS: ReadonlySet<string> = new Set([
   'registroAcademico',
   'paisCompleto',
@@ -16,6 +18,7 @@ interface ValidationReport {
   ok: boolean;
   expectedFieldCount: number;
   receivedFieldCount: number;
+  variationFieldCount: number;
   missingFields: string[];
   unexpectedFields: string[];
   invalidFields: string[];
@@ -71,40 +74,45 @@ function readJsonBody(request: IncomingMessage): Promise<unknown> {
   });
 }
 
+function isValidValue(tagName: string, value: unknown): boolean {
+  if (JSON_OUTPUT_TAGS.has(tagName)) {
+    return isRecord(value) && Object.keys(value).length > 0;
+  }
+
+  return (typeof value === 'string' && value.trim().length > 0)
+    || (typeof value === 'number' && Number.isFinite(value))
+    || typeof value === 'boolean';
+}
+
+/** Retorna a tag de um campo de variação, ou undefined se não for uma variação válida. */
+function getVariationTag(field: string, tagNames: ReadonlySet<string>): string | undefined {
+  const separatorIndex = field.indexOf(VARIATION_SEPARATOR);
+  if (separatorIndex < 1 || separatorIndex + VARIATION_SEPARATOR.length === field.length) {
+    return undefined;
+  }
+
+  const tagName = field.slice(0, separatorIndex);
+  return tagNames.has(tagName) ? tagName : undefined;
+}
+
 function validatePayload(payload: Record<string, unknown>): ValidationReport {
   const receivedFields = Object.keys(payload);
   const receivedFieldSet = new Set(receivedFields);
   const expectedFieldSet = new Set(TAG_NAMES);
   const missingFields = TAG_NAMES.filter((name) => !receivedFieldSet.has(name));
-  const unexpectedFields = receivedFields.filter((name) => !expectedFieldSet.has(name));
-  const invalidFields: string[] = [];
-
-  for (const name of TAG_NAMES) {
-    if (!receivedFieldSet.has(name)) {
-      continue;
-    }
-
-    const value = payload[name];
-    if (JSON_OUTPUT_TAGS.has(name)) {
-      if (!isRecord(value) || Object.keys(value).length === 0) {
-        invalidFields.push(name);
-      }
-      continue;
-    }
-
-    const isNonEmptyString = typeof value === 'string' && value.trim().length > 0;
-    const isFiniteNumber = typeof value === 'number' && Number.isFinite(value);
-    const isBoolean = typeof value === 'boolean';
-
-    if (!isNonEmptyString && !isFiniteNumber && !isBoolean) {
-      invalidFields.push(name);
-    }
-  }
+  const extraFields = receivedFields.filter((name) => !expectedFieldSet.has(name));
+  const variationFields = extraFields.filter((name) => getVariationTag(name, expectedFieldSet) !== undefined);
+  const unexpectedFields = extraFields.filter((name) => getVariationTag(name, expectedFieldSet) === undefined);
+  const invalidFields = [
+    ...TAG_NAMES.filter((name) => receivedFieldSet.has(name) && !isValidValue(name, payload[name])),
+    ...variationFields.filter((name) => !isValidValue(getVariationTag(name, expectedFieldSet) ?? name, payload[name]))
+  ];
 
   return {
     ok: missingFields.length === 0 && unexpectedFields.length === 0 && invalidFields.length === 0,
     expectedFieldCount: TAG_NAMES.length,
     receivedFieldCount: receivedFields.length,
+    variationFieldCount: variationFields.length,
     missingFields,
     unexpectedFields,
     invalidFields

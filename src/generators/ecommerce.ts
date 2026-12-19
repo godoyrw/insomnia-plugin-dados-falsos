@@ -40,7 +40,7 @@ export function genSku(): string {
  * 
  * @returns {string} EAN com 13 dígitos e DV válido
  * @example
- * genEan() // "7891234567890"
+ * genEan() // "7891234567895"
  */
 export function genEan(): string {
   // Gera 12 dígitos aleatórios (base para o cálculo)

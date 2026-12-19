@@ -1,5 +1,5 @@
-import { genPIS, validarPis } from './pis';
-import { pickRandom, getEnvValue, parseNumbersByLength } from '../utils';
+import { generateValidPis, validarPis } from './pis';
+import { pickRandom, getEnvValue, parseNumbersByLength, randInt } from '../utils';
 import { InsomniaContext } from '../types';
 
 /**
@@ -97,7 +97,7 @@ function buildFromPIS(pis: string): string {
  * @returns {string} Número de CNS válido com 15 dígitos.
  *
  * @example
- * genCNS()         // "123456789010004"
+ * genCNS()         // "123456789000005"
  * genCNS(context)  // usa CNS_LIST se disponível
  */
 export function genCNS(context?: InsomniaContext): string {
@@ -106,7 +106,8 @@ export function genCNS(context?: InsomniaContext): string {
     const values = parseNumbersByLength(list, 15);
     if (values.length > 0) return pickRandom(values);
   }
-  return buildFromPIS(genPIS());
+  // CNS definitivo sempre começa com 1 ou 2.
+  return buildFromPIS(generateValidPis(randInt(1, 2)));
 }
 
 /**
@@ -132,7 +133,7 @@ export function genCNS(context?: InsomniaContext): string {
  * @returns {boolean} Retorna true se o CNS for válido; caso contrário, false.
  *
  * @example
- * validarCns("123456789010004")
+ * validarCns("123456789000005")
  * // true
  */
 export function validarCns(cns: string): boolean {

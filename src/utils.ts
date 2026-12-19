@@ -8,20 +8,57 @@
  */
 
 import { InsomniaContext } from './types';
-import { randomInt } from 'node:crypto';
+import { randomBytes } from 'node:crypto';
+
+/** Quantidade de valores distintos em 32 bits (4 bytes) e em 48 bits (6 bytes). */
+const RANGE_32_BITS = 2 ** 32;
+const RANGE_48_BITS = 2 ** 48;
+
+/** Bytes aleatórios em latin1 (um caractere por byte), obtidos em lote. */
+let randomPool = '';
+
+/** Posição do próximo byte ainda não consumido em `randomPool`. */
+let randomPoolOffset = 0;
+
+/**
+ * Obtém um inteiro aleatório com a quantidade de bytes informada.
+ *
+ * Usa apenas `randomBytes(n).toString('latin1')`: o sandbox de plugins do
+ * Insomnia não oferece `randomInt` nem acesso por índice aos bytes retornados.
+ *
+ * @param {number} byteLength - Quantidade de bytes (4 ou 6)
+ * @returns {number} Inteiro entre 0 e 256^byteLength - 1
+ */
+function randomUint(byteLength: number): number {
+  if (randomPoolOffset + byteLength > randomPool.length) {
+    randomPool = randomBytes(1024).toString('latin1');
+    randomPoolOffset = 0;
+  }
+  let value = 0;
+  for (let i = 0; i < byteLength; i++) {
+    value = value * 256 + randomPool.charCodeAt(randomPoolOffset++);
+  }
+  return value;
+}
 
 /**
  * Extrai valor de variável de ambiente do contexto Insomnia
- * Tenta múltiplas fontes para compatibilidade com diferentes versões
+ * Tenta múltiplas fontes para compatibilidade com diferentes versões:
+ * `context.context[name]` (formato do Insomnia), `context.context.environment[name]`
+ * e `context.env[name]`. Números são convertidos para string; outros tipos são ignorados.
  *
  * @param {InsomniaContext} [context] - Contexto do Insomnia
  * @param {string} name - Nome da variável de ambiente
  * @returns {string} Valor da variável ou string vazia se não encontrada
  * @example
- * getEnvValue(context, 'CPF_LIST') // "12345678901 98765432100"
+ * getEnvValue(context, 'CPF_LIST') // "52998224725 98765432100"
  */
 export function getEnvValue(context: InsomniaContext | undefined, name: string): string {
-  return context?.context?.environment?.[name] ?? context?.env?.[name] ?? '';
+  const value: unknown = context?.context?.[name]
+    ?? context?.context?.environment?.[name]
+    ?? context?.env?.[name];
+  if (typeof value === 'number') return String(value);
+  return typeof value === 'string' ? value : '';
 }
 
 /**
@@ -35,10 +72,19 @@ export function getEnvValue(context: InsomniaContext | undefined, name: string):
  * randInt(1, 10) // 7
  */
 export function randInt(min: number, max: number): number {
-  if (!Number.isInteger(min) || !Number.isInteger(max) || min > max) {
+  const range = max - min + 1;
+  if (!Number.isSafeInteger(min) || !Number.isSafeInteger(max) || min > max || range > RANGE_48_BITS) {
     throw new RangeError('randInt exige limites inteiros válidos');
   }
-  return randomInt(min, max + 1);
+  const space = range <= RANGE_32_BITS ? RANGE_32_BITS : RANGE_48_BITS;
+  const byteLength = space === RANGE_32_BITS ? 4 : 6;
+  // Descarta a sobra do espaço sorteado para manter os valores equiprováveis.
+  const limit = space - (space % range);
+  let value: number;
+  do {
+    value = randomUint(byteLength);
+  } while (value >= limit);
+  return min + (value % range);
 }
 
 /**
@@ -168,7 +214,7 @@ export function validarSenha(senha: string): boolean {
  * @param {string} ean - EAN a ser validado
  * @returns {boolean} True se v\u00e1lido
  * @example
- * validarEan13('7891234567890') // true
+ * validarEan13('7891234567895') // true
  * validarEan13('7891234567891') // false
  */
 export function validarEan13(ean: string): boolean {

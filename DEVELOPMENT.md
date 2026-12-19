@@ -53,13 +53,14 @@
 │       ├── education.ts             # Dados acadêmicos (instituição, curso, nível, status)
 │       └── creditCard.ts            # Cartões sintéticos, testes negativos e titular
 ├── test/
-│   ├── generators.test.ts           # Suite de 217 testes (100%)
+│   ├── generators.test.ts           # Suite de 220 testes (100%)
 │   ├── stress.test.ts               # Teste de stress dos geradores
+│   ├── sandbox.test.ts              # Compatibilidade com o sandbox de plugins do Insomnia
 │   ├── terminal.ts                  # Runner interativo/direto das template tags
-│   ├── check_consistency.js             # Valida consistência do pacote e documentação
+│   ├── check_consistency.js         # Valida consistência do pacote e documentação
 │   └── server/
 │       ├── server.ts                # Endpoint local para testar o body com todas as tags
-│       └── server.test.ts           # Testes HTTP do endpoint local (6 testes)
+│       └── server.test.ts           # Testes HTTP do endpoint local (7 testes)
 ├── dist/                            # Código compilado (gerado pelo build)
 ├── .github/workflows/
 │   ├── test.yml                     # CI — executa testes em todo push/PR
@@ -97,7 +98,7 @@
 npm ci         # instala devDependencies de forma reproduzível (typescript, tsx, @types/node)
 npm run typecheck
 npm run build  # compila para dist/
-npm test       # executa 217 testes de geradores e 6 testes HTTP locais
+npm test       # executa 220 testes de geradores e 7 testes HTTP locais
 ```
 
 ## Comandos disponíveis
@@ -107,10 +108,11 @@ npm test       # executa 217 testes de geradores e 6 testes HTTP locais
 | `npm run typecheck` | `tsc --noEmit` no projeto + checagem estrita de `test/server/` |
 | `npm run build` | Compila TypeScript para `dist/` |
 | `npm run dev` | Watch mode — recompila ao salvar |
-| `npm test` | Executa `check:consistency`, os 216 testes de geradores e os 6 testes HTTP locais |
+| `npm test` | Executa `check:consistency`, os 220 testes de geradores, os 7 testes HTTP locais e os testes do sandbox |
 | `npm run check:consistency` | Valida versão, contagem de tags e de testes contra o código |
 | `npm run test:terminal` | Explora e executa template tags no terminal |
 | `npm run test:server` | Executa os testes do endpoint local de tags |
+| `npm run test:sandbox` | Verifica as tags com as restrições do sandbox de plugins do Insomnia |
 | `npm run test:server:serve` | Inicia o servidor local em `127.0.0.1:3000` |
 | `npm run test:watch` | Recompila testes ao salvar |
 | `npm run test:stress` | 100 execuções consecutivas para detectar flakiness |
@@ -282,7 +284,7 @@ export function genMeuDado() { ... }
 
 - **Push para `main`/`production` ou PR** → `test.yml` executa `npm test`
 - **Tag `v*`** → `release.yml` executa testes, build, publicação npm e criação da release GitHub em sequência
-- O CI falha se `Score 100%` não aparecer no output dos testes
+- O CI falha se algum teste falhar (código de saída 1) ou se `Score 100%` não aparecer no output
 
 ## Licença
 

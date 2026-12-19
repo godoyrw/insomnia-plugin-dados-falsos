@@ -57,7 +57,7 @@ export function validarCpf(cpf: string): boolean {
  *
  * @returns {string} CPF válido com 11 dígitos
  * @example
- * generateValidCpf() // "12345678901"
+ * generateValidCpf() // "12345678909"
  */
 export function generateValidCpf(): string {
   let cpf = '';

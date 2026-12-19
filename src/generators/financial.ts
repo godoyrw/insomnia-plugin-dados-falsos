@@ -36,7 +36,7 @@ export function genCurrency(): string {
  *
  * @returns {number} Valor monetário em reais
  * @example
- * genAmount() // 199.00
+ * genAmount() // 99.9
  */
 export function genAmount(): number {
   const amounts = [19.90, 99.90, 199.00, 299.50, 1200.50, 5000.00];

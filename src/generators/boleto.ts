@@ -7,7 +7,6 @@
  * @module generators/boleto
  */
 
-import { randomBytes } from 'node:crypto';
 import { BANKS } from '../constants/banking';
 import { pad, pickRandom, randInt } from '../utils';
 
@@ -85,21 +84,7 @@ function gerarFatorVencimento(): string {
  * @returns {string} Campo livre com 25 dígitos decimais.
  */
 function gerarCampoLivre(): string {
-  const digitos: string[] = [];
-
-  while (digitos.length < 25) {
-    const bytes = randomBytes(32);
-    for (let i = 0; i < bytes.length; i++) {
-      const byte = bytes[i];
-      // Rejeita os seis valores excedentes para manter os dez dígitos equiprováveis.
-      if (byte >= 250) continue;
-
-      digitos.push(String(byte % 10));
-      if (digitos.length === 25) break;
-    }
-  }
-
-  return digitos.join('');
+  return Array.from({ length: 25 }, () => randInt(0, 9)).join('');
 }
 
 /**

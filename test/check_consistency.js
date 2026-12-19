@@ -5,7 +5,6 @@ const main = fs.readFileSync('src/main.ts', 'utf8');
 const tags = fs.readFileSync('src/constants/templateTags.ts', 'utf8');
 const tests = fs.readFileSync('test/generators.test.ts', 'utf8');
 const readme = fs.readFileSync('README.md', 'utf8');
-const install = fs.readFileSync('INSTALL.md', 'utf8');
 
 const tagCount = (tags.match(/\n\s+\{\s*\n\s+name:/g) || []).length;
 const testCount = (tests.match(/^\s*test\(/gm) || []).length;
@@ -37,8 +36,8 @@ if (!iconPath || !fs.existsSync(iconPath)) {
   failures.push(`Ícone do Insomnia não encontrado: ${pkg.insomnia?.images?.icon ?? '(não configurado)'}`);
 }
 
-if (tagCount !== 122) {
-  failures.push(`templateTags.ts contém ${tagCount} tags; esperado 122`);
+if (tagCount === 0 || tagCount !== tagNames.length) {
+  failures.push(`templateTags.ts: ${tagCount} objetos de tag, mas ${tagNames.length} nomes encontrados`);
 }
 
 if (!tags.includes(`Contém todas as ${tagCount} tags organizadas por categoria`)) {
@@ -77,26 +76,56 @@ for (const [label, content] of [
   }
 }
 
-if (testCount !== 217) {
-  failures.push(`generators.test.ts contém ${testCount} testes; esperado 217`);
+if (testCount === 0) {
+  failures.push('generators.test.ts não contém testes');
 }
 
-for (const [label, content] of [
-  ['README.md', readme],
-  ['TESTING.md', fs.readFileSync('TESTING.md', 'utf8')],
-  ['DEVELOPMENT.md', fs.readFileSync('DEVELOPMENT.md', 'utf8')],
-  ['AGENTS.md', fs.readFileSync('AGENTS.md', 'utf8')]
-]) {
-  if (!content.includes(String(tagCount))) {
-    failures.push(`${label} não menciona a contagem atual de ${tagCount} tags`);
+// Toda menção a contagens nos documentos deve coincidir com o código.
+const tagMentions = [
+  /(\d+) (?:template )?tags\b/gi,
+  /Template Tags \| (\d+)/g,
+  /Template%20Tags-(\d+)/g
+];
+const testMentions = [
+  /(\d+) testes d[eo]s? geradores/g,
+  /Suite de (\d+) testes/g,
+  /Cobertura atual\*\*: (\d+) testes/g,
+  /Testes \| (\d+) de geradores/g,
+  /Total\s+(\d+) testes/g,
+  /Passou\s+(\d+)/g,
+  /Tests-(\d+)%20Passing/g
+];
+
+function checkMentions(label, content, patterns, expected, unit) {
+  const found = patterns.flatMap(pattern => [...content.matchAll(pattern)].map(match => Number(match[1])));
+  const outdated = [...new Set(found.filter(count => count !== expected))];
+  if (found.length === 0) {
+    failures.push(`${label} não menciona a contagem atual de ${expected} ${unit}`);
   }
-  if (!content.includes(String(testCount))) {
-    failures.push(`${label} não menciona a contagem atual de ${testCount} testes`);
+  if (outdated.length > 0) {
+    failures.push(`${label} menciona ${outdated.join(', ')} ${unit}; o código contém ${expected}`);
   }
 }
 
-if (!install.includes(String(tagCount))) {
-  failures.push(`INSTALL.md não menciona a contagem atual de ${tagCount} tags`);
+const docs = Object.fromEntries(
+  ['README.md', 'TESTING.md', 'DEVELOPMENT.md', 'AGENTS.md', 'INSTALL.md']
+    .map(label => [label, fs.readFileSync(label, 'utf8')])
+);
+
+checkMentions('src/main.ts', main, tagMentions, tagCount, 'tags');
+for (const [label, content] of Object.entries(docs)) {
+  checkMentions(label, content, tagMentions, tagCount, 'tags');
+  if (label !== 'INSTALL.md') {
+    checkMentions(label, content, testMentions, testCount, 'testes');
+  }
+}
+
+const generatorFiles = fs.readdirSync('src/generators').filter(name => name.endsWith('.ts'));
+for (const label of ['README.md', 'DEVELOPMENT.md', 'AGENTS.md']) {
+  const missing = generatorFiles.filter(name => !docs[label].includes(`── ${name} `));
+  if (missing.length > 0) {
+    failures.push(`${label} não lista estes geradores: ${missing.join(', ')}`);
+  }
 }
 
 if (failures.length > 0) {
