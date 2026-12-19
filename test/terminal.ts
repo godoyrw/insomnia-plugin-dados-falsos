@@ -205,6 +205,13 @@ async function promptArguments(
   return validateArguments(tag, values);
 }
 
+/** Separa os itens quando a tag devolve uma lista; caso contrário, retorna o próprio valor. */
+function listItems(result: string | number): Array<string | number> {
+  if (typeof result !== 'string' || !result.startsWith('[')) return [result];
+  const items: unknown = JSON.parse(result);
+  return Array.isArray(items) ? items.map(String) : [result];
+}
+
 function printTagList(): void {
   for (const tag of templateTags) {
     console.log(`${tag.name} — ${tag.description}`);
@@ -241,7 +248,7 @@ function printResult(tag: TemplateTag, result: string | number): boolean {
     return true;
   }
 
-  const valid = validator(result);
+  const valid = listItems(result).every(validator);
   console.log(`Validação semântica: ${valid ? 'VÁLIDO' : 'INVÁLIDO'}`);
   return valid;
 }
@@ -252,6 +259,7 @@ function printHelp(): void {
   npm run test:terminal -- --list             lista as tags
   npm run test:terminal -- --tag cpf          executa uma tag
   npm run test:terminal -- --tag numeroCartao --arg Visa
+  npm run test:terminal -- --tag cpf --arg 3  gera uma lista
 
 Opções:
   --tag NOME       Tag a executar; sem esta opção inicia o modo interativo

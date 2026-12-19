@@ -13,7 +13,8 @@
  * @description Catálogo de tags públicas do plugin.
  */
 
-import { TemplateTag } from '../types';
+import { TemplateTag, TemplateTagArg } from '../types';
+import { genLista, MAX_LISTA } from '../utils';
 
 // Importa geradores de identidade (nomes e dados demográficos)
 import {
@@ -224,6 +225,14 @@ import {
   genValidadeCartao,
   genCartaoCompleto
 } from '../generators/creditCard';
+
+/** Argumento das tags que geram listas; deve ser sempre o último da tag. */
+const ARG_QUANTIDADE: TemplateTagArg = {
+  displayName: `Quantidade (1 a ${MAX_LISTA})`,
+  type: 'string',
+  defaultValue: '1'
+};
+
 /**
  * Array de template tags exportado para o Insomnia
  * Contém todas as 122 tags organizadas por categoria
@@ -240,22 +249,22 @@ export const templateTags: TemplateTag[] = [
     name: 'nomeCompleto',
     displayName: 'dados-falsos → nomeCompleto',
     description: 'Nome completo',
-    args: [],
-    run: async () => genFullName()
+    args: [ARG_QUANTIDADE],
+    run: async (_context, quantidade) => genLista(genFullName, quantidade)
   },
   {
     name: 'primeiroNome',
     displayName: 'dados-falsos → primeiroNome',
     description: 'Primeiro nome',
-    args: [],
-    run: async () => genFirstName()
+    args: [ARG_QUANTIDADE],
+    run: async (_context, quantidade) => genLista(genFirstName, quantidade)
   },
   {
     name: 'sobrenome',
     displayName: 'dados-falsos → sobrenome',
     description: 'Sobrenome',
-    args: [],
-    run: async () => genLastName()
+    args: [ARG_QUANTIDADE],
+    run: async (_context, quantidade) => genLista(genLastName, quantidade)
   },
   {
     name: 'nomeSocial',
@@ -282,8 +291,8 @@ export const templateTags: TemplateTag[] = [
     name: 'cpf',
     displayName: 'dados-falsos → cpf',
     description: 'CPF válido',
-    args: [],
-    run: async () => genCpf()
+    args: [ARG_QUANTIDADE],
+    run: async (_context, quantidade) => genLista(genCpf, quantidade)
   },
   {
     name: 'cnpj',
@@ -298,9 +307,10 @@ export const templateTags: TemplateTag[] = [
           { displayName: 'Numérico tradicional', value: 'numerico' }
         ],
         defaultValue: 'alfanumerico'
-      }
+      },
+      ARG_QUANTIDADE
     ],
-    run: async (_context, formato) => genCnpj(formato !== 'numerico')
+    run: async (_context, formato, quantidade) => genLista(() => genCnpj(formato !== 'numerico'), quantidade)
   },
   {
     name: 'cnh',
@@ -463,8 +473,11 @@ export const templateTags: TemplateTag[] = [
     name: 'email',
     displayName: 'dados-falsos → email',
     description: 'Email aleatório',
-    args: [{ displayName: 'Domínio', type: 'string', defaultValue: '' }],
-    run: async (_context, domain) => genEmail(typeof domain === 'string' ? domain : undefined)
+    args: [{ displayName: 'Domínio', type: 'string', defaultValue: '' }, ARG_QUANTIDADE],
+    run: async (_context, domain, quantidade) => genLista(
+      () => genEmail(typeof domain === 'string' ? domain : undefined),
+      quantidade
+    )
   },
   {
     name: 'emailExemplo',
@@ -477,22 +490,22 @@ export const templateTags: TemplateTag[] = [
     name: 'telefone',
     displayName: 'dados-falsos → telefone',
     description: 'Telefone fixo',
-    args: [],
-    run: async () => genPhone()
+    args: [ARG_QUANTIDADE],
+    run: async (_context, quantidade) => genLista(genPhone, quantidade)
   },
   {
     name: 'celular',
     displayName: 'dados-falsos → celular',
     description: 'Celular',
-    args: [],
-    run: async () => genCellphone()
+    args: [ARG_QUANTIDADE],
+    run: async (_context, quantidade) => genLista(genCellphone, quantidade)
   },
   {
     name: 'whatsapp',
     displayName: 'dados-falsos → whatsapp',
     description: 'WhatsApp',
-    args: [],
-    run: async () => genWhatsapp()
+    args: [ARG_QUANTIDADE],
+    run: async (_context, quantidade) => genLista(genWhatsapp, quantidade)
   },
 
   // ========================================================================
@@ -720,8 +733,8 @@ export const templateTags: TemplateTag[] = [
     name: 'uuid',
     displayName: 'dados-falsos → uuid',
     description: 'Identificador único (UUID v4)',
-    args: [],
-    run: async () => genUuid()
+    args: [ARG_QUANTIDADE],
+    run: async (_context, quantidade) => genLista(genUuid, quantidade)
   },
   {
     name: 'ulid',
@@ -1051,15 +1064,15 @@ export const templateTags: TemplateTag[] = [
     name: 'numeroCNS',
     displayName: 'dados-falsos → numeroCNS',
     description: 'Número do Cartão Nacional de Saúde (CNS)',
-    args: [],
-    run: async () => genCNS()
+    args: [ARG_QUANTIDADE],
+    run: async (_context, quantidade) => genLista(genCNS, quantidade)
   },
   {
     name: 'pis',
     displayName: 'dados-falsos → pis',
     description: 'Número do PIS/PASEP válido (11 dígitos com DV)',
-    args: [],
-    run: async () => genPIS()
+    args: [ARG_QUANTIDADE],
+    run: async (_context, quantidade) => genLista(genPIS, quantidade)
   },
   {
     name: 'convenio',
@@ -1108,8 +1121,8 @@ export const templateTags: TemplateTag[] = [
     name: 'placa',
     displayName: 'dados-falsos → placa',
     description: 'Placa veicular brasileira (antiga ou Mercosul, aleatório)',
-    args: [],
-    run: async () => genPlaca()
+    args: [ARG_QUANTIDADE],
+    run: async (_context, quantidade) => genLista(genPlaca, quantidade)
   },
   {
     name: 'placaAntiga',

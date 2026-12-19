@@ -8,6 +8,7 @@
  */
 
 import { randomBytes } from 'node:crypto';
+import { TemplateTagArgValue } from './types';
 
 /** Quantidade de valores distintos em 32 bits (4 bytes) e em 48 bits (6 bytes). */
 const RANGE_32_BITS = 2 ** 32;
@@ -186,4 +187,39 @@ export function validarEan13(ean: string): boolean {
   }, 0);
   const dv = (10 - (sum % 10)) % 10;
   return dv === parseInt(ean[12]);
+}
+
+/** Maior quantidade de valores que uma tag pode devolver de uma vez. */
+export const MAX_LISTA = 100;
+
+/**
+ * Gera um valor ou uma lista de valores em JSON, conforme a quantidade.
+ *
+ * Com quantidade 1 (ou vazia), devolve o próprio valor. A partir de 2, devolve
+ * um array JSON, que deve ser usado sem aspas no body. Só há repetições quando
+ * o gerador não oferece valores distintos suficientes.
+ *
+ * @param {() => string} gerar - Gerador chamado para cada item
+ * @param {TemplateTagArgValue} [quantidade] - Inteiro de 1 a 100 (padrão: 1)
+ * @returns {string} Valor único ou array JSON
+ * @throws {RangeError} Se a quantidade não for um inteiro de 1 a 100
+ * @example
+ * genLista(genCpf)      // '52998224725'
+ * genLista(genCpf, '2') // '["52998224725","11144477735"]'
+ */
+export function genLista(gerar: () => string, quantidade?: TemplateTagArgValue): string {
+  const texto = String(quantidade ?? '').trim();
+  const total = texto === '' ? 1 : Number(texto);
+  if (!/^\d*$/.test(texto) || total < 1 || total > MAX_LISTA) {
+    throw new RangeError(`Quantidade deve ser um número inteiro de 1 a ${MAX_LISTA}; recebido: "${texto}"`);
+  }
+  if (total === 1) return gerar();
+
+  const distintos = new Set<string>();
+  for (let tentativa = 0; distintos.size < total && tentativa < total * 10; tentativa++) {
+    distintos.add(gerar());
+  }
+  const valores = Array.from(distintos);
+  while (valores.length < total) valores.push(gerar());
+  return JSON.stringify(valores);
 }

@@ -178,7 +178,7 @@ import {
 
 import { templateTags } from '../src/constants/templateTags';
 import { validarUuid, validarData, validarEmail, validarSenha, validarEan13 } from '../src/utils';
-import { randInt, pickRandom } from '../src/utils';
+import { randInt, pickRandom, genLista, MAX_LISTA } from '../src/utils';
 
 // ============================================================================
 // FRAMEWORK DE TESTES
@@ -254,6 +254,86 @@ test('randInt: deve respeitar limites inclusivos em 1000 iterações', () => {
 
 test('pickRandom: deve lançar erro para lista vazia', () => {
   assert.throws(() => pickRandom([]), RangeError);
+});
+
+// ============================================================================
+// LISTAS GERADAS
+// ============================================================================
+
+/** Tags com o argumento Quantidade e a regra que cada item deve cumprir. */
+const TAGS_COM_LISTA: Record<string, (valor: string) => boolean> = {
+  nomeCompleto: v => v.split(' ').length >= 2,
+  primeiroNome: v => v.length >= 2,
+  sobrenome: v => v.length >= 2,
+  cpf: validarCpf,
+  cnpj: validarCnpj,
+  email: validarEmail,
+  telefone: v => /^\(\d{2}\) \d{4}-\d{4}$/.test(v),
+  celular: v => /^\(\d{2}\) 9\d{4}-\d{4}$/.test(v),
+  whatsapp: v => /^\+55 \d{2} 9\d{4}-\d{4}$/.test(v),
+  uuid: validarUuid,
+  numeroCNS: validarCns,
+  pis: validarPis,
+  placa: validarPlaca
+};
+
+async function executarTag(nome: string, ...args: string[]): Promise<string> {
+  const tag = templateTags.find(item => item.name === nome);
+  assert.ok(tag, `Tag ${nome} ausente`);
+  return String(await tag.run({}, ...args));
+}
+
+test('genLista: quantidade 1, vazia ou ausente deve devolver o valor puro', () => {
+  for (const quantidade of [undefined, null, '', ' ', 1, '1', ' 1 ']) {
+    assert.equal(genLista(() => 'a', quantidade), 'a');
+  }
+});
+
+test('genLista: deve devolver array JSON do tamanho pedido e sem repetidos', () => {
+  for (const quantidade of [2, '3', MAX_LISTA]) {
+    const valores = JSON.parse(genLista(genCpf, quantidade)) as string[];
+    assert.equal(valores.length, Number(quantidade));
+    assert.equal(new Set(valores).size, valores.length, 'Lista com repetidos');
+  }
+});
+
+test('genLista: deve completar com repetidos quando faltam valores distintos', () => {
+  assert.deepEqual(JSON.parse(genLista(() => 'a', 3)), ['a', 'a', 'a']);
+});
+
+test('genLista: deve rejeitar quantidade inválida', () => {
+  for (const quantidade of [0, -1, 1.5, MAX_LISTA + 1, 'abc', '1e1', '0x10', true]) {
+    assert.throws(() => genLista(genCpf, quantidade), RangeError, `Aceitou "${quantidade}"`);
+  }
+});
+
+test('listas: somente as tags previstas devem ter Quantidade, sempre como último argumento', () => {
+  const comQuantidade = templateTags.filter(tag => tag.args.some(arg => arg.displayName.startsWith('Quantidade')));
+  assert.deepEqual(comQuantidade.map(tag => tag.name).sort(), Object.keys(TAGS_COM_LISTA).sort());
+  for (const tag of comQuantidade) {
+    const ultimo = tag.args[tag.args.length - 1];
+    assert(ultimo.displayName.startsWith('Quantidade'), `Quantidade não é o último argumento de ${tag.name}`);
+    assert.equal(ultimo.defaultValue, '1');
+  }
+});
+
+test('listas: cada tag deve gerar valor puro por padrão e itens válidos em lista', async () => {
+  for (const [nome, valido] of Object.entries(TAGS_COM_LISTA)) {
+    const unico = await executarTag(nome);
+    assert(valido(unico), `${nome} inválido sem quantidade: "${unico}"`);
+
+    const opcoes = nome === 'cnpj' ? ['alfanumerico'] : nome === 'email' ? [''] : [];
+    const valores = JSON.parse(await executarTag(nome, ...opcoes, '5')) as string[];
+    assert.equal(valores.length, 5, `${nome} gerou ${valores.length} itens`);
+    for (const valor of valores) assert(valido(valor), `${nome} inválido na lista: "${valor}"`);
+  }
+});
+
+test('listas: cnpj e email devem respeitar a opção própria da tag', async () => {
+  const cnpjs = JSON.parse(await executarTag('cnpj', 'numerico', '10')) as string[];
+  assert(cnpjs.every(v => /^\d{14}$/.test(v)), `CNPJ não numérico: ${cnpjs}`);
+  const emails = JSON.parse(await executarTag('email', 'empresa.invalid', '10')) as string[];
+  assert(emails.every(v => v.endsWith('@empresa.invalid')), `Domínio ignorado: ${emails}`);
 });
 
 // ============================================================================
@@ -903,7 +983,7 @@ test('uuid: deve ter formato UUID v4 válido e a tag não deve exigir parâmetro
 
   const uuidTag = templateTags.find(tag => tag.name === 'uuid');
   assert.ok(uuidTag, 'Tag uuid ausente');
-  assert.deepEqual(uuidTag.args, []);
+  assert.deepEqual(uuidTag.args.map(arg => arg.displayName), ['Quantidade (1 a 100)']);
 
   const generated = await uuidTag.run(undefined);
   assert(validarUuid(String(generated)), `UUID v4 inválido: "${generated}"`);

@@ -24,7 +24,7 @@
 - **Linguagem**: TypeScript 5.0+
 - **Runtime**: Node.js 18+
 - **Build**: `npx tsc` (TypeScript Compiler)
-- **Testes**: 218 testes de geradores em `test/generators.test.ts`; 7 testes HTTP com `node:test` em `test/server/`
+- **Testes**: 225 testes de geradores em `test/generators.test.ts`; 8 testes HTTP com `node:test` em `test/server/`
 - **CI**: GitHub Actions em Node.js 18, 20, 22 e 24 (`.github/workflows/test.yml`)
 - **Gerenciador**: npm 10+
 - **Dependências de produção**: zero
@@ -39,7 +39,7 @@
 ├── src/
 │   ├── main.ts                      # Entry point — exporta templateTags para o Insomnia
 │   ├── types.ts                     # Interfaces: TemplateTag, TemplateTagArg
-│   ├── utils.ts                     # Helpers: randInt, pickRandom, pad,
+│   ├── utils.ts                     # Helpers: randInt, pickRandom, pad, genLista,
 │   │                                #          slugifyEmailPart,
 │   │                                #          validarUuid, validarData, validarEmail,
 │   │                                #          validarSenha, validarEan13
@@ -91,7 +91,7 @@
 │       ├── education.ts             # Instituição, curso e dados acadêmicos
 │       └── creditCard.ts            # Cartões sintéticos, testes negativos, validade e titular
 ├── test/
-│   ├── generators.test.ts           # Suite de 218 testes (100%)
+│   ├── generators.test.ts           # Suite de 225 testes (100%)
 │   ├── stress.test.ts               # Teste de stress dos geradores
 │   ├── sandbox.test.ts              # Compatibilidade com o sandbox de plugins do Insomnia
 │   ├── terminal.ts                  # Runner interativo/direto das template tags
@@ -186,15 +186,26 @@ export function genMeuDado(): string { ... }
 export function genMeuDado() { ... }
 ```
 
+### Geração de listas
+
+Tags com o argumento **Quantidade** devolvem um valor puro com 1 (padrão) ou um array JSON de 2 a 100 itens. O gerador continua retornando um único valor; a lista é montada na definição da tag:
+
+```typescript
+args: [ARG_QUANTIDADE], // sempre o último argumento
+run: async (_context, quantidade) => genLista(genMeuDado, quantidade)
+```
+
+Disponível em `nomeCompleto`, `primeiroNome`, `sobrenome`, `cpf`, `cnpj`, `pis`, `numeroCNS`, `placa`, `email`, `telefone`, `celular`, `whatsapp` e `uuid`. Não usar em tags numéricas, booleanas ou que retornam JSON, pois os itens sairiam como texto.
+
 ---
 
 ## 5. TESTES
 
 - **Execução**: `npm test` = `check:consistency` + compilação de `test/generators.test.ts`
-  para `dist/insomnia-plugin-dados-falsos/` + execução dos 218 testes de geradores
-  + `test:server` (7 testes HTTP) + `test:sandbox` (2 testes), ambos via `tsx --test`.
+  para `dist/insomnia-plugin-dados-falsos/` + execução dos 225 testes de geradores
+  + `test:server` (8 testes HTTP) + `test:sandbox` (2 testes), ambos via `tsx --test`.
 - **CI**: `npm test` em Node.js 18, 20, 22 e 24, mais typecheck, build e `check:package`
-- **Cobertura atual**: 218 testes, 100% de aprovação
+- **Cobertura atual**: 225 testes, 100% de aprovação
 - **Padrão**:
 
 ```typescript
@@ -225,7 +236,7 @@ test('minhaTag: deve ser válido em 1000 iterações', () => {
 | `npm install` | Instala devDependencies |
 | `npm run build` | Compila TypeScript para `dist/` |
 | `npm run dev` | Watch mode — recompila ao salvar |
-| `npm test` | Executa 218 testes dos geradores, 7 testes HTTP locais e 2 do sandbox |
+| `npm test` | Executa 225 testes dos geradores, 8 testes HTTP locais e 2 do sandbox |
 | `npm run test:terminal` | Executa e valida tags manualmente no terminal |
 | `npm run test:server` | Executa os testes HTTP do endpoint local |
 | `npm run test:sandbox` | Verifica as tags com as restrições do sandbox de plugins do Insomnia |
@@ -360,7 +371,7 @@ Toda alteração deve manter estes arquivos sincronizados:
 | Template Tags | 122 |
 | Generators | 34 |
 | Validadores exportados | 17 |
-| Testes | 218 de geradores + 7 HTTP do endpoint local |
+| Testes | 225 de geradores + 8 HTTP do endpoint local |
 | Taxa de aprovação | 100% |
 | Dependências de produção | 0 |
 | Performance média por gerador | < 0,01 ms |

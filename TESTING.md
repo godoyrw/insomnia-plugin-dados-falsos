@@ -6,11 +6,12 @@ Documentação completa sobre os testes de qualidade do plugin Dados Falsos.
 
 O projeto inclui uma suite de testes de qualidade que valida todos os geradores de dados. Os testes garantem que os dados gerados seguem os padrões brasileiros e formatos esperados.
 
-A suite cobre as 122 template tags do plugin com 218 testes de geradores, além de 7 testes HTTP para o endpoint local de integração. Os testes dos geradores verificam formato, regras de negócio e cenários de stress.
+A suite cobre as 122 template tags do plugin com 225 testes de geradores, além de 8 testes HTTP para o endpoint local de integração. Os testes dos geradores verificam formato, regras de negócio e cenários de stress.
 
 | Categoria | Escopo |
 |-----------|--------|
 | Utilitários | Aleatoriedade e seleção de valores |
+| Listas geradas | Argumento Quantidade, limites, repetição e validade de cada item |
 | Identidade | Nomes, documentos, gênero e datas |
 | Privacidade e LGPD | Registro de consentimento sintético para testes |
 | Contato | Emails, telefones, celulares e WhatsApp |
@@ -67,6 +68,7 @@ O runner interativo permite selecionar uma tag e informar seus argumentos. Tamb�
 npm run test:terminal
 npm run test:terminal -- --list
 npm run test:terminal -- --tag numeroCartao --arg Visa
+npm run test:terminal -- --tag cpf --arg 3
 ```
 
 Após executar o gerador, o runner usa o validador semântico existente quando disponível. Para tags sem validador semântico, informa essa limitação e confirma apenas que a saída não está vazia. Uma validação semântica com resultado inválido encerra o comando com código de saída diferente de zero.
@@ -81,7 +83,7 @@ Em um terminal:
 npm run test:server:serve
 ```
 
-No Insomnia, use o modo **Text/Raw** para o body e envie todas as tags para `POST http://127.0.0.1:3000/test-tags`, mantendo `Content-Type: application/json`. O editor em modo JSON pode sinalizar tags que retornam objetos como erro antes da interpolação. Uma resposta `200` indica que o payload passou nas verificações estruturais; `422` lista campos ausentes, inesperados ou inválidos. Em ambos os casos, `values` contém o body recebido. Campos opcionais no formato `tag__variacao` (por exemplo, `cnpj__numerico`) testam argumentos diferentes da mesma tag. Para mudar a porta, defina `TEST_TAGS_PORT`.
+No Insomnia, use o modo **Text/Raw** para o body e envie todas as tags para `POST http://127.0.0.1:3000/test-tags`, mantendo `Content-Type: application/json`. O editor em modo JSON pode sinalizar tags que retornam objetos como erro antes da interpolação. Uma resposta `200` indica que o payload passou nas verificações estruturais; `422` lista campos ausentes, inesperados ou inválidos. Em ambos os casos, `values` contém o body recebido. Campos opcionais no formato `tag__variacao` (por exemplo, `cnpj__numerico`) testam argumentos diferentes da mesma tag. As tags com o argumento Quantidade também aceitam um array de textos. Para mudar a porta, defina `TEST_TAGS_PORT`.
 
 O servidor escuta apenas no loopback e limita o body a 64 KiB. Os testes automatizados do endpoint rodam com `npm run test:server` e também fazem parte de `npm test`.
 
@@ -95,7 +97,7 @@ A opção experimental "Sandbox all plugin code" do Insomnia executa plugins iso
 
 ## Estrutura dos Testes
 
-Os 218 testes dos geradores estão em `test/generators.test.ts`. Os 7 testes HTTP do servidor local estão em `test/server/server.test.ts`.
+Os 225 testes dos geradores estão em `test/generators.test.ts`. Os 8 testes HTTP do servidor local estão em `test/server/server.test.ts`.
 
 ### Categorias de Testes
 
@@ -129,8 +131,8 @@ Os 218 testes dos geradores estão em `test/generators.test.ts`. Os 7 testes HTT
 ──────────────────────────────────────────────────
   Resultados
 ──────────────────────────────────────────────────
-  Total   218 testes
-  Passou  218
+  Total   225 testes
+  Passou  225
   Score   100%
 ──────────────────────────────────────────────────
 ```
@@ -139,6 +141,9 @@ Os 218 testes dos geradores estão em `test/generators.test.ts`. Os 7 testes HTT
 
 **Utilitários (2 testes)**
 - randInt (1), pickRandom (1)
+
+**Listas geradas (7 testes)**
+- genLista (4), argumento Quantidade nas tags (3)
 
 **Identidade, educação e documentos (51 testes)**
 - nomeCompleto (2), primeiroNome (2), sobrenome (1), nomeSocial (1), usuario (2), nomeUsuario (2)

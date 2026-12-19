@@ -20,7 +20,7 @@
   ![Zero Dependencies](https://img.shields.io/badge/0-Production%20Dependencies-2ea44f)
   ![Official Algorithms](https://img.shields.io/badge/Algorithms-Official-6f42c1)
   ![122 Template Tags](https://img.shields.io/badge/Template%20Tags-122-orange)
-  ![218 Tests](https://img.shields.io/badge/Tests-218%20Passing-success)
+  ![225 Tests](https://img.shields.io/badge/Tests-225%20Passing-success)
   [![Known Vulnerabilities](https://snyk.io/test/github/godoyrw/insomnia-plugin-dados-falsos/badge.svg)](https://snyk.io/test/github/godoyrw/insomnia-plugin-dados-falsos)
   [![Tests](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/test.yml/badge.svg)](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/test.yml)
   [![Release](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/release.yml/badge.svg)](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/release.yml)
@@ -390,7 +390,7 @@ matrícula e data não representam vínculo empregatício real nem regras legais
 
 | Tag | Descrição | Exemplo |
 |---|---|---|
-| `{% uuid %}` | UUID v4 (RFC 4122; gerado sem parâmetro) | 550e8400-e29b-41d4-a716-446655440000 |
+| `{% uuid %}` | UUID v4 (RFC 4122) | 550e8400-e29b-41d4-a716-446655440000 |
 | `{% ulid %}` | ULID (Crockford Base32, timestamp + aleatório) | 01ARZ3NDEKTSV4RRFFQ69G5FAV |
 | `{% chaveIdempotencia %}` | Chave idempotente (UUID) | 9f1c2c2e-... |
 | `{% chaveApi %}` | API Key | sk_test_abc123... |
@@ -454,6 +454,33 @@ matrícula e data não representam vínculo empregatício real nem regras legais
 | `{% moedaPais %}` | Moeda ISO 4220 | BRL |
 | `{% paisCompleto %}` | JSON com todos os campos | {...} |
 
+## Gerar listas
+
+Para receber vários valores de uma vez, informe a **Quantidade** (de 2 a 100). A tag devolve um array JSON:
+
+```json
+{
+  "cpf": "{% cpf %}",
+  "cpfs": {% cpf '3' %}
+}
+```
+
+```json
+{
+  "cpf": "52998224725",
+  "cpfs": ["11144477735", "12345678909", "98765432100"]
+}
+```
+
+> **Atenção às aspas:** um valor único vai **com** aspas; uma lista vai **sem** aspas. No Insomnia, use o body no modo **Text/Raw** com o header `Content-Type: application/json`, pois o editor JSON pode marcar a tag sem aspas como erro.
+
+Disponível em `nomeCompleto`, `primeiroNome`, `sobrenome`, `cpf`, `cnpj`, `pis`, `numeroCNS`, `placa`, `email`, `telefone`, `celular`, `whatsapp` e `uuid`.
+
+- A quantidade é sempre o último argumento: `{% cnpj 'numerico', '3' %}` e `{% email 'empresa.invalid', '2' %}`.
+- Sem quantidade, ou com `1`, a tag devolve um valor único.
+- Os valores não se repetem, exceto quando a tag não tem opções suficientes, o que pode ocorrer em listas grandes de `primeiroNome` e `sobrenome`.
+- Quantidades fora de 1 a 100 resultam em erro.
+
 ## Desenvolvimento
 
 ### Estrutura do Projeto
@@ -509,7 +536,7 @@ matrícula e data não representam vínculo empregatício real nem regras legais
 │       ├── tituloEleitor.ts         # Título de Eleitor
 │       └── vehicle.ts               # Placas veiculares
 ├── test/
-│   ├── generators.test.ts           # Suite de 218 testes (100%)
+│   ├── generators.test.ts           # Suite de 225 testes (100%)
 │   ├── stress.test.ts               # Teste de stress dos geradores
 │   ├── sandbox.test.ts              # Compatibilidade com o sandbox de plugins do Insomnia
 │   ├── terminal.ts                  # Runner interativo/direto das template tags
