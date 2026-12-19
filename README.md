@@ -20,7 +20,7 @@
   ![Zero Dependencies](https://img.shields.io/badge/0-Production%20Dependencies-2ea44f)
   ![Official Algorithms](https://img.shields.io/badge/Algorithms-Official-6f42c1)
   ![122 Template Tags](https://img.shields.io/badge/Template%20Tags-122-orange)
-  ![217 Tests](https://img.shields.io/badge/Tests-217%20Passing-success)
+  ![220 Tests](https://img.shields.io/badge/Tests-220%20Passing-success)
   [![Known Vulnerabilities](https://snyk.io/test/github/godoyrw/insomnia-plugin-dados-falsos/badge.svg)](https://snyk.io/test/github/godoyrw/insomnia-plugin-dados-falsos)
   [![Tests](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/test.yml/badge.svg)](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/test.yml)
   [![Release](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/release.yml/badge.svg)](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/release.yml)
@@ -163,10 +163,10 @@ Reinicie o Insomnia e confirme em **Preferences → Plugins**.
 
 ```
 {% cpf %}              → 52998224725
-{% cnpj %}             → AB12CD34EF5601
-{% cnh %}              → 12345678909
-{% numeroCNS %}        → 123456789010004
-{% pis %}              → 12345678901
+{% cnpj %}             → AB12CD34EF5602
+{% cnh %}              → 12345678900
+{% numeroCNS %}        → 123456789000005
+{% pis %}              → 12345678900
 {% placa %}            → ABC1D23
 {% placaMercosul %}    → BRA1A23
 {% uuid %}             → 550e8400-e29b-41d4-a716-446655440000
@@ -225,21 +225,21 @@ Todos os geradores da tabela completam em **menos de 0,01 ms em regime aquecido*
 | `{% usuario %}` | Handle de usuário | joao.silva.42 |
 | `{% nomeUsuario %}` | Username nome.sobrenome.num | joao.silva.42 |
 | `{% cpf %}` | CPF com DV real | 52998224725 |
-| `{% cnpj %}` | CNPJ alfanumérico 2026 (padrão) ou formato selecionável | AB12CD34EF5601 |
+| `{% cnpj %}` | CNPJ alfanumérico 2026 (padrão) ou formato selecionável | AB12CD34EF5602 |
 | `{% cnpj 'numerico' %}` | CNPJ numérico tradicional | 12345678000195 |
-| `{% cnh %}` | CNH com 2 DVs reais | 12345678909 |
-| `{% rg %}` | RG com DV (SSP-SP) | 12345678X |
+| `{% cnh %}` | CNH com 2 DVs reais | 12345678900 |
+| `{% rg %}` | RG com DV (SSP-SP) | 123456789 |
 | `{% numeroProcesso %}` | Número de processo judicial sintético com DV CNJ módulo 97 | 0000001-74.2026.8.26.0001 |
 | `{% passaporte %}` | Número sintético estrutural, não representa documento emitido | AB123456 |
 | `{% ctps %}` | Identificador da CTPS Digital (CPF sintético) | 52998224725 |
 | `{% cin %}` | Número da Carteira de Identidade Nacional (CPF sintético) | 52998224725 |
-| `{% tituloEleitor %}` | Título de Eleitor com DV real | 123456780167 |
+| `{% tituloEleitor %}` | Título de Eleitor com DV real | 123456780191 |
 | `{% dataNascimento %}` | Data ISO (YYYY-MM-DD) | 1985-03-15 |
 | `{% dataNascimento DD/MM/YYYY %}` | Data formatada | 15/03/1985 |
 | `{% dataNascimento YYYYMMDD %}` | Data sem separadores | 19850315 |
 | `{% dataNascimento ISO %}` | Data ISO com timestamp | 1985-03-15T00:00:00Z |
 | `{% idade %}` | Idade atual em anos completos (18 a 70) | 34 |
-| `{% genero %}` | masculino / feminino / nao_binario | masculino |
+| `{% genero %}` | masculino / feminino / nao_binario / prefiro_nao_dizer | masculino |
 
 `ctps` e `cin` usam a geração de CPF, mas cada tag é independente. Para obter o mesmo valor nas chamadas, defina um único CPF em `CPF_LIST`.
 
@@ -258,8 +258,8 @@ nem garante conformidade com a LGPD.
 |---|---|---|
 | `{% tipoSanguineo %}` | Tipo sanguíneo ABO/Rh | O+ |
 | `{% numeroProntuario %}` | Número de prontuário | PRONT 102938 |
-| `{% numeroCNS %}` | CNS com DV (Ministério da Saúde) | 123456789010004 |
-| `{% pis %}` | PIS/PASEP com DV real | 12345678901 |
+| `{% numeroCNS %}` | CNS com DV (Ministério da Saúde) | 123456789000005 |
+| `{% pis %}` | PIS/PASEP com DV real | 12345678900 |
 | `{% convenio %}` | Convênio de saúde | Amil |
 | `{% alergia %}` | Alergia comum | Penicilina |
 | `{% conselhoProfissional %}` | Conselho aleatório | CRM-SP 12345 |
@@ -374,7 +374,7 @@ matrícula e data não representam vínculo empregatício real nem regras legais
 | Tag | Descrição | Exemplo |
 |---|---|---|
 | `{% moeda %}` | Moeda | BRL |
-| `{% valor %}` | Valor monetário | 199.00 |
+| `{% valor %}` | Valor monetário numérico (sem zeros à direita) | 99.9 |
 | `{% plano %}` | Plano de assinatura | profissional |
 | `{% cupom %}` | Código de desconto | BEMVINDO42 |
 | `{% statusPagamento %}` | Status pagamento | pago |
@@ -391,7 +391,7 @@ matrícula e data não representam vínculo empregatício real nem regras legais
 | Tag | Descrição | Exemplo |
 |---|---|---|
 | `{% uuid %}` | UUID v4 (RFC 4122; gerado sem parâmetro) | 550e8400-e29b-41d4-a716-446655440000 |
-| `{% ulid %}` | ULID (Crockford Base32) | 01ARZ3NDEKTSV4RRFFQ69G5FAV |
+| `{% ulid %}` | ULID (Crockford Base32, timestamp + aleatório) | 01ARZ3NDEKTSV4RRFFQ69G5FAV |
 | `{% chaveIdempotencia %}` | Chave idempotente (UUID) | 9f1c2c2e-... |
 | `{% chaveApi %}` | API Key | sk_test_abc123... |
 | `{% tokenJwt %}` | JWT estrutural sintético — sem assinatura válida | eyJhbGciOiJIUzI1NiIs... |
@@ -429,7 +429,7 @@ matrícula e data não representam vínculo empregatício real nem regras legais
 | Tag | Descrição | Exemplo |
 |---|---|---|
 | `{% sku %}` | Código de produto | SKU-12345 |
-| `{% ean %}` | EAN-13 com DV real | 7891234567890 |
+| `{% ean %}` | EAN-13 com DV real | 7891234567895 |
 | `{% pedido %}` | ID de pedido | ORD-20260716-1234 |
 | `{% statusPedido %}` | Status do pedido | enviado |
 | `{% quantidade %}` | Quantidade | 3 |
@@ -451,7 +451,7 @@ matrícula e data não representam vínculo empregatício real nem regras legais
 | `{% pais %}` | Nome do país | Brasil |
 | `{% codigoPais %}` | ISO 3166-1 alpha-2 | BR |
 | `{% codigoTelefonePais %}` | Código DDI | +55 |
-| `{% moedaPais %}` | Moeda ISO 4217 | BRL |
+| `{% moedaPais %}` | Moeda ISO 4220 | BRL |
 | `{% paisCompleto %}` | JSON com todos os campos | {...} |
 
 ## Listas Customizadas via Environment
@@ -482,12 +482,12 @@ Para repetir valores nos testes, defina listas no Environment do Insomnia. O plu
 
 **CPF_LIST** — CPFs cadastrados no banco de staging:
 ```
-52998224725 98765432100 55544433322
+52998224725 98765432100 55544433380
 ```
 
 **CNPJ_LIST** — CNPJs de empresas de homologação:
 ```
-12345678000195 AB12CD34EF5601
+12345678000195 AB12CD34EF5602
 ```
 
 **EMAIL_LIST** — endereços de exemplo para testar fluxos de autenticação:
@@ -507,12 +507,12 @@ qa1@suaempresa.invalid qa2@suaempresa.invalid qa3@suaempresa.invalid
 
 **PIS_LIST** — PIS sintéticos para testes:
 ```
-12345678901 98765432100
+12345678900 98765432103
 ```
 
 **CNS_LIST** — CNS sintéticos para testes:
 ```
-123456789010004 700000000000001
+123456789000005 700000000000005
 ```
 
 **PLACA_LIST** — placas cadastradas no sistema de frotas/logística de staging:
@@ -588,13 +588,14 @@ Administração
 │       ├── tituloEleitor.ts         # Título de Eleitor
 │       └── vehicle.ts               # Placas veiculares e listas de placas
 ├── test/
-│   ├── generators.test.ts           # Suite de 217 testes (100%)
+│   ├── generators.test.ts           # Suite de 220 testes (100%)
 │   ├── stress.test.ts               # Teste de stress dos geradores
+│   ├── sandbox.test.ts              # Compatibilidade com o sandbox de plugins do Insomnia
 │   ├── terminal.ts                  # Runner interativo/direto das template tags
-│   ├── check_consistency.js             # Valida consistência do pacote e documentação
+│   ├── check_consistency.js         # Valida consistência do pacote e documentação
 │   └── server/
 │       ├── server.ts                # Endpoint local POST /test-tags
-│       └── server.test.ts           # Testes HTTP do servidor local (6 testes)
+│       └── server.test.ts           # Testes HTTP do servidor local (7 testes)
 ├── .github/
 │   └── workflows/
 │       ├── test.yml                 # CI
@@ -607,6 +608,7 @@ Administração
 │       ├── logo.png
 │       └── logo_full.png
 ├── AGENTS.md
+├── AUDIT_PROTOCOL.md
 ├── CHANGELOG.md
 ├── package.json
 ├── README.md
@@ -653,6 +655,8 @@ JSON estruturalmente válido com todas as 122 tags.
    retorna os valores recebidos; `400` indica JSON malformado. O servidor não
    repete a validação semântica feita pelos testes dos geradores.
 
+Campos opcionais no formato `tag__variacao` (por exemplo, `cnpj__numerico`) testam argumentos diferentes da mesma tag.
+
 O servidor escuta apenas em `127.0.0.1`, aceita bodies de até 64 KiB e não
 armazena os dados. Use somente dados sintéticos. Para usar outra porta, defina
 `TEST_TAGS_PORT`, por exemplo:
@@ -673,8 +677,7 @@ Contribuições são bem-vindas. Funcionalidades planejadas para próximas vers�
 | # | Feature pendente | Esforço | Razão da ordem |
 |---|---|---|---|
 | 1 | **Cabeçalho HTTP Comum** (`headerComum`) | Muito baixo | Aproveita os geradores de cabeçalho existentes e atende ao uso do plugin no Insomnia |
-| 2 | **Consentimento LGPD** | Baixo-médio | Não depende de outras features e atende a cenários de consentimento |
-| 3 | **Documentos adicionais** | Baixo | Menor prioridade de uso no dia a dia |
+| 2 | **Documentos adicionais** | Baixo | Menor prioridade de uso no dia a dia |
 
 ## Licença
 

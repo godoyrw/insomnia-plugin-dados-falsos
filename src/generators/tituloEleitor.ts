@@ -34,7 +34,7 @@ function calcularDigitoVerificador(soma: number, uf: number): number {
  *
  * @returns {string} Título de Eleitor com 12 dígitos.
  * @example
- * genTituloEleitor() // "123456780167"
+ * genTituloEleitor() // "123456780191"
  */
 export function genTituloEleitor(): string {
   const digits = Array.from({ length: 8 }, () => randInt(0, 9));
@@ -64,7 +64,7 @@ export function genTituloEleitor(): string {
  * @param {string} value Título a ser validado.
  * @returns {boolean} true se válido.
  * @example
- * validarTituloEleitor("123456780167") // true
+ * validarTituloEleitor("123456780191") // true
  */
 export function validarTituloEleitor(value: string): boolean {
   const titulo = value.replace(/\D/g, '');

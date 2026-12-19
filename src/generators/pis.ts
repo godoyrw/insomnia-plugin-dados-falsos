@@ -53,6 +53,19 @@ function calculatePISDigit(base: string): number {
 }
 
 /**
+ * Gera PIS/PASEP válido, opcionalmente com o primeiro dígito definido.
+ *
+ * @param {number} [primeiroDigito] - Primeiro dígito (0-9); aleatório por padrão
+ * @returns {string} PIS/PASEP válido com 11 dígitos
+ * @example
+ * generateValidPis(1) // "12345678900"
+ */
+export function generateValidPis(primeiroDigito: number = randInt(0, 9)): string {
+  const base = primeiroDigito + Array.from({ length: 9 }, () => randInt(0, 9)).join('');
+  return base + calculatePISDigit(base);
+}
+
+/**
  * Gera um número de PIS/PASEP válido.
  * Se PIS_LIST estiver definida no contexto, seleciona um PIS da lista.
  *
@@ -60,7 +73,7 @@ function calculatePISDigit(base: string): number {
  * @returns {string} Número de PIS/PASEP válido com 11 dígitos.
  *
  * @example
- * genPIS()         // "12345678901"
+ * genPIS()         // "12345678900"
  * genPIS(context)  // usa PIS_LIST se disponível
  */
 export function genPIS(context?: InsomniaContext): string {
@@ -69,13 +82,7 @@ export function genPIS(context?: InsomniaContext): string {
     const values = parseNumbersByLength(list, 11);
     if (values.length > 0) return pickRandom(values);
   }
-  // Gera os 10 primeiros dígitos aleatoriamente
-  const base = Array.from(
-    { length: 10 },
-    () => randInt(0, 9)
-  ).join('');
-
-  return base + calculatePISDigit(base);
+  return generateValidPis();
 }
 
 /**
@@ -92,7 +99,7 @@ export function genPIS(context?: InsomniaContext): string {
  * @returns {boolean} Retorna true se o número for válido; caso contrário, false.
  *
  * @example
- * validarPis("12345678901")
+ * validarPis("12345678900")
  * // true
  */
 export function validarPis(pis: string): boolean {

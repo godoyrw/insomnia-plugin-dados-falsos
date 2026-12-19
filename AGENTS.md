@@ -15,7 +15,7 @@
 > **Não é fonte de verdade para:** processo, priorização, regras de Git.
 
 **VERSÃO:** v3.3.0
-**OBJETIVO:** Plugin Insomnia para gerar dados falsos realistas em português brasileiro com 121 template tags, cobrindo identidade, documentos, saúde, veicular, contato, endereço, empresa, RH, financeiro, e-commerce, geolocalização, educação, cartões e boletos bancários sintéticos.
+**OBJETIVO:** Plugin Insomnia para gerar dados falsos realistas em português brasileiro com 122 template tags, cobrindo identidade, documentos, saúde, veicular, contato, endereço, empresa, RH, financeiro, e-commerce, geolocalização, educação, privacidade, cartões e boletos bancários sintéticos.
 
 ---
 
@@ -24,7 +24,7 @@
 - **Linguagem**: TypeScript 5.0+
 - **Runtime**: Node.js 18+
 - **Build**: `npx tsc` (TypeScript Compiler)
-- **Testes**: 216 testes de geradores em `test/generators.test.ts`; 6 testes HTTP com `node:test` em `test/server/`
+- **Testes**: 220 testes de geradores em `test/generators.test.ts`; 7 testes HTTP com `node:test` em `test/server/`
 - **CI**: GitHub Actions executando `npm test` (`.github/workflows/test.yml`)
 - **Gerenciador**: npm 10+
 - **Dependências de produção**: zero
@@ -51,7 +51,7 @@
 │   │   ├── enums.ts                 # Planos, status, tipos de frete, emojis, etc.
 │   │   ├── countries.ts             # Países com código ISO, DDI, moeda
 │   │   ├── http.ts                  # Status HTTP e valores comuns de headers
-│   │   └── templateTags.ts          # Definição das 121 template tags
+│   │   └── templateTags.ts          # Definição das 122 template tags
 │   └── generators/
 │       ├── identity.ts              # Nomes, username, gênero, data de nascimento
 │       ├── numeroProcesso.ts        # Processo judicial CNJ e validarNumeroProcesso
@@ -71,6 +71,7 @@
 │       ├── address.ts               # CEP, logradouro, número, complemento, bairro,
 │       │                            #          cidade, estado, timezone
 │       ├── company.ts               # Empresa e RH: salario, cargaHoraria, tipoContrato, matriculaFuncional, dataAdmissao
+│       ├── consentimentoLgpd.ts     # Registro sintético de consentimento para testes
 │       ├── financial.ts             # Moeda, valor, plano, status pagamento, cupom
 │       ├── datetime.ts              # DateTime ISO
 │       ├── identifiers.ts           # UUID(+UUID_LIST), ULID, chave idempotência,
@@ -91,9 +92,11 @@
 │       ├── education.ts             # Instituição, curso e dados acadêmicos
 │       └── creditCard.ts            # Cartões sintéticos, testes negativos, validade e titular
 ├── test/
-│   ├── generators.test.ts           # Suite de 216 testes (100%)
+│   ├── generators.test.ts           # Suite de 220 testes (100%)
 │   ├── stress.test.ts               # Teste de stress dos geradores
+│   ├── sandbox.test.ts              # Compatibilidade com o sandbox de plugins do Insomnia
 │   ├── terminal.ts                  # Runner interativo/direto das template tags
+│   ├── check_consistency.js         # Valida consistência do pacote e documentação
 │   └── server/
 │       ├── server.ts                # Endpoint local POST /test-tags
 │       └── server.test.ts           # Testes HTTP do servidor local
@@ -102,7 +105,6 @@
 │   └── workflows/
 │       ├── test.yml                 # CI: roda testes em push/PR
 │       └── release.yml              # CD: publica no npm e cria release via tag
-├── check_consistency.js             # Valida consistência do pacote e documentação
 ├── AGENTS.md                        # Contexto para agentes de IA (lido automaticamente)
 ├── AUDIT_PROTOCOL.md                # Protocolo de auditoria e evolução (antigo ABOUT.md)
 ├── assets/
@@ -115,6 +117,7 @@
 ├── tsconfig.json
 ├── package.json
 ├── README.md
+├── CHANGELOG.md
 ├── CONTRIBUTING.md
 ├── DEVELOPMENT.md
 ├── TESTING.md
@@ -226,15 +229,17 @@ Tags que suportam valores fixos via variáveis de ambiente do Insomnia:
 
 As listas de documentos, contato, UUID e placa usam espaço como separador. As listas acadêmicas usam vírgula e/ou quebra de linha. Se a variável não existir, o gerador aleatório é usado.
 
+O Insomnia expõe as variáveis em `context.context.<VARIAVEL>`. `getEnvValue` lê esse formato primeiro e mantém `context.context.environment` e `context.env` por compatibilidade.
+
 ---
 
 ## 6. TESTES
 
 - **Execução**: `npm test` = `check:consistency` + compilação de `test/generators.test.ts`
-  para `dist/insomnia-plugin-dados-falsos/` + execução dos 216 testes de geradores
-  + `test:server` (6 testes HTTP via `tsx --test`).
+  para `dist/insomnia-plugin-dados-falsos/` + execução dos 220 testes de geradores
+  + `test:server` (7 testes HTTP) + `test:sandbox` (3 testes), ambos via `tsx --test`.
 - **CI**: `npm test` (consistência, compilação dos testes e execução no Node.js)
-- **Cobertura atual**: 216 testes, 100% de aprovação
+- **Cobertura atual**: 220 testes, 100% de aprovação
 - **Padrão**:
 
 ```typescript
@@ -265,9 +270,10 @@ test('minhaTag: deve ser válido em 1000 iterações', () => {
 | `npm install` | Instala devDependencies |
 | `npm run build` | Compila TypeScript para `dist/` |
 | `npm run dev` | Watch mode — recompila ao salvar |
-| `npm test` | Executa 216 testes dos geradores e 6 testes HTTP locais |
+| `npm test` | Executa 220 testes dos geradores, 7 testes HTTP locais e 3 do sandbox |
 | `npm run test:terminal` | Executa e valida tags manualmente no terminal |
 | `npm run test:server` | Executa os testes HTTP do endpoint local |
+| `npm run test:sandbox` | Verifica as tags com as restrições do sandbox de plugins do Insomnia |
 | `npm run test:server:serve` | Inicia o endpoint local em `127.0.0.1:3000` |
 | `npm run test:watch` | Recompila testes ao salvar |
 | `npm run test:stress` | 100 execuções consecutivas |
@@ -292,7 +298,10 @@ test('minhaTag: deve ser válido em 1000 iterações', () => {
 - **EAN-13**: dígito verificador GS1.
 - **Boletos bancários**: código de barras com 44 dígitos e DV geral módulo 11; linha digitável com 47 dígitos, três DVs módulo 10 e DV geral. Fator de vencimento reiniciado em 1000 em 22/02/2025. O campo livre é aleatório, portanto os valores são estruturais e não pagáveis.
 - **Placas**: formato antigo `AAA9999` e Mercosul `AAA9A99` — letras sem I, O, Q.
+- **Aleatoriedade**: usar sempre `randInt`/`pickRandom`. O sandbox de plugins do Insomnia não oferece `randomInt`, e seu `randomBytes` só permite `toString`; não importar `node:crypto` nos geradores.
 - **UUID**: padrão RFC 4122 v4.
+- **ULID**: 10 caracteres de timestamp (ms) + 16 aleatórios em Crockford Base32.
+- **Consentimento LGPD**: registro JSON fictício; não representa consentimento real nem garante conformidade.
 - **Senha**: mínimo 12 caracteres, maiúscula + minúscula + número + especial.
 - **IPv4**: apenas faixas de documentação RFC 5737 (não IPs privados ou públicos reais).
 - **Performance**: todos os geradores < 0,01 ms. Evitar loops pesados.
@@ -390,7 +399,7 @@ Toda alteração deve manter estes arquivos sincronizados:
 ## 11. CI/CD
 
 - **Push para `main`/`production` ou PR** → `test.yml`: `npm test`
-  - Falha se `Score   100%` não aparecer no output
+  - Falha se algum teste falhar (código de saída 1) ou se `Score   100%` não aparecer no output
 - **Tag `v*`** → `release.yml`: testes, build, publicação npm e criação da release GitHub em sequência
 
 ---
@@ -399,11 +408,11 @@ Toda alteração deve manter estes arquivos sincronizados:
 
 | Métrica | Valor |
 |---|---|
-| Template Tags | 121 |
-| Generators | 31 |
+| Template Tags | 122 |
+| Generators | 34 |
 | Validadores exportados | 17 |
 | Listas via Environment | 15 |
-| Testes | 216 de geradores + 6 HTTP do endpoint local |
+| Testes | 220 de geradores + 7 HTTP do endpoint local |
 | Taxa de aprovação | 100% |
 | Dependências de produção | 0 |
 | Performance média por gerador | < 0,01 ms |
@@ -414,7 +423,7 @@ Toda alteração deve manter estes arquivos sincronizados:
 > mesmo assim — ele valida consistência interna, não a versão de referência.
 > A versão de referência do produto é declarada em `AUDIT_PROTOCOL.md`.
 
-**Última atualização:** 2026-12-17
+**Última atualização:** 2026-12-18
 
 ---
 

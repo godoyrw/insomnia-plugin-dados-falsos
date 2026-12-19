@@ -7,7 +7,25 @@ e este projeto segue [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+### Added
+- Tag `consentimentoLgpd`, com registro sintético de consentimento em JSON (`4a77d2b`).
+- Servidor local de testes aceita campos `tag__variacao` para validar argumentos diferentes da mesma tag.
+
+### Fixed
+- Listas `*_LIST` agora são lidas no formato em que o Insomnia expõe o Environment (`context.context.<VARIAVEL>`).
+- `CNPJ_LIST` passa a aceitar CNPJs alfanuméricos; antes eram ignorados.
+- `ulid` gera timestamp nos 10 primeiros caracteres, conforme a especificação.
+- Exemplos de documentos com dígito verificador inválido no README e no JSDoc.
+- Suíte de geradores termina com código 1 quando há falha, aguarda testes assíncronos e não arredonda mais o score para 100%.
+- Compatibilidade com o sandbox de plugins do Insomnia (opção experimental): a aleatoriedade usa apenas `randomBytes`, e os boletos passam a usar `randInt`.
+- Teste intermitente de `codigoTelefonePais`, que rejeitava códigos válidos como `+44-1534`.
+- `numeroCNS` gera somente CNS definitivos válidos, iniciados por 1 ou 2; antes, cerca de metade era inválida.
+- `timezone` deixa de gerar `America/Belém` (corrigido para `America/Belem`) e `America/Rio_de_Janeiro`, inexistentes no padrão IANA.
+- Contadores e estrutura de pastas sincronizados na documentação.
+
 ### Changed
+- `check:consistency` deriva as contagens do código e aponta menções desatualizadas na documentação.
+- Pacote npm deixa de incluir testes compilados e `tsconfig.tsbuildinfo`.
 - Renomeado `ABOUT.md` para `AUDIT_PROTOCOL.md` (`f5193a9`), separando o protocolo de auditoria do contexto factual do produto (`AGENTS.md`).
 
 ## [3.3.0] - 2026-12-17

@@ -6,11 +6,11 @@ Documentação completa sobre os testes de qualidade do plugin Dados Falsos.
 
 O projeto inclui uma suite de testes de qualidade que valida todos os geradores de dados. Os testes garantem que os dados gerados seguem os padrões brasileiros e formatos esperados.
 
-A suite cobre as 122 template tags do plugin com 217 testes de geradores, além de 6 testes HTTP para o endpoint local de integração. Os testes dos geradores verificam formato, regras de negócio e cenários de stress.
+A suite cobre as 122 template tags do plugin com 220 testes de geradores, além de 7 testes HTTP para o endpoint local de integração. Os testes dos geradores verificam formato, regras de negócio e cenários de stress.
 
 | Categoria | Escopo |
 |-----------|--------|
-| Utilitários | Aleatoriedade e seleção de valores |
+| Utilitários | Aleatoriedade, seleção de valores e listas via Environment |
 | Identidade | Nomes, documentos, gênero e datas |
 | Privacidade e LGPD | Registro de consentimento sintético para testes |
 | Contato | Emails, telefones, celulares e WhatsApp |
@@ -42,10 +42,14 @@ npm test
 
 Este comando:
 
-1. Compila o arquivo de testes TypeScript
-2. Executa os testes
-3. Executa os testes HTTP do endpoint local
-4. Exibe os relatórios de resultados
+1. Valida a consistência entre código, documentação e pacote
+2. Compila o arquivo de testes TypeScript
+3. Executa os testes
+4. Executa os testes HTTP do endpoint local
+5. Executa os testes de compatibilidade com o sandbox do Insomnia
+6. Exibe os relatórios de resultados
+
+Se qualquer teste falhar, o comando termina com código de saída diferente de zero. Testes assíncronos são aguardados pelo runner.
 
 ### Modo Watch (Desenvolvimento)
 
@@ -78,13 +82,21 @@ Em um terminal:
 npm run test:server:serve
 ```
 
-No Insomnia, use o modo **Text/Raw** para o body e envie todas as tags para `POST http://127.0.0.1:3000/test-tags`, mantendo `Content-Type: application/json`. O editor em modo JSON pode sinalizar tags que retornam objetos como erro antes da interpolação. Uma resposta `200` indica que o payload passou nas verificações estruturais; `422` lista campos ausentes, inesperados ou inválidos. Em ambos os casos, `values` contém o body recebido. Para mudar a porta, defina `TEST_TAGS_PORT`.
+No Insomnia, use o modo **Text/Raw** para o body e envie todas as tags para `POST http://127.0.0.1:3000/test-tags`, mantendo `Content-Type: application/json`. O editor em modo JSON pode sinalizar tags que retornam objetos como erro antes da interpolação. Uma resposta `200` indica que o payload passou nas verificações estruturais; `422` lista campos ausentes, inesperados ou inválidos. Em ambos os casos, `values` contém o body recebido. Campos opcionais no formato `tag__variacao` (por exemplo, `cnpj__numerico`) testam argumentos diferentes da mesma tag. Para mudar a porta, defina `TEST_TAGS_PORT`.
 
 O servidor escuta apenas no loopback e limita o body a 64 KiB. Os testes automatizados do endpoint rodam com `npm run test:server` e também fazem parte de `npm test`.
 
+### Compatibilidade com o sandbox do Insomnia
+
+```bash
+npm run test:sandbox
+```
+
+A opção experimental "Sandbox all plugin code" do Insomnia executa plugins isolados, com um `crypto` reduzido: sem `randomInt` e com `randomBytes` limitado a `toString`. Os 3 testes de `test/sandbox.test.ts` simulam essas restrições e executam todas as tags. Eles não usam o motor do aplicativo.
+
 ## Estrutura dos Testes
 
-Os 217 testes dos geradores estão em `test/generators.test.ts`. Os 6 testes HTTP do servidor local estão em `test/server/server.test.ts`.
+Os 220 testes dos geradores estão em `test/generators.test.ts`. Os 7 testes HTTP do servidor local estão em `test/server/server.test.ts`.
 
 ### Categorias de Testes
 
@@ -118,20 +130,20 @@ Os 217 testes dos geradores estão em `test/generators.test.ts`. Os 6 testes HTT
 ──────────────────────────────────────────────────
   Resultados
 ──────────────────────────────────────────────────
-  Total   217 testes
-  Passou  217
+  Total   220 testes
+  Passou  220
   Score   100%
 ──────────────────────────────────────────────────
 ```
 
 ### Detalhes dos Testes por Categoria
 
-**Utilitários (2 testes)**
-- randInt (1), pickRandom (1)
+**Utilitários (3 testes)**
+- randInt (1), pickRandom (1), listas via Environment (1)
 
-**Identidade, educação e documentos (51 testes)**
+**Identidade, educação e documentos (52 testes)**
 - nomeCompleto (2), primeiroNome (2), sobrenome (1), nomeSocial (1), usuario (2), nomeUsuario (2)
-- cpf (3), cnpj (5), cnh (3), rg (3), numeroProcesso (3), passaporte (1), ctps (1), cin (1)
+- cpf (3), cnpj (6), cnh (3), rg (3), numeroProcesso (3), passaporte (1), ctps (1), cin (1)
 - dataNascimento (3), genero (1)
 - instituicaoEnsino (2), curso (2), nivelFormacao (1), statusAcademico (1), periodoAcademico (1), semestreAcademico (1), anoAcademico (1), registroAcademico (1)
 - pis (2), tituloEleitor (4)
@@ -156,8 +168,8 @@ Os 217 testes dos geradores estão em `test/generators.test.ts`. Os 6 testes HTT
 **Datas e Tempo (4 testes)**
 - datetimeIso (4)
 
-**Identificadores (12 testes)**
-- uuid (2), ulid (2), chaveIdempotencia (1), chaveApi (2), tokenJwt (2), senha (2), hashSha256 (1)
+**Identificadores (13 testes)**
+- uuid (2), ulid (3), chaveIdempotencia (1), chaveApi (2), tokenJwt (2), senha (2), hashSha256 (1)
 
 **Conteúdo (9 testes)**
 - corHex (2), booleano (1), titulo (2), descricao (1), textoLongo (2), emoji (1)

@@ -33,6 +33,7 @@ import { strict as assert } from 'node:assert';
 // ============================================================================
 
 import { DDD_CODES, STREET_TYPES, UF, TIMEZONES } from '../src/constants/locations';
+import { COUNTRIES } from '../src/constants/countries';
 import { EMAIL_DOMAINS } from '../src/constants/names';
 import { CORPORATE_DOMAINS } from '../src/constants/business';
 import { ACCOUNT_TYPES, BANKS } from '../src/constants/banking';
@@ -110,7 +111,7 @@ import { genBloodType } from '../src/generators/bloodType';
 import { genHealthPlan } from '../src/generators/healthPlan';
 import { genAllergy } from '../src/generators/allergy';
 import { genMedicalRecordNumber } from '../src/generators/medicalRecordNumber';
-import { genCNS } from '../src/generators/cns';
+import { genCNS, validarCns } from '../src/generators/cns';
 import { genProfessionalRegistration } from '../src/generators/professionalRegistration';
 
 // Veicular
@@ -178,6 +179,7 @@ import {
 import { templateTags } from '../src/constants/templateTags';
 import { validarUuid, validarData, validarEmail, validarSenha, validarEan13 } from '../src/utils';
 import { randInt, pickRandom } from '../src/utils';
+import { InsomniaContext } from '../src/types';
 
 // ============================================================================
 // FRAMEWORK DE TESTES
@@ -195,28 +197,48 @@ interface TestResult {
 /** Acumula os resultados de todos os testes executados nesta run. */
 const results: TestResult[] = [];
 
+/** Caso de teste registrado, síncrono ou assíncrono. */
+interface TestCase {
+  name: string;
+  fn: () => void | Promise<void>;
+}
+
+/** Testes registrados, executados em ordem por `runTests`. */
+const testCases: TestCase[] = [];
+
 /**
- * Executa um caso de teste, mede o tempo de execução e registra o
- * resultado (sucesso ou falha) em `results`, imprimindo o status no
- * console com formatação colorida (ANSI). As asserções dentro de `fn`
- * usam o módulo nativo `node:assert` — qualquer `AssertionError`
- * lançado é capturado e tratado como falha do teste.
+ * Registra um caso de teste para execução posterior por `runTests`.
  *
  * @param {string} name Nome descritivo do teste.
- * @param {() => void} fn Função contendo as asserções do teste.
+ * @param {() => void | Promise<void>} fn Função contendo as asserções do teste.
  */
-function test(name: string, fn: () => void): void {
-  const start = performance.now();
-  try {
-    fn();
-    const ms = (performance.now() - start).toFixed(1);
-    results.push({ name, passed: true });
-    console.log(`  \x1b[32m✓\x1b[0m ${name} \x1b[37m(${ms}ms)\x1b[0m`);
-  } catch (error) {
-    const ms = (performance.now() - start).toFixed(1);
-    results.push({ name, passed: false, error: String(error) });
-    console.log(`  \x1b[31m✗\x1b[0m \x1b[1m${name}\x1b[0m \x1b[37m(${ms}ms)\x1b[0m`);
-    console.log(`    \x1b[31m→ ${error}\x1b[0m`);
+function test(name: string, fn: () => void | Promise<void>): void {
+  testCases.push({ name, fn });
+}
+
+/**
+ * Executa os testes registrados em sequência, aguardando os assíncronos,
+ * mede o tempo de cada um e registra o resultado em `results`, imprimindo o
+ * status no console com formatação colorida (ANSI). Qualquer erro lançado ou
+ * Promise rejeitada é tratado como falha do teste.
+ *
+ * @returns {Promise<void>} Resolvida quando todos os testes terminarem.
+ */
+async function runTests(): Promise<void> {
+  for (let i = 0; i < testCases.length; i++) {
+    const { name, fn } = testCases[i];
+    const start = performance.now();
+    try {
+      await fn();
+      const ms = (performance.now() - start).toFixed(1);
+      results.push({ name, passed: true });
+      console.log(`  \x1b[32m✓\x1b[0m ${name} \x1b[37m(${ms}ms)\x1b[0m`);
+    } catch (error) {
+      const ms = (performance.now() - start).toFixed(1);
+      results.push({ name, passed: false, error: String(error) });
+      console.log(`  \x1b[31m✗\x1b[0m \x1b[1m${name}\x1b[0m \x1b[37m(${ms}ms)\x1b[0m`);
+      console.log(`    \x1b[31m→ ${error}\x1b[0m`);
+    }
   }
 }
 
@@ -233,6 +255,33 @@ test('randInt: deve respeitar limites inclusivos em 1000 iterações', () => {
 
 test('pickRandom: deve lançar erro para lista vazia', () => {
   assert.throws(() => pickRandom([]), RangeError);
+});
+
+test('Environment: todas as listas devem ser lidas no formato do Insomnia e nos formatos compatíveis', () => {
+  const casos: Array<[(context?: InsomniaContext) => string, string, string]> = [
+    [genCpf, 'CPF_LIST', '52998224725'],
+    [context => genCnpj(context), 'CNPJ_LIST', '12ABC34501DE35'],
+    [context => genEmail(undefined, context), 'EMAIL_LIST', 'qa1@suaempresa.invalid'],
+    [genUuid, 'UUID_LIST', '550e8400-e29b-41d4-a716-446655440000'],
+    [genPhone, 'PHONE_LIST', '(11)3333-4444'],
+    [genCellphone, 'CELULAR_LIST', '(11)91234-5678'],
+    [genWhatsapp, 'WHATSAPP_LIST', '+551191234-5678'],
+    [genPIS, 'PIS_LIST', '12345678900'],
+    [genCNS, 'CNS_LIST', '123456789000005'],
+    [genPlaca, 'PLACA_LIST', 'BRA1A23'],
+    [genEducationInstitution, 'EDUCATION_INSTITUTION_LIST', 'Instituição Teste'],
+    [genEducationCourse, 'EDUCATION_COURSE_LIST', 'Curso Teste'],
+    [genEducationLevel, 'EDUCATION_LEVEL_LIST', 'Nível Teste'],
+    [genEducationStatus, 'EDUCATION_STATUS_LIST', 'Status Teste'],
+    [genEducationPeriod, 'EDUCATION_PERIOD_LIST', 'Período Teste']
+  ];
+
+  for (const [gerar, variavel, valor] of casos) {
+    const env = { [variavel]: valor };
+    for (const context of [{ context: env }, { context: { environment: env } }, { env }]) {
+      assert.equal(gerar(context), valor, `${variavel} ignorada em ${JSON.stringify(context)}`);
+    }
+  }
 });
 
 // ============================================================================
@@ -333,6 +382,18 @@ test('cnpj: numérico deve conter apenas dígitos', () => {
 test('cnpj: numérico deve ter dígito verificador válido', () => {
   const v = genCnpj(false);
   assert(validarCnpj(v), `CNPJ numérico com DV inválido: "${v}"`);
+});
+
+test('cnpj: CNPJ_LIST deve aceitar valores numéricos e alfanuméricos', () => {
+  const alfanumerico = '12ABC34501DE35';
+  const numerico = '12345678000195';
+  assert.equal(genCnpj({ env: { CNPJ_LIST: alfanumerico } }), alfanumerico);
+  assert.equal(genCnpj({ env: { CNPJ_LIST: numerico } }), numerico);
+
+  const gerados = new Set(
+    Array.from({ length: 200 }, () => genCnpj({ env: { CNPJ_LIST: `${numerico} ${alfanumerico}` } }))
+  );
+  assert.deepEqual(Array.from(gerados).sort(), [numerico, alfanumerico].sort());
 });
 
 test('cnpj: template tag deve expor os formatos alfanumérico e numérico', () => {
@@ -711,6 +772,9 @@ test('estado: deve ser uma UF brasileira válida', () => {
 test('timezone: deve ser uma timezone IANA válida', () => {
   const v = genTimezone();
   assert(TIMEZONES.includes(v), `Timezone inválida: "${v}"`);
+  TIMEZONES.forEach(timeZone => {
+    assert.doesNotThrow(() => new Intl.DateTimeFormat('pt-BR', { timeZone }), `Timezone inexistente: "${timeZone}"`);
+  });
 });
 
 // ============================================================================
@@ -906,6 +970,15 @@ test('ulid: deve ter 26 caracteres', () => {
 test('ulid: deve conter apenas caracteres Crockford Base32', () => {
   const v = genUlid();
   assert(/^[0123456789ABCDEFGHJKMNPQRSTVWXYZ]{26}$/.test(v), `ULID com chars inválidos: "${v}"`);
+});
+
+test('ulid: deve codificar o timestamp atual nos 10 primeiros caracteres', () => {
+  const chars = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+  const antes = Date.now();
+  const v = genUlid();
+  const depois = Date.now();
+  const timestamp = v.slice(0, 10).split('').reduce((total, c) => total * 32 + chars.indexOf(c), 0);
+  assert(timestamp >= antes && timestamp <= depois, `Timestamp inválido no ULID: "${v}"`);
 });
 
 test('chaveIdempotencia: deve ser UUID v4 válido', () => {
@@ -1157,10 +1230,10 @@ test('codigoTelefonePais: deve ter apenas dígitos após +', () => {
   assert(/^\+\d+(-\d+)?$/.test(v), `Código de telefone inválido: "${v}"`);
 });
 
-test('codigoTelefonePais: deve ter entre 1 e 4 dígitos após +', () => {
-  const v = genCountryPhoneCode();
-  const digits = v.replace(/\D/g, '');
-  assert(digits.length >= 1 && digits.length <= 4, `Código com dígitos inválidos: "${v}"`);
+test('codigoTelefonePais: todos os países devem ter DDI de 1 a 3 dígitos e código de área opcional', () => {
+  COUNTRIES.forEach(({ name, phoneCode }) => {
+    assert(/^\+\d{1,3}(-\d{3,4})?$/.test(phoneCode), `Código inválido para ${name}: "${phoneCode}"`);
+  });
 });
 
 test('moedaPais: deve ser sigla ISO 4217 (3 letras maiúsculas)', () => {
@@ -1208,9 +1281,14 @@ test('numeroProntuario: deve ter formato com prefixo e números', () => {
   assert(/^[A-Z]+[A-Z ]* [0-9]+$/.test(v), `Formato inválido: "${v}"`);
 });
 
-test('numeroCNS: deve ter exatamente 15 dígitos', () => {
-  const v = genCNS();
-  assert(/^\d{15}$/.test(v), `CNS deve ter 15 dígitos: "${v}"`);
+test('numeroCNS: deve ser CNS definitivo válido em 1000 iterações', () => {
+  for (let i = 0; i < 1000; i++) {
+    const v = genCNS();
+    assert(/^[12]\d{14}$/.test(v), `CNS deve ter 15 dígitos e começar com 1 ou 2: "${v}"`);
+    assert(validarCns(v), `CNS inválido na iteração ${i}: "${v}"`);
+    const soma = v.split('').reduce((total, digito, indice) => total + Number(digito) * (15 - indice), 0);
+    assert(soma % 11 === 0, `Soma ponderada do CNS inválida: "${v}"`);
+  }
 });
 
 test('convenio: deve ser uma string não vazia', () => {
@@ -1684,31 +1762,39 @@ test('genHttpIdempotencyKey: deve gerar UUID v4 válido', () => {
 /**
  * Consolida os resultados de todos os testes executados e imprime um
  * resumo formatado no console, incluindo a lista de falhas (se houver).
- * O CI verifica a presença de "Score 100%" nesse output para decidir
- * se o build passa ou falha.
+ * Havendo falha, o processo termina com código 1. O CI também verifica a
+ * presença de "Score 100%" nesse output.
  */
+function printReport(): void {
+  const passed = results.filter(r => r.passed).length;
+  const failed = results.filter(r => !r.passed).length;
+  const total = results.length;
+  // Arredonda para baixo: 100% só aparece quando nenhum teste falha.
+  const pct = Math.floor((passed / total) * 100);
 
-const passed = results.filter(r => r.passed).length;
-const failed = results.filter(r => !r.passed).length;
-const total = results.length;
-const pct = ((passed / total) * 100).toFixed(0);
+  console.log('\n\x1b[37m' + '─'.repeat(50) + '\x1b[0m');
+  console.log('\x1b[1;37m  Resultados\x1b[0m');
+  console.log('\x1b[37m' + '─'.repeat(50) + '\x1b[0m');
+  console.log(`  \x1b[37mTotal   ${total} testes\x1b[0m`);
+  console.log(`  \x1b[32mPassou  ${passed}\x1b[0m`);
+  if (failed > 0) console.log(`  \x1b[31mFalhou  ${failed}\x1b[0m`);
+  console.log(`  \x1b[1;${failed === 0 ? '32' : '31'}mScore   ${pct}%\x1b[0m`);
+  console.log('\x1b[37m' + '─'.repeat(50) + '\x1b[0m\n');
 
-console.log('\n\x1b[37m' + '─'.repeat(50) + '\x1b[0m');
-console.log('\x1b[1;37m  Resultados\x1b[0m');
-console.log('\x1b[37m' + '─'.repeat(50) + '\x1b[0m');
-console.log(`  \x1b[37mTotal   ${total} testes\x1b[0m`);
-console.log(`  \x1b[32mPassou  ${passed}\x1b[0m`);
-if (failed > 0) console.log(`  \x1b[31mFalhou  ${failed}\x1b[0m`);
-console.log(`  \x1b[1;${failed === 0 ? '32' : '31'}mScore   ${pct}%\x1b[0m`);
-console.log('\x1b[37m' + '─'.repeat(50) + '\x1b[0m\n');
-
-if (failed > 0) {
-  console.log('\x1b[31m  Falhas:\x1b[0m');
-  results
-    .filter(r => !r.passed)
-    .forEach(r => {
-      console.log(`  \x1b[31m✗ ${r.name}\x1b[0m`);
-      console.log(`    \x1b[37m→ ${r.error}\x1b[0m`);
-    });
-  console.log();
+  if (failed > 0) {
+    process.exitCode = 1;
+    console.log('\x1b[31m  Falhas:\x1b[0m');
+    results
+      .filter(r => !r.passed)
+      .forEach(r => {
+        console.log(`  \x1b[31m✗ ${r.name}\x1b[0m`);
+        console.log(`    \x1b[37m→ ${r.error}\x1b[0m`);
+      });
+    console.log();
+  }
 }
+
+runTests().then(printReport).catch((error: unknown) => {
+  console.error('Falha ao executar a suíte:', error);
+  process.exitCode = 1;
+});
