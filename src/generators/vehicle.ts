@@ -18,8 +18,7 @@
  * @module generators/vehicle
  */
 
-import { randInt, getEnvValue, pickRandom } from '../utils';
-import { InsomniaContext } from '../types';
+import { randInt } from '../utils';
 
 /** Letras válidas para placas (exclui I, O e Q para evitar confusão visual) */
 const LETRAS = 'ABCDEFGHJKLMNPRSTUVWXYZ';
@@ -82,21 +81,13 @@ export function genPlacaMercosul(): string {
 
 /**
  * Gera placa veicular brasileira aleatória.
- * Se PLACA_LIST estiver definida no contexto, seleciona uma placa da lista.
  * Sorteia entre o formato antigo (AAA9999) e o Mercosul (AAA9A99).
  *
- * @param {InsomniaContext} [context] - Contexto do Insomnia
  * @returns {string} Placa veicular aleatória.
  * @example
  * genPlaca()         // "ABC1234" ou "ABC1D23"
- * genPlaca(context)  // usa PLACA_LIST se disponível
  */
-export function genPlaca(context?: InsomniaContext): string {
-  const list = getEnvValue(context, 'PLACA_LIST');
-  if (list && list.trim()) {
-    const values = list.trim().split(/\s+/).filter(Boolean);
-    if (values.length > 0) return pickRandom(values);
-  }
+export function genPlaca(): string {
   return randInt(0, 1) === 1 ? genPlacaAntiga() : genPlacaMercosul();
 }
 

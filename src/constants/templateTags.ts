@@ -13,7 +13,8 @@
  * @description Catálogo de tags públicas do plugin.
  */
 
-import { TemplateTag, InsomniaContext } from '../types';
+import { TemplateTag, TemplateTagArg } from '../types';
+import { genLista, MAX_LISTA } from '../utils';
 
 // Importa geradores de identidade (nomes e dados demográficos)
 import {
@@ -224,6 +225,14 @@ import {
   genValidadeCartao,
   genCartaoCompleto
 } from '../generators/creditCard';
+
+/** Argumento das tags que geram listas; deve ser sempre o último da tag. */
+const ARG_QUANTIDADE: TemplateTagArg = {
+  displayName: `Quantidade (1 a ${MAX_LISTA})`,
+  type: 'string',
+  defaultValue: '1'
+};
+
 /**
  * Array de template tags exportado para o Insomnia
  * Contém todas as 122 tags organizadas por categoria
@@ -240,22 +249,22 @@ export const templateTags: TemplateTag[] = [
     name: 'nomeCompleto',
     displayName: 'dados-falsos → nomeCompleto',
     description: 'Nome completo',
-    args: [],
-    run: async () => genFullName()
+    args: [ARG_QUANTIDADE],
+    run: async (_context, quantidade) => genLista(genFullName, quantidade)
   },
   {
     name: 'primeiroNome',
     displayName: 'dados-falsos → primeiroNome',
     description: 'Primeiro nome',
-    args: [],
-    run: async () => genFirstName()
+    args: [ARG_QUANTIDADE],
+    run: async (_context, quantidade) => genLista(genFirstName, quantidade)
   },
   {
     name: 'sobrenome',
     displayName: 'dados-falsos → sobrenome',
     description: 'Sobrenome',
-    args: [],
-    run: async () => genLastName()
+    args: [ARG_QUANTIDADE],
+    run: async (_context, quantidade) => genLista(genLastName, quantidade)
   },
   {
     name: 'nomeSocial',
@@ -282,8 +291,8 @@ export const templateTags: TemplateTag[] = [
     name: 'cpf',
     displayName: 'dados-falsos → cpf',
     description: 'CPF válido',
-    args: [],
-    run: async (context?: InsomniaContext) => genCpf(context)
+    args: [ARG_QUANTIDADE],
+    run: async (_context, quantidade) => genLista(genCpf, quantidade)
   },
   {
     name: 'cnpj',
@@ -298,9 +307,10 @@ export const templateTags: TemplateTag[] = [
           { displayName: 'Numérico tradicional', value: 'numerico' }
         ],
         defaultValue: 'alfanumerico'
-      }
+      },
+      ARG_QUANTIDADE
     ],
-    run: async (context, formato) => genCnpj(context, formato !== 'numerico')
+    run: async (_context, formato, quantidade) => genLista(() => genCnpj(formato !== 'numerico'), quantidade)
   },
   {
     name: 'cnh',
@@ -335,14 +345,14 @@ export const templateTags: TemplateTag[] = [
     displayName: 'dados-falsos → ctps',
     description: 'Identificador sintético da CTPS Digital (CPF)',
     args: [],
-    run: async (context?: InsomniaContext) => genCtps(context)
+    run: async () => genCtps()
   },
   {
     name: 'cin',
     displayName: 'dados-falsos → cin',
     description: 'Número sintético da Carteira de Identidade Nacional (CPF)',
     args: [],
-    run: async (context?: InsomniaContext) => genCin(context)
+    run: async () => genCin()
   },
   {
     name: 'dataNascimento',
@@ -382,35 +392,35 @@ export const templateTags: TemplateTag[] = [
     displayName: 'dados-falsos → instituicaoEnsino',
     description: 'Instituição de ensino',
     args: [],
-    run: async (context?: InsomniaContext) => genEducationInstitution(context)
+    run: async () => genEducationInstitution()
   },
   {
     name: 'curso',
     displayName: 'dados-falsos → curso',
     description: 'Curso acadêmico',
     args: [],
-    run: async (context?: InsomniaContext) => genEducationCourse(context)
+    run: async () => genEducationCourse()
   },
   {
     name: 'nivelFormacao',
     displayName: 'dados-falsos → nivelFormacao',
     description: 'Nível de formação acadêmica',
     args: [],
-    run: async (context?: InsomniaContext) => genEducationLevel(context)
+    run: async () => genEducationLevel()
   },
   {
     name: 'statusAcademico',
     displayName: 'dados-falsos → statusAcademico',
     description: 'Status acadêmico',
     args: [],
-    run: async (context?: InsomniaContext) => genEducationStatus(context)
+    run: async () => genEducationStatus()
   },
   {
     name: 'periodoAcademico',
     displayName: 'dados-falsos → periodoAcademico',
     description: 'Período de estudo',
     args: [],
-    run: async (context?: InsomniaContext) => genEducationPeriod(context)
+    run: async () => genEducationPeriod()
   },
   {
     name: 'semestreAcademico',
@@ -431,7 +441,7 @@ export const templateTags: TemplateTag[] = [
     displayName: 'dados-falsos → registroAcademico',
     description: 'Registro acadêmico completo',
     args: [],
-    run: async (context?: InsomniaContext) => JSON.stringify(genEducation(context))
+    run: async () => JSON.stringify(genEducation())
   },
   {
     name: 'tituloEleitor',
@@ -463,8 +473,11 @@ export const templateTags: TemplateTag[] = [
     name: 'email',
     displayName: 'dados-falsos → email',
     description: 'Email aleatório',
-    args: [{ displayName: 'Domínio', type: 'string', defaultValue: '' }],
-    run: async (context, domain) => genEmail(typeof domain === 'string' ? domain : undefined, context)
+    args: [{ displayName: 'Domínio', type: 'string', defaultValue: '' }, ARG_QUANTIDADE],
+    run: async (_context, domain, quantidade) => genLista(
+      () => genEmail(typeof domain === 'string' ? domain : undefined),
+      quantidade
+    )
   },
   {
     name: 'emailExemplo',
@@ -477,22 +490,22 @@ export const templateTags: TemplateTag[] = [
     name: 'telefone',
     displayName: 'dados-falsos → telefone',
     description: 'Telefone fixo',
-    args: [],
-    run: async (context?: InsomniaContext) => genPhone(context)
+    args: [ARG_QUANTIDADE],
+    run: async (_context, quantidade) => genLista(genPhone, quantidade)
   },
   {
     name: 'celular',
     displayName: 'dados-falsos → celular',
     description: 'Celular',
-    args: [],
-    run: async (context?: InsomniaContext) => genCellphone(context)
+    args: [ARG_QUANTIDADE],
+    run: async (_context, quantidade) => genLista(genCellphone, quantidade)
   },
   {
     name: 'whatsapp',
     displayName: 'dados-falsos → whatsapp',
     description: 'WhatsApp',
-    args: [],
-    run: async (context?: InsomniaContext) => genWhatsapp(context)
+    args: [ARG_QUANTIDADE],
+    run: async (_context, quantidade) => genLista(genWhatsapp, quantidade)
   },
 
   // ========================================================================
@@ -720,8 +733,13 @@ export const templateTags: TemplateTag[] = [
     name: 'uuid',
     displayName: 'dados-falsos → uuid',
     description: 'Identificador único (UUID v4)',
-    args: [],
-    run: async (context?: InsomniaContext) => genUuid(context)
+    // O Insomnia tem uma tag nativa `uuid`. Sem prioridade menor que a dela, o editor
+    // usa a definição nativa e marca `{% uuid %}` como erro.
+    priority: -1,
+    args: [ARG_QUANTIDADE],
+    // 'v4' e 'v1' são os argumentos que o Insomnia insere pela tag nativa.
+    run: async (_context, quantidade) =>
+      genLista(genUuid, quantidade === 'v4' || quantidade === 'v1' ? 1 : quantidade)
   },
   {
     name: 'ulid',
@@ -735,7 +753,7 @@ export const templateTags: TemplateTag[] = [
     displayName: 'dados-falsos → chaveIdempotencia',
     description: 'Chave de Idempotência',
     args: [],
-    run: async (context?: InsomniaContext) => genIdempotencyKey(context)
+    run: async () => genIdempotencyKey()
   },
   {
     name: 'chaveApi',
@@ -830,14 +848,14 @@ export const templateTags: TemplateTag[] = [
     displayName: 'dados-falsos → correlationId',
     description: 'ID de correlação UUID v4',
     args: [],
-    run: async (context?: InsomniaContext) => genCorrelationId(context)
+    run: async () => genCorrelationId()
   },
   {
     name: 'idempotencyKey',
     displayName: 'dados-falsos → idempotencyKey',
     description: 'Chave de idempotência UUID v4',
     args: [],
-    run: async (context?: InsomniaContext) => genHttpIdempotencyKey(context)
+    run: async () => genHttpIdempotencyKey()
   },
 
   // ========================================================================
@@ -1051,15 +1069,15 @@ export const templateTags: TemplateTag[] = [
     name: 'numeroCNS',
     displayName: 'dados-falsos → numeroCNS',
     description: 'Número do Cartão Nacional de Saúde (CNS)',
-    args: [],
-    run: async (context?: InsomniaContext) => genCNS(context)
+    args: [ARG_QUANTIDADE],
+    run: async (_context, quantidade) => genLista(genCNS, quantidade)
   },
   {
     name: 'pis',
     displayName: 'dados-falsos → pis',
     description: 'Número do PIS/PASEP válido (11 dígitos com DV)',
-    args: [],
-    run: async (context?: InsomniaContext) => genPIS(context)
+    args: [ARG_QUANTIDADE],
+    run: async (_context, quantidade) => genLista(genPIS, quantidade)
   },
   {
     name: 'convenio',
@@ -1108,8 +1126,8 @@ export const templateTags: TemplateTag[] = [
     name: 'placa',
     displayName: 'dados-falsos → placa',
     description: 'Placa veicular brasileira (antiga ou Mercosul, aleatório)',
-    args: [],
-    run: async (context?: InsomniaContext) => genPlaca(context)
+    args: [ARG_QUANTIDADE],
+    run: async (_context, quantidade) => genLista(genPlaca, quantidade)
   },
   {
     name: 'placaAntiga',
@@ -1173,21 +1191,21 @@ export const templateTags: TemplateTag[] = [
     displayName: 'dados-falsos → chavePixCpf',
     description: 'Chave Pix CPF válida (11 dígitos)',
     args: [],
-    run: async (context) => genChavePixCpf(context)
+    run: async () => genChavePixCpf()
   },
   {
     name: 'chavePixEmail',
     displayName: 'dados-falsos → chavePixEmail',
     description: 'Chave Pix de e-mail válida',
     args: [],
-    run: async (context) => genChavePixEmail(context)
+    run: async () => genChavePixEmail()
   },
   {
     name: 'chavePixTelefone',
     displayName: 'dados-falsos → chavePixTelefone',
     description: 'Chave Pix de telefone no formato internacional +55',
     args: [],
-    run: async (context) => genChavePixTelefone(context)
+    run: async () => genChavePixTelefone()
   },
   {
     name: 'linhaDigitavel',

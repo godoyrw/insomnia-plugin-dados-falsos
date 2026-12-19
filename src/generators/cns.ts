@@ -1,6 +1,5 @@
 import { generateValidPis, validarPis } from './pis';
-import { pickRandom, getEnvValue, parseNumbersByLength, randInt } from '../utils';
-import { InsomniaContext } from '../types';
+import { randInt } from '../utils';
 
 /**
  * Gerador de CNS (Cartão Nacional de Saúde)
@@ -91,21 +90,13 @@ function buildFromPIS(pis: string): string {
 
 /**
  * Gera um número de CNS Definitivo válido.
- * Se CNS_LIST estiver definida no contexto, seleciona um CNS da lista.
  *
- * @param {InsomniaContext} [context] - Contexto do Insomnia
  * @returns {string} Número de CNS válido com 15 dígitos.
  *
  * @example
  * genCNS()         // "123456789000005"
- * genCNS(context)  // usa CNS_LIST se disponível
  */
-export function genCNS(context?: InsomniaContext): string {
-  const list = getEnvValue(context, 'CNS_LIST');
-  if (list && list.trim()) {
-    const values = parseNumbersByLength(list, 15);
-    if (values.length > 0) return pickRandom(values);
-  }
+export function genCNS(): string {
   // CNS definitivo sempre começa com 1 ou 2.
   return buildFromPIS(generateValidPis(randInt(1, 2)));
 }

@@ -7,8 +7,8 @@
  * @module utils
  */
 
-import { InsomniaContext } from './types';
 import { randomBytes } from 'node:crypto';
+import { TemplateTagArgValue } from './types';
 
 /** Quantidade de valores distintos em 32 bits (4 bytes) e em 48 bits (6 bytes). */
 const RANGE_32_BITS = 2 ** 32;
@@ -39,26 +39,6 @@ function randomUint(byteLength: number): number {
     value = value * 256 + randomPool.charCodeAt(randomPoolOffset++);
   }
   return value;
-}
-
-/**
- * Extrai valor de variável de ambiente do contexto Insomnia
- * Tenta múltiplas fontes para compatibilidade com diferentes versões:
- * `context.context[name]` (formato do Insomnia), `context.context.environment[name]`
- * e `context.env[name]`. Números são convertidos para string; outros tipos são ignorados.
- *
- * @param {InsomniaContext} [context] - Contexto do Insomnia
- * @param {string} name - Nome da variável de ambiente
- * @returns {string} Valor da variável ou string vazia se não encontrada
- * @example
- * getEnvValue(context, 'CPF_LIST') // "52998224725 98765432100"
- */
-export function getEnvValue(context: InsomniaContext | undefined, name: string): string {
-  const value: unknown = context?.context?.[name]
-    ?? context?.context?.environment?.[name]
-    ?? context?.env?.[name];
-  if (typeof value === 'number') return String(value);
-  return typeof value === 'string' ? value : '';
 }
 
 /**
@@ -102,23 +82,6 @@ export function pickRandom<T>(arr: readonly T[]): T {
     throw new RangeError('pickRandom exige uma lista não vazia');
   }
   return arr[randInt(0, arr.length - 1)];
-}
-
-/**
- * Extrai números de comprimento específico de string
- * Usa regex global para encontrar todas as ocorrências
- *
- * @param {string} input - String de entrada
- * @param {number} len - Comprimento dos números a extrair
- * @returns {string[]} Array de números encontrados
- * @example
- * parseNumbersByLength('12345678901 98765432100', 11) // ['12345678901', '98765432100']
- */
-export function parseNumbersByLength(input: string, len: number): string[] {
-  if (!input) return [];
-  const re = new RegExp(`\\d{${len}}`, 'g');
-  const matches = String(input).match(re);
-  return matches ? matches : [];
 }
 
 /**
@@ -226,57 +189,37 @@ export function validarEan13(ean: string): boolean {
   return dv === parseInt(ean[12]);
 }
 
+/** Maior quantidade de valores que uma tag pode devolver de uma vez. */
+export const MAX_LISTA = 100;
+
 /**
- * Converte uma lista textual em um array de valores.
+ * Gera um valor ou uma lista de valores em JSON, conforme a quantidade.
  *
- * Aceita listas separadas por:
+ * Com quantidade 1 (ou vazia), devolve o próprio valor. A partir de 2, devolve
+ * um array JSON, que deve ser usado sem aspas no body. Só há repetições quando
+ * o gerador não oferece valores distintos suficientes.
  *
- *   • Vírgula (,)
- *   • Quebra de linha (\n)
- *
- * Cada item é normalizado através da remoção de espaços em branco
- * no início e no fim da string. Valores vazios são descartados.
- *
- * Exemplos:
- *
- * Entrada:
- *
- * "João,Maria,Carlos"
- *
- * Resultado:
- *
- * ["João", "Maria", "Carlos"]
- *
- * Entrada:
- *
- * "João
- * Maria
- * Carlos"
- *
- * Resultado:
- *
- * ["João", "Maria", "Carlos"]
- *
- * Entrada:
- *
- * "João, Maria,
- * Carlos"
- *
- * Resultado:
- *
- * ["João", "Maria", "Carlos"]
- *
- * @param {string} input
- * Lista contendo valores separados por vírgulas e/ou quebras de linha.
- *
- * @returns {string[]}
- * Array contendo apenas valores válidos, já normalizados.
+ * @param {() => string} gerar - Gerador chamado para cada item
+ * @param {TemplateTagArgValue} [quantidade] - Inteiro de 1 a 100 (padrão: 1)
+ * @returns {string} Valor único ou array JSON
+ * @throws {RangeError} Se a quantidade não for um inteiro de 1 a 100
  * @example
- * parseList('Ana, Bruno\nCarla') // ['Ana', 'Bruno', 'Carla']
+ * genLista(genCpf)      // '52998224725'
+ * genLista(genCpf, '2') // '["52998224725","11144477735"]'
  */
-export function parseList(input: string): string[] {
-  return input
-    .split(/[,\n]/)
-    .map(value => value.trim())
-    .filter(Boolean);
+export function genLista(gerar: () => string, quantidade?: TemplateTagArgValue): string {
+  const texto = String(quantidade ?? '').trim();
+  const total = texto === '' ? 1 : Number(texto);
+  if (!/^\d*$/.test(texto) || total < 1 || total > MAX_LISTA) {
+    throw new RangeError(`Quantidade deve ser um número inteiro de 1 a ${MAX_LISTA}; recebido: "${texto}"`);
+  }
+  if (total === 1) return gerar();
+
+  const distintos = new Set<string>();
+  for (let tentativa = 0; distintos.size < total && tentativa < total * 10; tentativa++) {
+    distintos.add(gerar());
+  }
+  const valores = Array.from(distintos);
+  while (valores.length < total) valores.push(gerar());
+  return JSON.stringify(valores);
 }

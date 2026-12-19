@@ -178,8 +178,7 @@ import {
 
 import { templateTags } from '../src/constants/templateTags';
 import { validarUuid, validarData, validarEmail, validarSenha, validarEan13 } from '../src/utils';
-import { randInt, pickRandom } from '../src/utils';
-import { InsomniaContext } from '../src/types';
+import { randInt, pickRandom, genLista, MAX_LISTA } from '../src/utils';
 
 // ============================================================================
 // FRAMEWORK DE TESTES
@@ -257,31 +256,84 @@ test('pickRandom: deve lançar erro para lista vazia', () => {
   assert.throws(() => pickRandom([]), RangeError);
 });
 
-test('Environment: todas as listas devem ser lidas no formato do Insomnia e nos formatos compatíveis', () => {
-  const casos: Array<[(context?: InsomniaContext) => string, string, string]> = [
-    [genCpf, 'CPF_LIST', '52998224725'],
-    [context => genCnpj(context), 'CNPJ_LIST', '12ABC34501DE35'],
-    [context => genEmail(undefined, context), 'EMAIL_LIST', 'qa1@suaempresa.invalid'],
-    [genUuid, 'UUID_LIST', '550e8400-e29b-41d4-a716-446655440000'],
-    [genPhone, 'PHONE_LIST', '(11)3333-4444'],
-    [genCellphone, 'CELULAR_LIST', '(11)91234-5678'],
-    [genWhatsapp, 'WHATSAPP_LIST', '+551191234-5678'],
-    [genPIS, 'PIS_LIST', '12345678900'],
-    [genCNS, 'CNS_LIST', '123456789000005'],
-    [genPlaca, 'PLACA_LIST', 'BRA1A23'],
-    [genEducationInstitution, 'EDUCATION_INSTITUTION_LIST', 'Instituição Teste'],
-    [genEducationCourse, 'EDUCATION_COURSE_LIST', 'Curso Teste'],
-    [genEducationLevel, 'EDUCATION_LEVEL_LIST', 'Nível Teste'],
-    [genEducationStatus, 'EDUCATION_STATUS_LIST', 'Status Teste'],
-    [genEducationPeriod, 'EDUCATION_PERIOD_LIST', 'Período Teste']
-  ];
+// ============================================================================
+// LISTAS GERADAS
+// ============================================================================
 
-  for (const [gerar, variavel, valor] of casos) {
-    const env = { [variavel]: valor };
-    for (const context of [{ context: env }, { context: { environment: env } }, { env }]) {
-      assert.equal(gerar(context), valor, `${variavel} ignorada em ${JSON.stringify(context)}`);
-    }
+/** Tags com o argumento Quantidade e a regra que cada item deve cumprir. */
+const TAGS_COM_LISTA: Record<string, (valor: string) => boolean> = {
+  nomeCompleto: v => v.split(' ').length >= 2,
+  primeiroNome: v => v.length >= 2,
+  sobrenome: v => v.length >= 2,
+  cpf: validarCpf,
+  cnpj: validarCnpj,
+  email: validarEmail,
+  telefone: v => /^\(\d{2}\) \d{4}-\d{4}$/.test(v),
+  celular: v => /^\(\d{2}\) 9\d{4}-\d{4}$/.test(v),
+  whatsapp: v => /^\+55 \d{2} 9\d{4}-\d{4}$/.test(v),
+  uuid: validarUuid,
+  numeroCNS: validarCns,
+  pis: validarPis,
+  placa: validarPlaca
+};
+
+async function executarTag(nome: string, ...args: string[]): Promise<string> {
+  const tag = templateTags.find(item => item.name === nome);
+  assert.ok(tag, `Tag ${nome} ausente`);
+  return String(await tag.run({}, ...args));
+}
+
+test('genLista: quantidade 1, vazia ou ausente deve devolver o valor puro', () => {
+  for (const quantidade of [undefined, null, '', ' ', 1, '1', ' 1 ']) {
+    assert.equal(genLista(() => 'a', quantidade), 'a');
   }
+});
+
+test('genLista: deve devolver array JSON do tamanho pedido e sem repetidos', () => {
+  for (const quantidade of [2, '3', MAX_LISTA]) {
+    const valores = JSON.parse(genLista(genCpf, quantidade)) as string[];
+    assert.equal(valores.length, Number(quantidade));
+    assert.equal(new Set(valores).size, valores.length, 'Lista com repetidos');
+  }
+});
+
+test('genLista: deve completar com repetidos quando faltam valores distintos', () => {
+  assert.deepEqual(JSON.parse(genLista(() => 'a', 3)), ['a', 'a', 'a']);
+});
+
+test('genLista: deve rejeitar quantidade inválida', () => {
+  for (const quantidade of [0, -1, 1.5, MAX_LISTA + 1, 'abc', '1e1', '0x10', true]) {
+    assert.throws(() => genLista(genCpf, quantidade), RangeError, `Aceitou "${quantidade}"`);
+  }
+});
+
+test('listas: somente as tags previstas devem ter Quantidade, sempre como último argumento', () => {
+  const comQuantidade = templateTags.filter(tag => tag.args.some(arg => arg.displayName.startsWith('Quantidade')));
+  assert.deepEqual(comQuantidade.map(tag => tag.name).sort(), Object.keys(TAGS_COM_LISTA).sort());
+  for (const tag of comQuantidade) {
+    const ultimo = tag.args[tag.args.length - 1];
+    assert(ultimo.displayName.startsWith('Quantidade'), `Quantidade não é o último argumento de ${tag.name}`);
+    assert.equal(ultimo.defaultValue, '1');
+  }
+});
+
+test('listas: cada tag deve gerar valor puro por padrão e itens válidos em lista', async () => {
+  for (const [nome, valido] of Object.entries(TAGS_COM_LISTA)) {
+    const unico = await executarTag(nome);
+    assert(valido(unico), `${nome} inválido sem quantidade: "${unico}"`);
+
+    const opcoes = nome === 'cnpj' ? ['alfanumerico'] : nome === 'email' ? [''] : [];
+    const valores = JSON.parse(await executarTag(nome, ...opcoes, '5')) as string[];
+    assert.equal(valores.length, 5, `${nome} gerou ${valores.length} itens`);
+    for (const valor of valores) assert(valido(valor), `${nome} inválido na lista: "${valor}"`);
+  }
+});
+
+test('listas: cnpj e email devem respeitar a opção própria da tag', async () => {
+  const cnpjs = JSON.parse(await executarTag('cnpj', 'numerico', '10')) as string[];
+  assert(cnpjs.every(v => /^\d{14}$/.test(v)), `CNPJ não numérico: ${cnpjs}`);
+  const emails = JSON.parse(await executarTag('email', 'empresa.invalid', '10')) as string[];
+  assert(emails.every(v => v.endsWith('@empresa.invalid')), `Domínio ignorado: ${emails}`);
 });
 
 // ============================================================================
@@ -384,18 +436,6 @@ test('cnpj: numérico deve ter dígito verificador válido', () => {
   assert(validarCnpj(v), `CNPJ numérico com DV inválido: "${v}"`);
 });
 
-test('cnpj: CNPJ_LIST deve aceitar valores numéricos e alfanuméricos', () => {
-  const alfanumerico = '12ABC34501DE35';
-  const numerico = '12345678000195';
-  assert.equal(genCnpj({ env: { CNPJ_LIST: alfanumerico } }), alfanumerico);
-  assert.equal(genCnpj({ env: { CNPJ_LIST: numerico } }), numerico);
-
-  const gerados = new Set(
-    Array.from({ length: 200 }, () => genCnpj({ env: { CNPJ_LIST: `${numerico} ${alfanumerico}` } }))
-  );
-  assert.deepEqual(Array.from(gerados).sort(), [numerico, alfanumerico].sort());
-});
-
 test('cnpj: template tag deve expor os formatos alfanumérico e numérico', () => {
   const cnpjTag = templateTags.find(tag => tag.name === 'cnpj');
   assert.ok(cnpjTag, 'Tag cnpj ausente');
@@ -462,17 +502,15 @@ test('passaporte: deve seguir o formato sintético e estar registrado', () => {
   assert(templateTags.some(tag => tag.name === 'passaporte'), 'Tag passaporte não registrada');
 });
 
-test('ctps: deve usar CPF válido, aceitar CPF_LIST e estar registrada', () => {
+test('ctps: deve usar CPF válido e estar registrada', () => {
   const valor = genCtps();
   assert(validarCpf(valor), `Identificador CTPS inválido: "${valor}"`);
-  assert.equal(genCtps({ env: { CPF_LIST: '52998224725' } }), '52998224725');
   assert(templateTags.some(tag => tag.name === 'ctps'), 'Tag ctps não registrada');
 });
 
-test('cin: deve usar CPF válido, aceitar CPF_LIST e estar registrada', () => {
+test('cin: deve usar CPF válido e estar registrada', () => {
   const valor = genCin();
   assert(validarCpf(valor), `Número CIN inválido: "${valor}"`);
-  assert.equal(genCin({ env: { CPF_LIST: '52998224725' } }), '52998224725');
   assert(templateTags.some(tag => tag.name === 'cin'), 'Tag cin não registrada');
 });
 
@@ -945,11 +983,21 @@ test('uuid: deve ter formato UUID v4 válido e a tag não deve exigir parâmetro
 
   const uuidTag = templateTags.find(tag => tag.name === 'uuid');
   assert.ok(uuidTag, 'Tag uuid ausente');
-  assert.deepEqual(uuidTag.args, []);
+  assert.deepEqual(uuidTag.args.map(arg => arg.displayName), ['Quantidade (1 a 100)']);
 
   const generated = await uuidTag.run(undefined);
   assert(validarUuid(String(generated)), `UUID v4 inválido: "${generated}"`);
   assert.equal(String(generated)[14], '4', `UUID não é versão 4: "${generated}"`);
+});
+
+test('uuid: deve sobrepor a tag nativa do Insomnia e aceitar seus argumentos', async () => {
+  const uuidTag = templateTags.find(tag => tag.name === 'uuid');
+  assert.ok(uuidTag, 'Tag uuid ausente');
+  assert((uuidTag.priority ?? 0) < 0, 'Prioridade deve ser menor que a das tags nativas');
+  for (const versao of ['v4', 'v1']) {
+    const valor = String(await uuidTag.run({}, versao));
+    assert(validarUuid(valor), `UUID inválido com '${versao}': "${valor}"`);
+  }
 });
 
 test('uuid: deve ter 5 segmentos separados por hífen', () => {

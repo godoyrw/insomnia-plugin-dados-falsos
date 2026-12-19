@@ -6,11 +6,12 @@ Documentação completa sobre os testes de qualidade do plugin Dados Falsos.
 
 O projeto inclui uma suite de testes de qualidade que valida todos os geradores de dados. Os testes garantem que os dados gerados seguem os padrões brasileiros e formatos esperados.
 
-A suite cobre as 122 template tags do plugin com 220 testes de geradores, além de 7 testes HTTP para o endpoint local de integração. Os testes dos geradores verificam formato, regras de negócio e cenários de stress.
+A suite cobre as 122 template tags do plugin com 226 testes de geradores, além de 8 testes HTTP para o endpoint local de integração. Os testes dos geradores verificam formato, regras de negócio e cenários de stress.
 
 | Categoria | Escopo |
 |-----------|--------|
-| Utilitários | Aleatoriedade, seleção de valores e listas via Environment |
+| Utilitários | Aleatoriedade e seleção de valores |
+| Listas geradas | Argumento Quantidade, limites, repetição e validade de cada item |
 | Identidade | Nomes, documentos, gênero e datas |
 | Privacidade e LGPD | Registro de consentimento sintético para testes |
 | Contato | Emails, telefones, celulares e WhatsApp |
@@ -61,13 +62,13 @@ Recompila os testes automaticamente quando arquivos são modificados.
 
 ### Executar tags manualmente no terminal
 
-O runner interativo permite selecionar uma tag, informar seus argumentos e definir variáveis de Environment. Também é possível executar uma tag diretamente:
+O runner interativo permite selecionar uma tag e informar seus argumentos. Também é possível executar uma tag diretamente:
 
 ```bash
 npm run test:terminal
 npm run test:terminal -- --list
 npm run test:terminal -- --tag numeroCartao --arg Visa
-npm run test:terminal -- --tag cpf --env CPF_LIST=52998224725
+npm run test:terminal -- --tag cpf --arg 3
 ```
 
 Após executar o gerador, o runner usa o validador semântico existente quando disponível. Para tags sem validador semântico, informa essa limitação e confirma apenas que a saída não está vazia. Uma validação semântica com resultado inválido encerra o comando com código de saída diferente de zero.
@@ -82,7 +83,26 @@ Em um terminal:
 npm run test:server:serve
 ```
 
-No Insomnia, use o modo **Text/Raw** para o body e envie todas as tags para `POST http://127.0.0.1:3000/test-tags`, mantendo `Content-Type: application/json`. O editor em modo JSON pode sinalizar tags que retornam objetos como erro antes da interpolação. Uma resposta `200` indica que o payload passou nas verificações estruturais; `422` lista campos ausentes, inesperados ou inválidos. Em ambos os casos, `values` contém o body recebido. Campos opcionais no formato `tag__variacao` (por exemplo, `cnpj__numerico`) testam argumentos diferentes da mesma tag. Para mudar a porta, defina `TEST_TAGS_PORT`.
+No Insomnia:
+
+1. Crie uma requisição `POST` para `http://127.0.0.1:3000/test-tags`.
+2. Defina o header `Content-Type: application/json`.
+3. No body, selecione o modo **JSON** e cole o conteúdo de `test/server/body.txt`, que tem as 122 tags e variações de argumentos. O aviso vermelho nas tags sem aspas, que retornam objetos ou listas, é só visual.
+4. Envie a requisição.
+
+| Resposta | Significado |
+|---|---|
+| `200` | O payload passou nas verificações estruturais |
+| `422` | Há campos ausentes, inesperados ou inválidos, listados no relatório |
+| `400` | O body não é um JSON válido |
+
+Nas respostas `200` e `422`, `values` contém o body recebido. Campos opcionais no formato `tag__variacao` (por exemplo, `cnpj__numerico`) testam argumentos diferentes da mesma tag. As tags com o argumento Quantidade também aceitam um array de textos.
+
+Para mudar a porta:
+
+```bash
+TEST_TAGS_PORT=3001 npm run test:server:serve
+```
 
 O servidor escuta apenas no loopback e limita o body a 64 KiB. Os testes automatizados do endpoint rodam com `npm run test:server` e também fazem parte de `npm test`.
 
@@ -92,11 +112,11 @@ O servidor escuta apenas no loopback e limita o body a 64 KiB. Os testes automat
 npm run test:sandbox
 ```
 
-A opção experimental "Sandbox all plugin code" do Insomnia executa plugins isolados, com um `crypto` reduzido: sem `randomInt` e com `randomBytes` limitado a `toString`. Os 3 testes de `test/sandbox.test.ts` simulam essas restrições e executam todas as tags. Eles não usam o motor do aplicativo.
+A opção experimental "Sandbox all plugin code" do Insomnia executa plugins isolados, com um `crypto` reduzido: sem `randomInt` e com `randomBytes` limitado a `toString`. Os 2 testes de `test/sandbox.test.ts` simulam essas restrições e executam todas as tags. Eles não usam o motor do aplicativo.
 
 ## Estrutura dos Testes
 
-Os 220 testes dos geradores estão em `test/generators.test.ts`. Os 7 testes HTTP do servidor local estão em `test/server/server.test.ts`.
+Os 226 testes dos geradores estão em `test/generators.test.ts`. Os 8 testes HTTP do servidor local estão em `test/server/server.test.ts`.
 
 ### Categorias de Testes
 
@@ -130,23 +150,26 @@ Os 220 testes dos geradores estão em `test/generators.test.ts`. Os 7 testes HTT
 ──────────────────────────────────────────────────
   Resultados
 ──────────────────────────────────────────────────
-  Total   220 testes
-  Passou  220
+  Total   226 testes
+  Passou  226
   Score   100%
 ──────────────────────────────────────────────────
 ```
 
 ### Detalhes dos Testes por Categoria
 
-**Utilitários (3 testes)**
-- randInt (1), pickRandom (1), listas via Environment (1)
+**Utilitários (2 testes)**
+- randInt (1), pickRandom (1)
 
-**Identidade, educação e documentos (52 testes)**
+**Listas geradas (7 testes)**
+- genLista (4), argumento Quantidade nas tags (3)
+
+**Identidade, educação e documentos (55 testes)**
 - nomeCompleto (2), primeiroNome (2), sobrenome (1), nomeSocial (1), usuario (2), nomeUsuario (2)
 - cpf (3), cnpj (6), cnh (3), rg (3), numeroProcesso (3), passaporte (1), ctps (1), cin (1)
-- dataNascimento (3), genero (1)
+- dataNascimento (3), idade (2), genero (1)
 - instituicaoEnsino (2), curso (2), nivelFormacao (1), statusAcademico (1), periodoAcademico (1), semestreAcademico (1), anoAcademico (1), registroAcademico (1)
-- pis (2), tituloEleitor (4)
+- pis (2), tituloEleitor (6)
 
 **Privacidade e LGPD (1 teste)**
 - consentimentoLgpd (1)
@@ -168,8 +191,8 @@ Os 220 testes dos geradores estão em `test/generators.test.ts`. Os 7 testes HTT
 **Datas e Tempo (4 testes)**
 - datetimeIso (4)
 
-**Identificadores (13 testes)**
-- uuid (2), ulid (3), chaveIdempotencia (1), chaveApi (2), tokenJwt (2), senha (2), hashSha256 (1)
+**Identificadores (14 testes)**
+- uuid (3), ulid (3), chaveIdempotencia (1), chaveApi (2), tokenJwt (2), senha (2), hashSha256 (1)
 
 **Conteúdo (9 testes)**
 - corHex (2), booleano (1), titulo (2), descricao (1), textoLongo (2), emoji (1)
@@ -201,7 +224,7 @@ Os 220 testes dos geradores estão em `test/generators.test.ts`. Os 7 testes HTT
 - placaMercosul: formato AAA9A99 (1), letra na 5ª posição (1)
 
 **Cartão de Crédito (15 testes)**
-- numeroCartao (4), bandeiraCartao (1), cvv (2), validadeCartao (3), cartaoCompleto (3), validarCartao (1)
+- numeroCartao (5), bandeiraCartao (1), cvv (2), validadeCartao (3), cartaoCompleto (3), validarCartao (1)
 
 **HTTP e APIs (10 testes)**
 - statusHttp (1), metodoHttp (1), contentType (1), accept (1), acceptLanguage (1)
@@ -266,4 +289,4 @@ O workflow `.github/workflows/test.yml` executa automaticamente em pushes para `
 
 ## Performance
 
-Os testes executam em menos de 1 segundo e incluem verificações de 1.000 iterações para título de eleitor, agência, conta e chave Pix aleatória.
+Os testes executam em menos de 1 segundo e incluem verificações de 1.000 iterações nos geradores com regra formal.

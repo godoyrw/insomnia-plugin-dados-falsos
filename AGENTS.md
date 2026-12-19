@@ -24,7 +24,7 @@
 - **Linguagem**: TypeScript 5.0+
 - **Runtime**: Node.js 18+
 - **Build**: `npx tsc` (TypeScript Compiler)
-- **Testes**: 220 testes de geradores em `test/generators.test.ts`; 7 testes HTTP com `node:test` em `test/server/`
+- **Testes**: 226 testes de geradores em `test/generators.test.ts`; 8 testes HTTP com `node:test` em `test/server/`
 - **CI**: GitHub Actions em Node.js 18, 20, 22 e 24 (`.github/workflows/test.yml`)
 - **Gerenciador**: npm 10+
 - **Dependências de produção**: zero
@@ -38,9 +38,9 @@
 .
 ├── src/
 │   ├── main.ts                      # Entry point — exporta templateTags para o Insomnia
-│   ├── types.ts                     # Interfaces: TemplateTag, InsomniaContext, TemplateTagArg
-│   ├── utils.ts                     # Helpers: randInt, pickRandom, pad, getEnvValue,
-│   │                                #          slugifyEmailPart, parseNumbersByLength,
+│   ├── types.ts                     # Interfaces: TemplateTag, TemplateTagArg
+│   ├── utils.ts                     # Helpers: randInt, pickRandom, pad, genLista,
+│   │                                #          slugifyEmailPart,
 │   │                                #          validarUuid, validarData, validarEmail,
 │   │                                #          validarSenha, validarEan13
 │   ├── constants/
@@ -55,26 +55,25 @@
 │   └── generators/
 │       ├── identity.ts              # Nomes, username, gênero, data de nascimento
 │       ├── numeroProcesso.ts        # Processo judicial CNJ e validarNumeroProcesso
-│       ├── cpf.ts                   # CPF — geração, validarCpf, genCpf(context) + CPF_LIST
-│       ├── cnpj.ts                  # CNPJ — geração, validarCnpj, genCnpj(context) + CNPJ_LIST
+│       ├── cpf.ts                   # CPF — geração, validarCpf, genCpf
+│       ├── cnpj.ts                  # CNPJ — geração, validarCnpj, genCnpj
 │       ├── cnh.ts                   # CNH — genCnh, validarCnh
 │       ├── rg.ts                    # RG — genRg, validarRg
 │       ├── passaporte.ts            # Número sintético de passaporte
 │       ├── ctps.ts                  # Identificador sintético da CTPS Digital
 │       ├── cin.ts                   # Número sintético da CIN
-│       ├── pis.ts                   # PIS/PASEP — genPIS(context), validarPis + PIS_LIST
-│       ├── cns.ts                   # CNS — genCNS(context), validarCns + CNS_LIST
-│       ├── vehicle.ts               # Placas — genPlaca(context), genPlacaAntiga,
-│       │                            #          genPlacaMercosul, validarPlaca + PLACA_LIST
-│       ├── contact.ts               # Email(+EMAIL_LIST), telefone(+PHONE_LIST),
-│       │                            #          celular(+CELULAR_LIST), WhatsApp(+WHATSAPP_LIST)
+│       ├── pis.ts                   # PIS/PASEP — genPIS, validarPis
+│       ├── cns.ts                   # CNS — genCNS, validarCns
+│       ├── vehicle.ts               # Placas — genPlaca, genPlacaAntiga,
+│       │                            #          genPlacaMercosul, validarPlaca
+│       ├── contact.ts               # Email, telefone, celular, WhatsApp
 │       ├── address.ts               # CEP, logradouro, número, complemento, bairro,
 │       │                            #          cidade, estado, timezone
 │       ├── company.ts               # Empresa e RH: salario, cargaHoraria, tipoContrato, matriculaFuncional, dataAdmissao
 │       ├── consentimentoLgpd.ts     # Registro sintético de consentimento para testes
 │       ├── financial.ts             # Moeda, valor, plano, status pagamento, cupom
 │       ├── datetime.ts              # DateTime ISO
-│       ├── identifiers.ts           # UUID(+UUID_LIST), ULID, chave idempotência,
+│       ├── identifiers.ts           # UUID, ULID, chave idempotência,
 │       │                            #          API Key, JWT, senha, hash SHA256
 │       ├── content.ts               # Cor hex, booleano, título, descrição, texto longo, emoji
 │       ├── ecommerce.ts             # SKU, EAN, pedido, status pedido, quantidade, frete
@@ -92,13 +91,14 @@
 │       ├── education.ts             # Instituição, curso e dados acadêmicos
 │       └── creditCard.ts            # Cartões sintéticos, testes negativos, validade e titular
 ├── test/
-│   ├── generators.test.ts           # Suite de 220 testes (100%)
+│   ├── generators.test.ts           # Suite de 226 testes (100%)
 │   ├── stress.test.ts               # Teste de stress dos geradores
 │   ├── sandbox.test.ts              # Compatibilidade com o sandbox de plugins do Insomnia
 │   ├── terminal.ts                  # Runner interativo/direto das template tags
 │   ├── check_consistency.js         # Valida consistência do pacote e documentação
 │   └── server/
 │       ├── server.ts                # Endpoint local POST /test-tags
+│       ├── body.txt                # Body de exemplo com todas as tags, para o Insomnia
 │       └── server.test.ts           # Testes HTTP do servidor local
 ├── dist/                            # Código compilado (gerado — não versionar)
 ├── .github/
@@ -145,7 +145,7 @@
 3. Importar em `constants/templateTags.ts`.
 4. Adicionar objeto ao array `templateTags`.
 5. Adicionar testes em `test/generators.test.ts`.
-6. Atualizar `README.md`, `DEVELOPMENT.md` e este arquivo.
+6. Atualizar `test/server/body.txt`, `README.md`, `DEVELOPMENT.md` e este arquivo.
 
 **Regra de ouro:** zero dependências externas. O plugin funciona sem instalação adicional além do Node.js.
 
@@ -161,7 +161,7 @@
 | Geradores | `gen` + PascalCase | `genEmail`, `genCpf`, `genPlacaMercosul` |
 | Validadores | `validar` + PascalCase | `validarCpf`, `validarPlaca`, `validarRg` |
 | Constantes | `UPPER_SNAKE_CASE` | `FIRST_NAMES`, `BLOOD_TYPES` |
-| Interfaces | `PascalCase` | `TemplateTag`, `InsomniaContext` |
+| Interfaces | `PascalCase` | `TemplateTag`, `TemplateTagArg` |
 | Funções internas | `camelCase` | `calcularDigito`, `buildFromPIS` |
 
 ### JSDoc obrigatório
@@ -170,12 +170,11 @@
 /**
  * Descrição breve.
  *
- * @param {InsomniaContext} [context] - Contexto Insomnia (opcional)
  * @returns {string} Descrição do retorno
  * @example
  * genMeuDado() // "resultado"
  */
-export function genMeuDado(context?: InsomniaContext): string { ... }
+export function genMeuDado(): string { ... }
 ```
 
 ### Tipo de retorno sempre explícito
@@ -188,62 +187,26 @@ export function genMeuDado(): string { ... }
 export function genMeuDado() { ... }
 ```
 
-### Suporte a listas via Environment
+### Geração de listas
 
-Geradores que aceitam valores fixos via contexto Insomnia seguem este padrão:
+Tags com o argumento **Quantidade** devolvem um valor puro com 1 (padrão) ou um array JSON de 2 a 100 itens. O gerador continua retornando um único valor; a lista é montada na definição da tag:
 
 ```typescript
-import { getEnvValue, pickRandom } from '../utils';
-import { InsomniaContext } from '../types';
-
-export function genMeuDado(context?: InsomniaContext): string {
-  const list = getEnvValue(context, 'MEU_DADO_LIST');
-  if (list && list.trim()) {
-    const values = list.trim().split(/\s+/).filter(Boolean);
-    if (values.length > 0) return pickRandom(values);
-  }
-  // geração aleatória como fallback
-  return 'valor gerado';
-}
+args: [ARG_QUANTIDADE], // sempre o último argumento
+run: async (_context, quantidade) => genLista(genMeuDado, quantidade)
 ```
 
----
-
-## 5. LISTAS CUSTOMIZADAS VIA ENVIRONMENT
-
-Tags que suportam valores fixos via variáveis de ambiente do Insomnia:
-
-| Variável | Tag(s) afetadas |
-|---|---|
-| `CPF_LIST` | `{% cpf %}`, `{% ctps %}`, `{% cin %}` |
-| `CNPJ_LIST` | `{% cnpj %}` |
-| `EMAIL_LIST` | `{% email %}` |
-| `UUID_LIST` | `{% uuid %}`, `{% chaveIdempotencia %}`, `{% correlationId %}`, `{% idempotencyKey %}` |
-| `PHONE_LIST` | `{% telefone %}` |
-| `CELULAR_LIST` | `{% celular %}` |
-| `WHATSAPP_LIST` | `{% whatsapp %}` |
-| `PIS_LIST` | `{% pis %}` |
-| `CNS_LIST` | `{% numeroCNS %}` |
-| `PLACA_LIST` | `{% placa %}` |
-| `EDUCATION_INSTITUTION_LIST` | `{% instituicaoEnsino %}` |
-| `EDUCATION_COURSE_LIST` | `{% curso %}` |
-| `EDUCATION_LEVEL_LIST` | `{% nivelFormacao %}` |
-| `EDUCATION_STATUS_LIST` | `{% statusAcademico %}` |
-| `EDUCATION_PERIOD_LIST` | `{% periodoAcademico %}` |
-
-As listas de documentos, contato, UUID e placa usam espaço como separador. As listas acadêmicas usam vírgula e/ou quebra de linha. Se a variável não existir, o gerador aleatório é usado.
-
-O Insomnia expõe as variáveis em `context.context.<VARIAVEL>`. `getEnvValue` lê esse formato primeiro e mantém `context.context.environment` e `context.env` por compatibilidade.
+Disponível em `nomeCompleto`, `primeiroNome`, `sobrenome`, `cpf`, `cnpj`, `pis`, `numeroCNS`, `placa`, `email`, `telefone`, `celular`, `whatsapp` e `uuid`. Não usar em tags numéricas, booleanas ou que retornam JSON, pois os itens sairiam como texto.
 
 ---
 
-## 6. TESTES
+## 5. TESTES
 
 - **Execução**: `npm test` = `check:consistency` + compilação de `test/generators.test.ts`
-  para `dist/insomnia-plugin-dados-falsos/` + execução dos 220 testes de geradores
-  + `test:server` (7 testes HTTP) + `test:sandbox` (3 testes), ambos via `tsx --test`.
+  para `dist/insomnia-plugin-dados-falsos/` + execução dos 226 testes de geradores
+  + `test:server` (8 testes HTTP) + `test:sandbox` (2 testes), ambos via `tsx --test`.
 - **CI**: `npm test` em Node.js 18, 20, 22 e 24, mais typecheck, build e `check:package`
-- **Cobertura atual**: 220 testes, 100% de aprovação
+- **Cobertura atual**: 226 testes, 100% de aprovação
 - **Padrão**:
 
 ```typescript
@@ -267,14 +230,14 @@ test('minhaTag: deve ser válido em 1000 iterações', () => {
 
 ---
 
-## 7. COMANDOS
+## 6. COMANDOS
 
 | Comando | Descrição |
 |---|---|
 | `npm install` | Instala devDependencies |
 | `npm run build` | Compila TypeScript para `dist/` |
 | `npm run dev` | Watch mode — recompila ao salvar |
-| `npm test` | Executa 220 testes dos geradores, 7 testes HTTP locais e 3 do sandbox |
+| `npm test` | Executa 226 testes dos geradores, 8 testes HTTP locais e 2 do sandbox |
 | `npm run test:terminal` | Executa e valida tags manualmente no terminal |
 | `npm run test:server` | Executa os testes HTTP do endpoint local |
 | `npm run test:sandbox` | Verifica as tags com as restrições do sandbox de plugins do Insomnia |
@@ -288,11 +251,11 @@ test('minhaTag: deve ser válido em 1000 iterações', () => {
 
 ---
 
-## 8. REGRAS DE NEGÓCIO (CRÍTICO)
+## 7. REGRAS DE NEGÓCIO (CRÍTICO)
 
 - **CPF/CNPJ**: gerados com DV válido pelo algoritmo oficial da Receita Federal. CNPJ suporta formato alfanumérico 2026 e numérico tradicional.
 - **CNPJ na tag**: formato alfanumérico 2026 por padrão; permite selecionar o formato numérico tradicional.
-- **E-mails sintéticos**: `email` e `emailCorporativo` usam `.invalid`. Domínio customizado e `EMAIL_LIST` são escolhas explícitas.
+- **E-mails sintéticos**: `email` e `emailCorporativo` usam `.invalid`. Domínio customizado é escolha explícita.
 - **Telefones**: DDD sorteado exclusivamente da lista de códigos atribuídos no Plano de Numeração da Anatel.
 - **CNH**: dois dígitos verificadores pelo algoritmo CONTRAN/DENATRAN.
 - **RG**: dígito verificador pelo algoritmo SSP-SP.
@@ -304,7 +267,8 @@ test('minhaTag: deve ser válido em 1000 iterações', () => {
 - **Boletos bancários**: código de barras com 44 dígitos e DV geral módulo 11; linha digitável com 47 dígitos, três DVs módulo 10 e DV geral. Fator de vencimento reiniciado em 1000 em 22/02/2025. O campo livre é aleatório, portanto os valores são estruturais e não pagáveis.
 - **Placas**: formato antigo `AAA9999` e Mercosul `AAA9A99` — letras sem I, O, Q.
 - **Aleatoriedade**: usar sempre `randInt`/`pickRandom`. O sandbox de plugins do Insomnia não oferece `randomInt`, e seu `randomBytes` só permite `toString`; não importar `node:crypto` nos geradores.
-- **UUID**: padrão RFC 4122 v4.
+- **UUID**: padrão RFC 4122 v4. A tag `uuid` sobrepõe a nativa do Insomnia com `priority: -1` e aceita `'v4'` e `'v1'`, os argumentos da nativa.
+- **Nomes de tags**: não usar nomes de tags nativas do Insomnia (`base64`, `cookie`, `faker`, `file`, `hash`, `jsonpath`, `now`, `os`, `prompt`, `request`, `response`).
 - **ULID**: 10 caracteres de timestamp (ms) + 16 aleatórios em Crockford Base32.
 - **Consentimento LGPD**: registro JSON fictício; não representa consentimento real nem garante conformidade.
 - **Senha**: mínimo 12 caracteres, maiúscula + minúscula + número + especial.
@@ -314,12 +278,11 @@ test('minhaTag: deve ser válido em 1000 iterações', () => {
 
 ---
 
-## 9. EXEMPLO COMPLETO — ADICIONANDO UMA NOVA TAG
+## 8. EXEMPLO COMPLETO — ADICIONANDO UMA NOVA TAG
 
 ```typescript
-// 1. src/generators/vehiclePlate.ts
-import { randInt, getEnvValue, pickRandom } from '../utils';
-import { InsomniaContext } from '../types';
+// 1. src/generators/vehicle.ts
+import { randInt } from '../utils';
 
 /**
  * Valida placa veicular brasileira (antiga ou Mercosul).
@@ -333,16 +296,9 @@ export function validarPlaca(placa: string): boolean {
 
 /**
  * Gera placa veicular brasileira aleatória.
- * Suporta PLACA_LIST via contexto Insomnia.
- * @param {InsomniaContext} [context]
  * @returns {string} Placa no formato AAA9999 ou AAA9A99
  */
-export function genPlaca(context?: InsomniaContext): string {
-  const list = getEnvValue(context, 'PLACA_LIST');
-  if (list?.trim()) {
-    const values = list.trim().split(/\s+/).filter(Boolean);
-    if (values.length > 0) return pickRandom(values);
-  }
+export function genPlaca(): string {
   // geração aleatória ...
 }
 
@@ -355,7 +311,7 @@ import { genPlaca } from '../generators/vehicle';
   displayName: 'dados-falsos → placa',
   description: 'Placa veicular brasileira (antiga ou Mercosul)',
   args: [],
-  run: async (context?: InsomniaContext) => genPlaca(context)
+  run: async () => genPlaca()
 }
 
 // 3. test/generators.test.ts
@@ -374,13 +330,13 @@ test('placa: deve ser válida em 1000 iterações', () => {
 
 ---
 
-## 10. DOCUMENTAÇÃO — CHECKLIST DE ATUALIZAÇÃO
+## 9. DOCUMENTAÇÃO — CHECKLIST DE ATUALIZAÇÃO
 
 Toda alteração deve manter estes arquivos sincronizados:
 
 | Arquivo | O que atualizar |
 |---|---|
-| `README.md` | Tabela de tags, contadores, exemplo JSON, benchmarks |
+| `README.md` | Tabela de tags, contadores, seção Gerar listas, benchmarks |
 | `DEVELOPMENT.md` | Estrutura de pastas, lista de generators |
 | `TESTING.md` | Tabela de categorias/testes, detalhes por categoria |
 | `CONTRIBUTING.md` | Padrões caso mudem |
@@ -394,46 +350,46 @@ Toda alteração deve manter estes arquivos sincronizados:
 - [ ] JSDoc completo
 - [ ] Testes adicionados (formato + DV/regra + 1000 iterações se aplicável)
 - [ ] `templateTags.ts` atualizado
-- [ ] `README.md` — tabela e exemplo JSON
+- [ ] `README.md` — tabela
+- [ ] `test/server/body.txt` — campo da nova tag
 - [ ] Contadores atualizados (tags e testes)
 - [ ] `npm run build` sem erros
 - [ ] `npm test` — 100%
 
 ---
 
-## 11. CI/CD
+## 10. CI/CD
 
 - **Push para `production` ou PR** → `test.yml`: `npm test` em Node.js 18, 20, 22 e 24; typecheck, build e `check:package` no 24
 - **Tag `v*`** → `release.yml`: verificação da tag, testes, build, publicação npm e criação da release GitHub
   - A tag precisa apontar para um commit da `production` e corresponder à versão do `package.json`
-  - O `CHANGELOG.md` precisa ter a seção `## [X.Y.Z]` da versão, usada como notas da release. Registre as mudanças em `[Unreleased]`; o script de release cria a seção da versão
+  - O `CHANGELOG.md` precisa ter a seção `## [X.Y.Z]` da versão, usada como notas da release. Registre as mudanças em `[Unreleased]`; o mantenedor cria a seção da versão no release
 
 ---
 
-## 12. ESTATÍSTICAS ATUAIS
+## 11. ESTATÍSTICAS ATUAIS
 
 | Métrica | Valor |
 |---|---|
 | Template Tags | 122 |
 | Generators | 34 |
 | Validadores exportados | 17 |
-| Listas via Environment | 15 |
-| Testes | 220 de geradores + 7 HTTP do endpoint local |
+| Testes | 226 de geradores + 8 HTTP do endpoint local |
 | Taxa de aprovação | 100% |
 | Dependências de produção | 0 |
 | Performance média por gerador | < 0,01 ms |
 
-> **Nota:** os números desta tabela são validados por `npm run check:consistency`,
-> que lê a versão do `package.json`. Se o `package.json` estiver desatualizado
-> em relação à versão de referência do produto, o `check_consistency` passa
-> mesmo assim — ele valida consistência interna, não a versão de referência.
-> A versão de referência do produto é declarada em `AUDIT_PROTOCOL.md`.
+> **Nota:** a versão de referência do produto é a do `package.json`.
+> `npm run check:consistency` confere com ela a `insomnia.version`, o
+> `src/main.ts` e o `CHANGELOG.md`, e compara com o código as contagens de tags
+> e de testes de geradores. A versão no topo deste arquivo e os demais números
+> desta tabela não são conferidos automaticamente.
 
-**Última atualização:** 2026-12-18
+**Última atualização:** 2026-12-19
 
 ---
 
-## 13. PROTOCOLO DE AUDITORIA
+## 12. PROTOCOLO DE AUDITORIA
 
 Este arquivo é contexto factual do produto. Para processo de trabalho
 (fases de Discovery → Auditoria → Plano → Implementação → Validação),

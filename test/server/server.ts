@@ -14,6 +14,13 @@ export const JSON_OUTPUT_TAGS: ReadonlySet<string> = new Set([
   'consentimentoLgpd'
 ]);
 
+/** Tags com o argumento Quantidade, que podem enviar um array de textos. */
+const LIST_TAGS: ReadonlySet<string> = new Set(
+  templateTags
+    .filter((tag) => tag.args.some((arg) => arg.displayName.startsWith('Quantidade')))
+    .map((tag) => tag.name)
+);
+
 interface ValidationReport {
   ok: boolean;
   expectedFieldCount: number;
@@ -77,6 +84,12 @@ function readJsonBody(request: IncomingMessage): Promise<unknown> {
 function isValidValue(tagName: string, value: unknown): boolean {
   if (JSON_OUTPUT_TAGS.has(tagName)) {
     return isRecord(value) && Object.keys(value).length > 0;
+  }
+
+  if (Array.isArray(value)) {
+    return LIST_TAGS.has(tagName)
+      && value.length > 0
+      && value.every((item) => typeof item === 'string' && item.trim().length > 0);
   }
 
   return (typeof value === 'string' && value.trim().length > 0)

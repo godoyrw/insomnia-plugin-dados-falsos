@@ -5,7 +5,6 @@
  */
 
 import { pickRandom } from '../utils';
-import { InsomniaContext } from '../types';
 import {
   ACCEPT_HEADERS,
   ACCEPT_LANGUAGES,
@@ -109,26 +108,22 @@ export function genAuthorizationBearer(): string {
 
 /**
  * Gera um ID de correlação UUID v4.
- * Suporta UUID_LIST via contexto Insomnia.
  *
- * @param {InsomniaContext} [context] - Contexto do Insomnia
  * @returns {string} ID de correlação UUID v4
  * @example
  * genCorrelationId() // "550e8400-e29b-41d4-a716-446655440000"
  */
-export function genCorrelationId(context?: InsomniaContext): string {
-  return genUuid(context);
+export function genCorrelationId(): string {
+  return genUuid();
 }
 
 /**
  * Gera uma chave de idempotência UUID v4.
- * Suporta UUID_LIST via contexto Insomnia.
  *
- * @param {InsomniaContext} [context] - Contexto do Insomnia
  * @returns {string} Chave de idempotência UUID v4
  * @example
  * genHttpIdempotencyKey() // "550e8400-e29b-41d4-a716-446655440000"
  */
-export function genHttpIdempotencyKey(context?: InsomniaContext): string {
-  return genIdempotencyKey(context);
+export function genHttpIdempotencyKey(): string {
+  return genIdempotencyKey();
 }
