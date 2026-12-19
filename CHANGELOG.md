@@ -7,6 +7,8 @@ e este projeto segue [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+## [4.0.0] - 2026-12-19
+
 ### Added
 - Geração de listas: argumento **Quantidade** (1 a 100) em `nomeCompleto`, `primeiroNome`, `sobrenome`, `cpf`, `cnpj`, `pis`, `numeroCNS`, `placa`, `email`, `telefone`, `celular`, `whatsapp` e `uuid`. A partir de 2, a tag devolve um array JSON, usado sem aspas no body: `{% cpf '3' %}`. O padrão continua sendo um valor único.
 - O endpoint local de testes aceita arrays nas tags com Quantidade.
