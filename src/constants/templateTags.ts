@@ -13,7 +13,7 @@
  * @description Catálogo de tags públicas do plugin.
  */
 
-import { TemplateTag, InsomniaContext } from '../types';
+import { TemplateTag } from '../types';
 
 // Importa geradores de identidade (nomes e dados demográficos)
 import {
@@ -283,7 +283,7 @@ export const templateTags: TemplateTag[] = [
     displayName: 'dados-falsos → cpf',
     description: 'CPF válido',
     args: [],
-    run: async (context?: InsomniaContext) => genCpf(context)
+    run: async () => genCpf()
   },
   {
     name: 'cnpj',
@@ -300,7 +300,7 @@ export const templateTags: TemplateTag[] = [
         defaultValue: 'alfanumerico'
       }
     ],
-    run: async (context, formato) => genCnpj(context, formato !== 'numerico')
+    run: async (_context, formato) => genCnpj(formato !== 'numerico')
   },
   {
     name: 'cnh',
@@ -335,14 +335,14 @@ export const templateTags: TemplateTag[] = [
     displayName: 'dados-falsos → ctps',
     description: 'Identificador sintético da CTPS Digital (CPF)',
     args: [],
-    run: async (context?: InsomniaContext) => genCtps(context)
+    run: async () => genCtps()
   },
   {
     name: 'cin',
     displayName: 'dados-falsos → cin',
     description: 'Número sintético da Carteira de Identidade Nacional (CPF)',
     args: [],
-    run: async (context?: InsomniaContext) => genCin(context)
+    run: async () => genCin()
   },
   {
     name: 'dataNascimento',
@@ -382,35 +382,35 @@ export const templateTags: TemplateTag[] = [
     displayName: 'dados-falsos → instituicaoEnsino',
     description: 'Instituição de ensino',
     args: [],
-    run: async (context?: InsomniaContext) => genEducationInstitution(context)
+    run: async () => genEducationInstitution()
   },
   {
     name: 'curso',
     displayName: 'dados-falsos → curso',
     description: 'Curso acadêmico',
     args: [],
-    run: async (context?: InsomniaContext) => genEducationCourse(context)
+    run: async () => genEducationCourse()
   },
   {
     name: 'nivelFormacao',
     displayName: 'dados-falsos → nivelFormacao',
     description: 'Nível de formação acadêmica',
     args: [],
-    run: async (context?: InsomniaContext) => genEducationLevel(context)
+    run: async () => genEducationLevel()
   },
   {
     name: 'statusAcademico',
     displayName: 'dados-falsos → statusAcademico',
     description: 'Status acadêmico',
     args: [],
-    run: async (context?: InsomniaContext) => genEducationStatus(context)
+    run: async () => genEducationStatus()
   },
   {
     name: 'periodoAcademico',
     displayName: 'dados-falsos → periodoAcademico',
     description: 'Período de estudo',
     args: [],
-    run: async (context?: InsomniaContext) => genEducationPeriod(context)
+    run: async () => genEducationPeriod()
   },
   {
     name: 'semestreAcademico',
@@ -431,7 +431,7 @@ export const templateTags: TemplateTag[] = [
     displayName: 'dados-falsos → registroAcademico',
     description: 'Registro acadêmico completo',
     args: [],
-    run: async (context?: InsomniaContext) => JSON.stringify(genEducation(context))
+    run: async () => JSON.stringify(genEducation())
   },
   {
     name: 'tituloEleitor',
@@ -464,7 +464,7 @@ export const templateTags: TemplateTag[] = [
     displayName: 'dados-falsos → email',
     description: 'Email aleatório',
     args: [{ displayName: 'Domínio', type: 'string', defaultValue: '' }],
-    run: async (context, domain) => genEmail(typeof domain === 'string' ? domain : undefined, context)
+    run: async (_context, domain) => genEmail(typeof domain === 'string' ? domain : undefined)
   },
   {
     name: 'emailExemplo',
@@ -478,21 +478,21 @@ export const templateTags: TemplateTag[] = [
     displayName: 'dados-falsos → telefone',
     description: 'Telefone fixo',
     args: [],
-    run: async (context?: InsomniaContext) => genPhone(context)
+    run: async () => genPhone()
   },
   {
     name: 'celular',
     displayName: 'dados-falsos → celular',
     description: 'Celular',
     args: [],
-    run: async (context?: InsomniaContext) => genCellphone(context)
+    run: async () => genCellphone()
   },
   {
     name: 'whatsapp',
     displayName: 'dados-falsos → whatsapp',
     description: 'WhatsApp',
     args: [],
-    run: async (context?: InsomniaContext) => genWhatsapp(context)
+    run: async () => genWhatsapp()
   },
 
   // ========================================================================
@@ -721,7 +721,7 @@ export const templateTags: TemplateTag[] = [
     displayName: 'dados-falsos → uuid',
     description: 'Identificador único (UUID v4)',
     args: [],
-    run: async (context?: InsomniaContext) => genUuid(context)
+    run: async () => genUuid()
   },
   {
     name: 'ulid',
@@ -735,7 +735,7 @@ export const templateTags: TemplateTag[] = [
     displayName: 'dados-falsos → chaveIdempotencia',
     description: 'Chave de Idempotência',
     args: [],
-    run: async (context?: InsomniaContext) => genIdempotencyKey(context)
+    run: async () => genIdempotencyKey()
   },
   {
     name: 'chaveApi',
@@ -830,14 +830,14 @@ export const templateTags: TemplateTag[] = [
     displayName: 'dados-falsos → correlationId',
     description: 'ID de correlação UUID v4',
     args: [],
-    run: async (context?: InsomniaContext) => genCorrelationId(context)
+    run: async () => genCorrelationId()
   },
   {
     name: 'idempotencyKey',
     displayName: 'dados-falsos → idempotencyKey',
     description: 'Chave de idempotência UUID v4',
     args: [],
-    run: async (context?: InsomniaContext) => genHttpIdempotencyKey(context)
+    run: async () => genHttpIdempotencyKey()
   },
 
   // ========================================================================
@@ -1052,14 +1052,14 @@ export const templateTags: TemplateTag[] = [
     displayName: 'dados-falsos → numeroCNS',
     description: 'Número do Cartão Nacional de Saúde (CNS)',
     args: [],
-    run: async (context?: InsomniaContext) => genCNS(context)
+    run: async () => genCNS()
   },
   {
     name: 'pis',
     displayName: 'dados-falsos → pis',
     description: 'Número do PIS/PASEP válido (11 dígitos com DV)',
     args: [],
-    run: async (context?: InsomniaContext) => genPIS(context)
+    run: async () => genPIS()
   },
   {
     name: 'convenio',
@@ -1109,7 +1109,7 @@ export const templateTags: TemplateTag[] = [
     displayName: 'dados-falsos → placa',
     description: 'Placa veicular brasileira (antiga ou Mercosul, aleatório)',
     args: [],
-    run: async (context?: InsomniaContext) => genPlaca(context)
+    run: async () => genPlaca()
   },
   {
     name: 'placaAntiga',
@@ -1173,21 +1173,21 @@ export const templateTags: TemplateTag[] = [
     displayName: 'dados-falsos → chavePixCpf',
     description: 'Chave Pix CPF válida (11 dígitos)',
     args: [],
-    run: async (context) => genChavePixCpf(context)
+    run: async () => genChavePixCpf()
   },
   {
     name: 'chavePixEmail',
     displayName: 'dados-falsos → chavePixEmail',
     description: 'Chave Pix de e-mail válida',
     args: [],
-    run: async (context) => genChavePixEmail(context)
+    run: async () => genChavePixEmail()
   },
   {
     name: 'chavePixTelefone',
     displayName: 'dados-falsos → chavePixTelefone',
     description: 'Chave Pix de telefone no formato internacional +55',
     args: [],
-    run: async (context) => genChavePixTelefone(context)
+    run: async () => genChavePixTelefone()
   },
   {
     name: 'linhaDigitavel',

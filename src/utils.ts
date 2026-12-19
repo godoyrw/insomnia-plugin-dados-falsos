@@ -7,7 +7,6 @@
  * @module utils
  */
 
-import { InsomniaContext } from './types';
 import { randomBytes } from 'node:crypto';
 
 /** Quantidade de valores distintos em 32 bits (4 bytes) e em 48 bits (6 bytes). */
@@ -39,26 +38,6 @@ function randomUint(byteLength: number): number {
     value = value * 256 + randomPool.charCodeAt(randomPoolOffset++);
   }
   return value;
-}
-
-/**
- * Extrai valor de variável de ambiente do contexto Insomnia
- * Tenta múltiplas fontes para compatibilidade com diferentes versões:
- * `context.context[name]` (formato do Insomnia), `context.context.environment[name]`
- * e `context.env[name]`. Números são convertidos para string; outros tipos são ignorados.
- *
- * @param {InsomniaContext} [context] - Contexto do Insomnia
- * @param {string} name - Nome da variável de ambiente
- * @returns {string} Valor da variável ou string vazia se não encontrada
- * @example
- * getEnvValue(context, 'CPF_LIST') // "52998224725 98765432100"
- */
-export function getEnvValue(context: InsomniaContext | undefined, name: string): string {
-  const value: unknown = context?.context?.[name]
-    ?? context?.context?.environment?.[name]
-    ?? context?.env?.[name];
-  if (typeof value === 'number') return String(value);
-  return typeof value === 'string' ? value : '';
 }
 
 /**
@@ -102,23 +81,6 @@ export function pickRandom<T>(arr: readonly T[]): T {
     throw new RangeError('pickRandom exige uma lista não vazia');
   }
   return arr[randInt(0, arr.length - 1)];
-}
-
-/**
- * Extrai números de comprimento específico de string
- * Usa regex global para encontrar todas as ocorrências
- *
- * @param {string} input - String de entrada
- * @param {number} len - Comprimento dos números a extrair
- * @returns {string[]} Array de números encontrados
- * @example
- * parseNumbersByLength('12345678901 98765432100', 11) // ['12345678901', '98765432100']
- */
-export function parseNumbersByLength(input: string, len: number): string[] {
-  if (!input) return [];
-  const re = new RegExp(`\\d{${len}}`, 'g');
-  const matches = String(input).match(re);
-  return matches ? matches : [];
 }
 
 /**
@@ -224,59 +186,4 @@ export function validarEan13(ean: string): boolean {
   }, 0);
   const dv = (10 - (sum % 10)) % 10;
   return dv === parseInt(ean[12]);
-}
-
-/**
- * Converte uma lista textual em um array de valores.
- *
- * Aceita listas separadas por:
- *
- *   • Vírgula (,)
- *   • Quebra de linha (\n)
- *
- * Cada item é normalizado através da remoção de espaços em branco
- * no início e no fim da string. Valores vazios são descartados.
- *
- * Exemplos:
- *
- * Entrada:
- *
- * "João,Maria,Carlos"
- *
- * Resultado:
- *
- * ["João", "Maria", "Carlos"]
- *
- * Entrada:
- *
- * "João
- * Maria
- * Carlos"
- *
- * Resultado:
- *
- * ["João", "Maria", "Carlos"]
- *
- * Entrada:
- *
- * "João, Maria,
- * Carlos"
- *
- * Resultado:
- *
- * ["João", "Maria", "Carlos"]
- *
- * @param {string} input
- * Lista contendo valores separados por vírgulas e/ou quebras de linha.
- *
- * @returns {string[]}
- * Array contendo apenas valores válidos, já normalizados.
- * @example
- * parseList('Ana, Bruno\nCarla') // ['Ana', 'Bruno', 'Carla']
- */
-export function parseList(input: string): string[] {
-  return input
-    .split(/[,\n]/)
-    .map(value => value.trim())
-    .filter(Boolean);
 }

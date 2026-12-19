@@ -179,7 +179,6 @@ import {
 import { templateTags } from '../src/constants/templateTags';
 import { validarUuid, validarData, validarEmail, validarSenha, validarEan13 } from '../src/utils';
 import { randInt, pickRandom } from '../src/utils';
-import { InsomniaContext } from '../src/types';
 
 // ============================================================================
 // FRAMEWORK DE TESTES
@@ -255,33 +254,6 @@ test('randInt: deve respeitar limites inclusivos em 1000 iterações', () => {
 
 test('pickRandom: deve lançar erro para lista vazia', () => {
   assert.throws(() => pickRandom([]), RangeError);
-});
-
-test('Environment: todas as listas devem ser lidas no formato do Insomnia e nos formatos compatíveis', () => {
-  const casos: Array<[(context?: InsomniaContext) => string, string, string]> = [
-    [genCpf, 'CPF_LIST', '52998224725'],
-    [context => genCnpj(context), 'CNPJ_LIST', '12ABC34501DE35'],
-    [context => genEmail(undefined, context), 'EMAIL_LIST', 'qa1@suaempresa.invalid'],
-    [genUuid, 'UUID_LIST', '550e8400-e29b-41d4-a716-446655440000'],
-    [genPhone, 'PHONE_LIST', '(11)3333-4444'],
-    [genCellphone, 'CELULAR_LIST', '(11)91234-5678'],
-    [genWhatsapp, 'WHATSAPP_LIST', '+551191234-5678'],
-    [genPIS, 'PIS_LIST', '12345678900'],
-    [genCNS, 'CNS_LIST', '123456789000005'],
-    [genPlaca, 'PLACA_LIST', 'BRA1A23'],
-    [genEducationInstitution, 'EDUCATION_INSTITUTION_LIST', 'Instituição Teste'],
-    [genEducationCourse, 'EDUCATION_COURSE_LIST', 'Curso Teste'],
-    [genEducationLevel, 'EDUCATION_LEVEL_LIST', 'Nível Teste'],
-    [genEducationStatus, 'EDUCATION_STATUS_LIST', 'Status Teste'],
-    [genEducationPeriod, 'EDUCATION_PERIOD_LIST', 'Período Teste']
-  ];
-
-  for (const [gerar, variavel, valor] of casos) {
-    const env = { [variavel]: valor };
-    for (const context of [{ context: env }, { context: { environment: env } }, { env }]) {
-      assert.equal(gerar(context), valor, `${variavel} ignorada em ${JSON.stringify(context)}`);
-    }
-  }
 });
 
 // ============================================================================
@@ -384,18 +356,6 @@ test('cnpj: numérico deve ter dígito verificador válido', () => {
   assert(validarCnpj(v), `CNPJ numérico com DV inválido: "${v}"`);
 });
 
-test('cnpj: CNPJ_LIST deve aceitar valores numéricos e alfanuméricos', () => {
-  const alfanumerico = '12ABC34501DE35';
-  const numerico = '12345678000195';
-  assert.equal(genCnpj({ env: { CNPJ_LIST: alfanumerico } }), alfanumerico);
-  assert.equal(genCnpj({ env: { CNPJ_LIST: numerico } }), numerico);
-
-  const gerados = new Set(
-    Array.from({ length: 200 }, () => genCnpj({ env: { CNPJ_LIST: `${numerico} ${alfanumerico}` } }))
-  );
-  assert.deepEqual(Array.from(gerados).sort(), [numerico, alfanumerico].sort());
-});
-
 test('cnpj: template tag deve expor os formatos alfanumérico e numérico', () => {
   const cnpjTag = templateTags.find(tag => tag.name === 'cnpj');
   assert.ok(cnpjTag, 'Tag cnpj ausente');
@@ -462,17 +422,15 @@ test('passaporte: deve seguir o formato sintético e estar registrado', () => {
   assert(templateTags.some(tag => tag.name === 'passaporte'), 'Tag passaporte não registrada');
 });
 
-test('ctps: deve usar CPF válido, aceitar CPF_LIST e estar registrada', () => {
+test('ctps: deve usar CPF válido e estar registrada', () => {
   const valor = genCtps();
   assert(validarCpf(valor), `Identificador CTPS inválido: "${valor}"`);
-  assert.equal(genCtps({ env: { CPF_LIST: '52998224725' } }), '52998224725');
   assert(templateTags.some(tag => tag.name === 'ctps'), 'Tag ctps não registrada');
 });
 
-test('cin: deve usar CPF válido, aceitar CPF_LIST e estar registrada', () => {
+test('cin: deve usar CPF válido e estar registrada', () => {
   const valor = genCin();
   assert(validarCpf(valor), `Número CIN inválido: "${valor}"`);
-  assert.equal(genCin({ env: { CPF_LIST: '52998224725' } }), '52998224725');
   assert(templateTags.some(tag => tag.name === 'cin'), 'Tag cin não registrada');
 });
 

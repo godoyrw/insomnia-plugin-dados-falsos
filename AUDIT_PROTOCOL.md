@@ -42,9 +42,9 @@ Não invente funcionalidades, requisitos ou comportamentos.
 
 O Dados Falsos é um plugin para o Insomnia, desenvolvido integralmente em TypeScript.
 
-Para stack, estrutura de pastas, categorias de tags, contagens atuais e regras de negócio, consulte `AGENTS.md` (seções 1, 2, 3 e 8). Este arquivo não duplica essas informações — elas mudam com frequência e têm uma única fonte de verdade.
+Para stack, estrutura de pastas, categorias de tags, contagens atuais e regras de negócio, consulte `AGENTS.md` (seções 1, 2, 3 e 7). Este arquivo não duplica essas informações — elas mudam com frequência e têm uma única fonte de verdade.
 
-A contagem atual de template tags, a versão e o número de testes são validados automaticamente por `npm run check:consistency` (ver `AGENTS.md` §7). Não hardcodar esses números neste arquivo — consulte a saída do comando.
+A contagem atual de template tags, a versão e o número de testes são validados automaticamente por `npm run check:consistency` (ver `AGENTS.md` §6). Não hardcodar esses números neste arquivo — consulte a saída do comando.
 
 **Invariantes do produto** (não mudam sem decisão arquitetural explícita):
 
@@ -52,7 +52,6 @@ A contagem atual de template tags, a versão e o número de testes são validado
 - Execução local e offline; sem chamadas a APIs externas; sem telemetria.
 - Dados exclusivamente sintéticos, destinados a desenvolvimento, testes e homologação.
 - Compatibilidade com a arquitetura de plugins e Template Tags do Insomnia.
-- Suporte a listas customizadas via Environment do Insomnia.
 - Código modular, tipado, documentado e testável.
 
 ---
@@ -77,7 +76,6 @@ A estrutura de pastas detalhada está em `AGENTS.md` §2. Não duplicar aqui.
 - Contexto recebido do Insomnia.
 - Tratamento de argumentos.
 - Geração de valores aleatórios.
-- Integração com Environment.
 - Estratégias de validação.
 - Exportações públicas.
 - Processo de compilação.
@@ -149,7 +147,7 @@ A segurança é um requisito arquitetural, não uma funcionalidade adicional.
 - Tratamento de entradas customizadas.
 - Ausência de dependências de produção.
 
-**Regras específicas por gerador** (e-mails `.invalid`, JWT estrutural, boletos não pagáveis, cartões sintéticos, dados de saúde fictícios, etc.) estão em `AGENTS.md` §8 — Regras de Negócio. Auditar contra aquela seção, não contra uma cópia local.
+**Regras específicas por gerador** (e-mails `.invalid`, JWT estrutural, boletos não pagáveis, cartões sintéticos, dados de saúde fictícios, etc.) estão em `AGENTS.md` §7 — Regras de Negócio. Auditar contra aquela seção, não contra uma cópia local.
 
 Não apresente dados sintéticos como documentos ou credenciais reais emitidos por autoridades.
 
@@ -187,7 +185,7 @@ Para cada algoritmo:
 7. Identifique possíveis falsos positivos.
 8. Verifique se os testes realmente comprovam o comportamento.
 
-As regras de negócio detalhadas de cada algoritmo estão em `AGENTS.md` §8. Não altere algoritmos oficiais sem evidência técnica.
+As regras de negócio detalhadas de cada algoritmo estão em `AGENTS.md` §7. Não altere algoritmos oficiais sem evidência técnica.
 
 Não considere um teste de formato suficiente para comprovar a validade matemática de um documento.
 
@@ -195,12 +193,12 @@ Não considere um teste de formato suficiente para comprovar a validade matemát
 
 # 7. QUALIDADE E TESTES
 
-Execute e analise os comandos listados em `AGENTS.md` §7 (tabela de comandos). Este arquivo não repete a tabela — ela é fonte de verdade do `AGENTS.md`.
+Execute e analise os comandos listados em `AGENTS.md` §6 (tabela de comandos). Este arquivo não repete a tabela — ela é fonte de verdade do `AGENTS.md`.
 
 **Critérios de avaliação da suíte** (o que olhar, não quais comandos rodar):
 
 - Cobertura funcional de todas as Template Tags.
-- Testes de argumentos, Environment, valores inválidos, limites, algoritmos, integração, regressão, stress, compatibilidade e segurança.
+- Testes de argumentos, valores inválidos, limites, algoritmos, integração, regressão, stress, compatibilidade e segurança.
 - Reproducibilidade: a suíte não pode depender de serviços externos.
 - Não confundir quantidade de testes com qualidade de testes.
 - Não inventar métricas de cobertura; se não houver ferramenta configurada, informar a limitação.
@@ -220,7 +218,6 @@ Verifique a correspondência entre:
 - Argumentos disponíveis.
 - Opções e valores padrão.
 - Exemplos apresentados.
-- Variáveis Environment suportadas.
 - Quantidade de geradores.
 - Quantidade de testes.
 - Versão do `package.json`.

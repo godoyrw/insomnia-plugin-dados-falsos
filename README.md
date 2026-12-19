@@ -20,7 +20,7 @@
   ![Zero Dependencies](https://img.shields.io/badge/0-Production%20Dependencies-2ea44f)
   ![Official Algorithms](https://img.shields.io/badge/Algorithms-Official-6f42c1)
   ![122 Template Tags](https://img.shields.io/badge/Template%20Tags-122-orange)
-  ![220 Tests](https://img.shields.io/badge/Tests-220%20Passing-success)
+  ![218 Tests](https://img.shields.io/badge/Tests-218%20Passing-success)
   [![Known Vulnerabilities](https://snyk.io/test/github/godoyrw/insomnia-plugin-dados-falsos/badge.svg)](https://snyk.io/test/github/godoyrw/insomnia-plugin-dados-falsos)
   [![Tests](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/test.yml/badge.svg)](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/test.yml)
   [![Release](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/release.yml/badge.svg)](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/release.yml)
@@ -241,7 +241,7 @@ Todos os geradores da tabela completam em **menos de 0,01 ms em regime aquecido*
 | `{% idade %}` | Idade atual em anos completos (18 a 70) | 34 |
 | `{% genero %}` | masculino / feminino / nao_binario / prefiro_nao_dizer | masculino |
 
-`ctps` e `cin` usam a geração de CPF, mas cada tag é independente. Para obter o mesmo valor nas chamadas, defina um único CPF em `CPF_LIST`.
+`ctps` e `cin` usam a geração de CPF, mas cada tag é independente. Para usar o mesmo valor em vários campos, crie uma variável no Environment do Insomnia, como `cpf`, e use `{{ _.cpf }}` no lugar das tags.
 
 ### Privacidade e LGPD
 
@@ -335,7 +335,7 @@ Os números Visa gerados evitam os prefixos Elo compartilhados; Mastercard inclu
 | `{% celular %}` | Celular BR | (11) 91234-5678 |
 | `{% whatsapp %}` | WhatsApp +55 | +55 11 91234-5678 |
 
-`email` e `emailCorporativo` usam domínios `.invalid`, reservados para evitar entrega a caixas reais. Domínios customizados e `EMAIL_LIST` são entradas explícitas do usuário; use valores de teste nesses casos.
+`email` e `emailCorporativo` usam domínios `.invalid`, reservados para evitar entrega a caixas reais. Domínios customizados são entradas explícitas do usuário; use valores de teste nesses casos.
 
 ### Endereço BR
 
@@ -454,85 +454,6 @@ matrícula e data não representam vínculo empregatício real nem regras legais
 | `{% moedaPais %}` | Moeda ISO 4220 | BRL |
 | `{% paisCompleto %}` | JSON com todos os campos | {...} |
 
-## Listas Customizadas via Environment
-
-Para repetir valores nos testes, defina listas no Environment do Insomnia. O plugin seleciona um valor da lista a cada execução. Se a variável não existir, gera um novo valor automaticamente. Prefira dados sintéticos; se um fluxo de homologação exigir registros existentes, use somente dados autorizados e minimizados, conforme a política de segurança.
-
-### Variáveis suportadas
-
-| Variável | Tag(s) | Separador | Formato esperado |
-|---|---|---|---|
-| `CPF_LIST` | `{% cpf %}`, `{% ctps %}`, `{% cin %}` | espaço | 11 dígitos numéricos |
-| `CNPJ_LIST` | `{% cnpj %}` | espaço | 14 caracteres (numérico ou alfanumérico) |
-| `EMAIL_LIST` | `{% email %}` | espaço | email válido |
-| `UUID_LIST` | `{% uuid %}`, `{% chaveIdempotencia %}`, `{% correlationId %}`, `{% idempotencyKey %}` | espaço | UUID v4 |
-| `PHONE_LIST` | `{% telefone %}` | espaço | telefone sem espaços |
-| `CELULAR_LIST` | `{% celular %}` | espaço | celular sem espaços |
-| `WHATSAPP_LIST` | `{% whatsapp %}` | espaço | WhatsApp sem espaços |
-| `PIS_LIST` | `{% pis %}` | espaço | 11 dígitos numéricos |
-| `CNS_LIST` | `{% numeroCNS %}` | espaço | 15 dígitos numéricos |
-| `PLACA_LIST` | `{% placa %}` | espaço | AAA9999 ou AAA9A99 |
-| `EDUCATION_INSTITUTION_LIST` | `{% instituicaoEnsino %}` | vírgula ou quebra de linha | nome da instituição |
-| `EDUCATION_COURSE_LIST` | `{% curso %}` | vírgula ou quebra de linha | nome do curso |
-| `EDUCATION_LEVEL_LIST` | `{% nivelFormacao %}` | vírgula ou quebra de linha | nível de formação |
-| `EDUCATION_STATUS_LIST` | `{% statusAcademico %}` | vírgula ou quebra de linha | status acadêmico |
-| `EDUCATION_PERIOD_LIST` | `{% periodoAcademico %}` | vírgula ou quebra de linha | período de estudo |
-
-### Exemplos de configuração
-
-**CPF_LIST** — CPFs cadastrados no banco de staging:
-```
-52998224725 98765432100 55544433380
-```
-
-**CNPJ_LIST** — CNPJs de empresas de homologação:
-```
-12345678000195 AB12CD34EF5602
-```
-
-**EMAIL_LIST** — endereços de exemplo para testar fluxos de autenticação:
-```
-qa1@suaempresa.invalid qa2@suaempresa.invalid qa3@suaempresa.invalid
-```
-
-**UUID_LIST** — UUIDs sintéticos para cenários de teste:
-```
-550e8400-e29b-41d4-a716-446655440000 6ba7b811-9dad-41d1-80b4-00c04fd430c8
-```
-
-**PHONE_LIST / CELULAR_LIST / WHATSAPP_LIST** — números sintéticos de teste (sem espaços, pois o espaço separa itens):
-```
-(11)3333-4444 (11)91234-5678 +551191234-5678
-```
-
-**PIS_LIST** — PIS sintéticos para testes:
-```
-12345678900 98765432103
-```
-
-**CNS_LIST** — CNS sintéticos para testes:
-```
-123456789000005 700000000000005
-```
-
-**PLACA_LIST** — placas cadastradas no sistema de frotas/logística de staging:
-```
-ABC1234 BRA1A23 XYZ9876
-```
-
-**EDUCATION_COURSE_LIST** — cursos de exemplo (vírgulas ou quebras de linha):
-```
-Ciência da Computação, Engenharia de Software
-Administração
-```
-
-### Comportamento
-
-- As listas de documentos, contato, UUID e placa usam **espaço** como separador
-- As listas acadêmicas usam **vírgula** e/ou **quebra de linha**, preservando espaços dentro de cada valor
-- Se a lista estiver vazia ou a variável não existir, o gerador aleatório é usado
-- Um valor aleatório da lista é escolhido a cada execução da request
-
 ## Desenvolvimento
 
 ### Estrutura do Projeto
@@ -559,14 +480,14 @@ Administração
 │       ├── boleto.ts                # Boletos sintéticos, linha digitável e validação
 │       ├── bloodType.ts             # Tipo sanguíneo
 │       ├── cnh.ts                   # CNH — geração e validação
-│       ├── cnpj.ts                  # CNPJ — geração, validação e CNPJ_LIST
+│       ├── cnpj.ts                  # CNPJ — geração e validação
 │       ├── cns.ts                   # CNS — geração e validação
 │       ├── company.ts               # Dados corporativos e informações sintéticas de RH
 │       ├── consentimentoLgpd.ts     # Registro sintético de consentimento para testes
 │       ├── contact.ts               # Email, telefone, celular, WhatsApp
 │       ├── content.ts               # Título, texto, emoji, cor, booleano
 │       ├── countries.ts             # Países, códigos ISO, moeda
-│       ├── cpf.ts                   # CPF — geração, validação e CPF_LIST
+│       ├── cpf.ts                   # CPF — geração e validação
 │       ├── creditCard.ts            # Cartões de crédito sintéticos e Luhn
 │       ├── datetime.ts              # DateTime ISO e timezone
 │       ├── ecommerce.ts             # SKU, EAN, pedido, status, frete
@@ -586,9 +507,9 @@ Administração
 │       ├── professionalRegistration.ts # Conselhos profissionais
 │       ├── rg.ts                    # RG — geração e validação
 │       ├── tituloEleitor.ts         # Título de Eleitor
-│       └── vehicle.ts               # Placas veiculares e listas de placas
+│       └── vehicle.ts               # Placas veiculares
 ├── test/
-│   ├── generators.test.ts           # Suite de 220 testes (100%)
+│   ├── generators.test.ts           # Suite de 218 testes (100%)
 │   ├── stress.test.ts               # Teste de stress dos geradores
 │   ├── sandbox.test.ts              # Compatibilidade com o sandbox de plugins do Insomnia
 │   ├── terminal.ts                  # Runner interativo/direto das template tags

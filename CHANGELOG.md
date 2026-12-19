@@ -7,6 +7,10 @@ e este projeto segue [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+### Removed
+- **Incompatível:** removidas as 15 variáveis `*_LIST` do Environment (`CPF_LIST`, `CNPJ_LIST`, `EMAIL_LIST`, `UUID_LIST`, `PHONE_LIST`, `CELULAR_LIST`, `WHATSAPP_LIST`, `PIS_LIST`, `CNS_LIST`, `PLACA_LIST` e as cinco `EDUCATION_*_LIST`). Se ainda estiverem definidas, são ignoradas sem aviso e as tags geram valores aleatórios. Para usar um valor fixo, crie uma variável no Environment, como `cpf`, e use `{{ _.cpf }}` no lugar da tag.
+- Opção `--env` do runner de terminal (`npm run test:terminal`).
+
 ## [3.4.1] - 2026-12-18
 
 ### Added

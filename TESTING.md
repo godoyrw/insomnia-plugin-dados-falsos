@@ -6,11 +6,11 @@ Documentação completa sobre os testes de qualidade do plugin Dados Falsos.
 
 O projeto inclui uma suite de testes de qualidade que valida todos os geradores de dados. Os testes garantem que os dados gerados seguem os padrões brasileiros e formatos esperados.
 
-A suite cobre as 122 template tags do plugin com 220 testes de geradores, além de 7 testes HTTP para o endpoint local de integração. Os testes dos geradores verificam formato, regras de negócio e cenários de stress.
+A suite cobre as 122 template tags do plugin com 218 testes de geradores, além de 7 testes HTTP para o endpoint local de integração. Os testes dos geradores verificam formato, regras de negócio e cenários de stress.
 
 | Categoria | Escopo |
 |-----------|--------|
-| Utilitários | Aleatoriedade, seleção de valores e listas via Environment |
+| Utilitários | Aleatoriedade e seleção de valores |
 | Identidade | Nomes, documentos, gênero e datas |
 | Privacidade e LGPD | Registro de consentimento sintético para testes |
 | Contato | Emails, telefones, celulares e WhatsApp |
@@ -61,13 +61,12 @@ Recompila os testes automaticamente quando arquivos são modificados.
 
 ### Executar tags manualmente no terminal
 
-O runner interativo permite selecionar uma tag, informar seus argumentos e definir variáveis de Environment. Também é possível executar uma tag diretamente:
+O runner interativo permite selecionar uma tag e informar seus argumentos. Também é possível executar uma tag diretamente:
 
 ```bash
 npm run test:terminal
 npm run test:terminal -- --list
 npm run test:terminal -- --tag numeroCartao --arg Visa
-npm run test:terminal -- --tag cpf --env CPF_LIST=52998224725
 ```
 
 Após executar o gerador, o runner usa o validador semântico existente quando disponível. Para tags sem validador semântico, informa essa limitação e confirma apenas que a saída não está vazia. Uma validação semântica com resultado inválido encerra o comando com código de saída diferente de zero.
@@ -92,11 +91,11 @@ O servidor escuta apenas no loopback e limita o body a 64 KiB. Os testes automat
 npm run test:sandbox
 ```
 
-A opção experimental "Sandbox all plugin code" do Insomnia executa plugins isolados, com um `crypto` reduzido: sem `randomInt` e com `randomBytes` limitado a `toString`. Os 3 testes de `test/sandbox.test.ts` simulam essas restrições e executam todas as tags. Eles não usam o motor do aplicativo.
+A opção experimental "Sandbox all plugin code" do Insomnia executa plugins isolados, com um `crypto` reduzido: sem `randomInt` e com `randomBytes` limitado a `toString`. Os 2 testes de `test/sandbox.test.ts` simulam essas restrições e executam todas as tags. Eles não usam o motor do aplicativo.
 
 ## Estrutura dos Testes
 
-Os 220 testes dos geradores estão em `test/generators.test.ts`. Os 7 testes HTTP do servidor local estão em `test/server/server.test.ts`.
+Os 218 testes dos geradores estão em `test/generators.test.ts`. Os 7 testes HTTP do servidor local estão em `test/server/server.test.ts`.
 
 ### Categorias de Testes
 
@@ -130,20 +129,20 @@ Os 220 testes dos geradores estão em `test/generators.test.ts`. Os 7 testes HTT
 ──────────────────────────────────────────────────
   Resultados
 ──────────────────────────────────────────────────
-  Total   220 testes
-  Passou  220
+  Total   218 testes
+  Passou  218
   Score   100%
 ──────────────────────────────────────────────────
 ```
 
 ### Detalhes dos Testes por Categoria
 
-**Utilitários (3 testes)**
-- randInt (1), pickRandom (1), listas via Environment (1)
+**Utilitários (2 testes)**
+- randInt (1), pickRandom (1)
 
-**Identidade, educação e documentos (52 testes)**
+**Identidade, educação e documentos (51 testes)**
 - nomeCompleto (2), primeiroNome (2), sobrenome (1), nomeSocial (1), usuario (2), nomeUsuario (2)
-- cpf (3), cnpj (6), cnh (3), rg (3), numeroProcesso (3), passaporte (1), ctps (1), cin (1)
+- cpf (3), cnpj (5), cnh (3), rg (3), numeroProcesso (3), passaporte (1), ctps (1), cin (1)
 - dataNascimento (3), genero (1)
 - instituicaoEnsino (2), curso (2), nivelFormacao (1), statusAcademico (1), periodoAcademico (1), semestreAcademico (1), anoAcademico (1), registroAcademico (1)
 - pis (2), tituloEleitor (4)

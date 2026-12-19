@@ -3,13 +3,11 @@
  * ===============
  * Responsável por gerar e validar CPFs com dígitos verificadores.
  * Utiliza o algoritmo oficial da Receita Federal.
- * Suporta listas de variáveis de ambiente do Insomnia (CPF_LIST).
  *
  * @module generators/cpf
  */
 
-import { randInt, pickRandom, parseNumbersByLength, getEnvValue } from '../utils';
-import { InsomniaContext } from '../types';
+import { randInt } from '../utils';
 
 /**
  * Calcula dígito verificador de CPF
@@ -70,30 +68,16 @@ export function generateValidCpf(): string {
 }
 
 /**
- * Gera CPF com suporte a lista de variáveis de ambiente.
- * Se CPF_LIST estiver definida no contexto Insomnia, seleciona um CPF da lista.
- * Caso contrário, gera um CPF válido aleatório.
+ * Gera CPF válido aleatório.
  *
- * @param {InsomniaContext} [context] - Contexto do Insomnia com variáveis de ambiente.
  * @returns {string} CPF válido com 11 dígitos.
  * @example
- * genCpf()         // CPF gerado aleatoriamente
- * genCpf(context)  // Usa CPF_LIST se disponível
+ * genCpf() // "52998224725"
  */
-export function genCpf(context?: InsomniaContext): string {
-  const list = getEnvValue(context, 'CPF_LIST');
-  let cpf: string;
-
-  if (list && list.trim()) {
-    const values = parseNumbersByLength(list, 11);
-    cpf = values.length > 0 ? pickRandom(values) : generateValidCpf();
-  } else {
-    cpf = generateValidCpf();
-  }
-
+export function genCpf(): string {
+  const cpf = generateValidCpf();
   if (!validarCpf(cpf)) {
     throw new Error(`genCpf gerou um valor inválido: "${cpf}"`);
   }
-
   return cpf;
 }

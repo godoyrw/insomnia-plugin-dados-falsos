@@ -21,14 +21,13 @@ O plugin:
 - Executa localmente dentro do ambiente do Insomnia.
 
 Os dados gerados possuem finalidade exclusiva de desenvolvimento e testes.
-Valores inseridos pelo usuário em variáveis de Environment são processados localmente pelo gerador e não são transmitidos pelo plugin. Esses valores são fornecidos pelo usuário, não gerados nem validados quanto à privacidade pelo plugin.
 
 ---
 
 # Dados Sensíveis
 
 Este plugin **não deve ser utilizado para gerar, armazenar ou manipular dados reais de pessoas físicas ou jurídicas em ambientes produtivos**.
-Prefira dados sintéticos nas listas de Environment. Se um fluxo de homologação exigir registros existentes, utilize somente dados autorizados e minimizados, seguindo as políticas de privacidade e acesso do ambiente. Nunca use dados produtivos sem autorização.
+Se um fluxo de homologação exigir registros existentes, utilize somente dados autorizados e minimizados, seguindo as políticas de privacidade e acesso do ambiente. Nunca use dados produtivos sem autorização.
 
 Recomenda-se utilizar os dados gerados apenas em:
 

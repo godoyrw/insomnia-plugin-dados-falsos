@@ -7,21 +7,6 @@
  * @module types
  */
 
-/**
- * Contexto do Insomnia com acesso a variáveis de ambiente.
- *
- * O Insomnia expõe as variáveis do Environment diretamente em `context`
- * (ex.: `context.context.CPF_LIST`). Os formatos `context.environment` e `env`
- * são mantidos por compatibilidade e para os runners de teste.
- */
-export interface InsomniaContext {
-  context?: {
-    environment?: Record<string, string>;
-    [key: string]: unknown;
-  };
-  env?: Record<string, string>;
-}
-
 /** Argumento de template tag com suporte a tipos e valores padrão */
 export interface TemplateTagArg {
   displayName: string;
@@ -33,11 +18,14 @@ export interface TemplateTagArg {
 /** Valores aceitos nos argumentos de uma template tag. */
 export type TemplateTagArgValue = string | number | boolean | null | undefined;
 
-/** Template tag do Insomnia - contrato que o plugin implementa */
+/**
+ * Template tag do Insomnia - contrato que o plugin implementa.
+ * O Insomnia passa o contexto como primeiro argumento de `run`; as tags não o utilizam.
+ */
 export interface TemplateTag {
   name: string;
   displayName: string;
   description: string;
   args: TemplateTagArg[];
-  run: (context?: InsomniaContext, ...args: TemplateTagArgValue[]) => Promise<string | number>;
+  run: (context?: unknown, ...args: TemplateTagArgValue[]) => Promise<string | number>;
 }

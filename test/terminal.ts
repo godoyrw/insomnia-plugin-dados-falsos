@@ -16,14 +16,13 @@ import { validarPis } from '../src/generators/pis';
 import { validarRg } from '../src/generators/rg';
 import { validarTituloEleitor } from '../src/generators/tituloEleitor';
 import { validarPlaca } from '../src/generators/vehicle';
-import { InsomniaContext, TemplateTag, TemplateTagArgValue } from '../src/types';
+import { TemplateTag, TemplateTagArgValue } from '../src/types';
 
 type OutputValidator = (value: string | number) => boolean;
 
 interface CliOptions {
   tag?: string;
   args: string[];
-  env: Record<string, string>;
   list: boolean;
   help: boolean;
 }
@@ -112,19 +111,8 @@ function validarCartaoCompleto(value: string | number): boolean {
     && new RegExp(`^\\d{${rule.cvvLength}}$`).test(cvv);
 }
 
-function parseEnvironmentEntry(entry: string): [string, string] {
-  const separator = entry.indexOf('=');
-  if (separator <= 0) {
-    throw new Error(`Variável Environment inválida: "${entry}". Use CHAVE=VALOR.`);
-  }
-
-  const key = entry.slice(0, separator).trim();
-  if (!key) throw new Error('O nome da variável Environment não pode ser vazio.');
-  return [key, entry.slice(separator + 1)];
-}
-
 function parseCliOptions(argv: string[]): CliOptions {
-  const options: CliOptions = { args: [], env: {}, list: false, help: false };
+  const options: CliOptions = { args: [], list: false, help: false };
 
   for (let index = 0; index < argv.length; index++) {
     const option = argv[index];
@@ -140,11 +128,6 @@ function parseCliOptions(argv: string[]): CliOptions {
     } else if (option === '--arg') {
       if (index + 1 >= argv.length) throw new Error('--arg exige um valor.');
       options.args.push(argv[++index]);
-    } else if (option === '--env') {
-      const entry = argv[++index];
-      if (entry === undefined) throw new Error('--env exige CHAVE=VALOR.');
-      const [key, value] = parseEnvironmentEntry(entry);
-      options.env[key] = value;
     } else {
       throw new Error(`Opção desconhecida: "${option}". Use --help para ver o uso.`);
     }
@@ -164,11 +147,6 @@ function findTag(name: string): TemplateTag {
   const tag = templateTags.find((candidate) => candidate.name === name);
   if (!tag) throw new Error(`Tag "${name}" não encontrada. Use --list para ver as tags.`);
   return tag;
-}
-
-function buildContext(env: Record<string, string>): InsomniaContext | undefined {
-  if (Object.keys(env).length === 0) return undefined;
-  return { env, context: { environment: env } };
 }
 
 function validateArguments(tag: TemplateTag, values: string[]): TemplateTagArgValue[] {
@@ -227,22 +205,6 @@ async function promptArguments(
   return validateArguments(tag, values);
 }
 
-async function promptEnvironment(
-  question: (prompt: string) => Promise<string>,
-  env: Record<string, string>
-): Promise<void> {
-  console.log('\nEnvironment (opcional): informe uma variável no formato CHAVE=VALOR.');
-  console.log('Exemplo: EMAIL_LIST=teste@example.com');
-  console.log('A variável só terá efeito se for suportada pela tag selecionada.');
-  console.log('Pressione Enter sem digitar nada para continuar.');
-  while (true) {
-    const entry = await question('Environment> ');
-    if (!entry.trim()) return;
-    const [key, value] = parseEnvironmentEntry(entry);
-    env[key] = value;
-  }
-}
-
 function printTagList(): void {
   for (const tag of templateTags) {
     console.log(`${tag.name} — ${tag.description}`);
@@ -290,17 +252,15 @@ function printHelp(): void {
   npm run test:terminal -- --list             lista as tags
   npm run test:terminal -- --tag cpf          executa uma tag
   npm run test:terminal -- --tag numeroCartao --arg Visa
-  npm run test:terminal -- --tag cpf --env CPF_LIST=52998224725
 
 Opções:
   --tag NOME       Tag a executar; sem esta opção inicia o modo interativo
   --arg VALOR      Argumento da tag; pode ser repetido conforme a definição
-  --env CHAVE=VALOR Variável Environment; pode ser repetida
   --list           Lista tags disponíveis
   --help, -h       Exibe esta ajuda`);
 }
 
-async function runInteractive(env: Record<string, string>): Promise<boolean> {
+async function runInteractive(): Promise<boolean> {
   const terminal = createInterface({ input: stdin, output: stdout });
   try {
     console.log('Tags disponíveis:');
@@ -309,8 +269,7 @@ async function runInteractive(env: Record<string, string>): Promise<boolean> {
     const name = (await terminal.question('\nNome da tag: ')).trim();
     const tag = findTag(name);
     const args = await promptArguments(tag, (prompt) => terminal.question(prompt));
-    await promptEnvironment((prompt) => terminal.question(prompt), env);
-    const result = await tag.run(buildContext(env), ...args);
+    const result = await tag.run(undefined, ...args);
     return printResult(tag, result);
   } finally {
     terminal.close();
@@ -332,14 +291,14 @@ async function main(): Promise<void> {
       throw new Error('Modo interativo exige um terminal. Use --tag NOME para execução direta.');
     }
     if (options.args.length > 0) throw new Error('--arg exige --tag para execução direta.');
-    const valid = await runInteractive(options.env);
+    const valid = await runInteractive();
     if (!valid) process.exitCode = 1;
     return;
   }
 
   const tag = findTag(options.tag);
   const args = validateArguments(tag, options.args);
-  const result = await tag.run(buildContext(options.env), ...args);
+  const result = await tag.run(undefined, ...args);
   if (!printResult(tag, result)) process.exitCode = 1;
 }
 
