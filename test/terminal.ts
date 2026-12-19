@@ -7,6 +7,7 @@ import {
   validarSenha,
   validarUuid
 } from '../src/utils';
+import { EnderecoCompleto, validarEnderecoCompleto } from '../src/generators/address';
 import { validarCnh } from '../src/generators/cnh';
 import { validarCnpj } from '../src/generators/cnpj';
 import { validarCns } from '../src/generators/cns';
@@ -50,7 +51,8 @@ const validators: Record<string, OutputValidator> = {
   chaveIdempotencia: (value) => validarUuid(String(value)),
   correlationId: (value) => validarUuid(String(value)),
   idempotencyKey: (value) => validarUuid(String(value)),
-  cartaoCompleto: validarCartaoCompleto
+  cartaoCompleto: validarCartaoCompleto,
+  enderecoCompleto: (value) => validarEnderecoCompleto(JSON.parse(String(value)) as EnderecoCompleto)
 };
 
 function isRecord(value: unknown): value is Record<string, unknown> {

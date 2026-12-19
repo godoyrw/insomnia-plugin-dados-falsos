@@ -6,7 +6,7 @@ Documentação completa sobre os testes de qualidade do plugin Dados Falsos.
 
 O projeto inclui uma suite de testes de qualidade que valida todos os geradores de dados. Os testes garantem que os dados gerados seguem os padrões brasileiros e formatos esperados.
 
-A suite cobre as 122 template tags do plugin com 226 testes de geradores, além de 8 testes HTTP para o endpoint local de integração. Os testes dos geradores verificam formato, regras de negócio e cenários de stress.
+A suite cobre as 123 template tags do plugin com 232 testes de geradores, além de 8 testes HTTP para o endpoint local de integração. Os testes dos geradores verificam formato, regras de negócio e cenários de stress.
 
 | Categoria | Escopo |
 |-----------|--------|
@@ -15,7 +15,7 @@ A suite cobre as 122 template tags do plugin com 226 testes de geradores, além 
 | Identidade | Nomes, documentos, gênero e datas |
 | Privacidade e LGPD | Registro de consentimento sintético para testes |
 | Contato | Emails, telefones, celulares e WhatsApp |
-| Endereço BR | CEP, logradouro, número, bairro, cidade e UF |
+| Endereço BR | CEP, logradouro, número, bairro, cidade, UF e endereço completo relacionado |
 | Empresa e RH | Dados corporativos, cargos, departamento, remuneração e vínculo sintético |
 | Financeiro | Moeda, valores, planos, status e cupons |
 | Datas e Tempo | Datetime ISO e timezone |
@@ -75,7 +75,7 @@ Após executar o gerador, o runner usa o validador semântico existente quando d
 
 ### Endpoint local de integração das tags
 
-O servidor recebe o body renderizado pelo Insomnia e confere a presença das 122 tags, valores vazios, campos inesperados e objetos JSON. A resposta inclui o relatório e os valores recebidos em `values`, sem persistir o body. O endpoint não repete a validação semântica dos geradores, que permanece coberta pela suite TypeScript. Use somente dados sintéticos.
+O servidor recebe o body renderizado pelo Insomnia e confere a presença das 123 tags, valores vazios, campos inesperados e objetos JSON. A resposta inclui o relatório e os valores recebidos em `values`, sem persistir o body. O endpoint não repete a validação semântica dos geradores, que permanece coberta pela suite TypeScript. Use somente dados sintéticos.
 
 Em um terminal:
 
@@ -87,7 +87,7 @@ No Insomnia:
 
 1. Crie uma requisição `POST` para `http://127.0.0.1:3000/test-tags`.
 2. Defina o header `Content-Type: application/json`.
-3. No body, selecione o modo **JSON** e cole o conteúdo de `test/server/body.txt`, que tem as 122 tags e variações de argumentos. O aviso vermelho nas tags sem aspas, que retornam objetos ou listas, é só visual.
+3. No body, selecione o modo **JSON** e cole o conteúdo de `test/server/body.txt`, que tem as 123 tags e variações de argumentos. O aviso vermelho nas tags sem aspas, que retornam objetos ou listas, é só visual.
 4. Envie a requisição.
 
 | Resposta | Significado |
@@ -116,14 +116,14 @@ A opção experimental "Sandbox all plugin code" do Insomnia executa plugins iso
 
 ## Estrutura dos Testes
 
-Os 226 testes dos geradores estão em `test/generators.test.ts`. Os 8 testes HTTP do servidor local estão em `test/server/server.test.ts`.
+Os 232 testes dos geradores estão em `test/generators.test.ts`. Os 8 testes HTTP do servidor local estão em `test/server/server.test.ts`.
 
 ### Categorias de Testes
 
 - **Identidade**: nomeCompleto, primeiroNome, sobrenome, nomeSocial, usuario, nomeUsuario, cpf, cnpj, cnh, rg, numeroProcesso, passaporte, ctps, cin, tituloEleitor, dataNascimento, idade, genero
 - **Privacidade e LGPD**: consentimentoLgpd
 - **Contato**: email, emailExemplo, telefone, celular, whatsapp
-- **Endereço**: cep, logradouro, numero, complemento, endereco, enderecoNumero, bairro, cidade, estado, timezone
+- **Endereço**: cep, logradouro, numero, complemento, endereco, enderecoNumero, bairro, cidade, estado, enderecoCompleto, timezone
 - **Empresa e RH**: razaoSocial, nomeFantasia, emailCorporativo, cargo, departamento, salario, cargaHoraria, tipoContrato, matriculaFuncional, dataAdmissao
 - **Financeiro**: moeda, valor, plano, statusPagamento, cupom
 - **Datas**: datetimeIso, timezone
@@ -150,8 +150,8 @@ Os 226 testes dos geradores estão em `test/generators.test.ts`. Os 8 testes HTT
 ──────────────────────────────────────────────────
   Resultados
 ──────────────────────────────────────────────────
-  Total   226 testes
-  Passou  226
+  Total   232 testes
+  Passou  232
   Score   100%
 ──────────────────────────────────────────────────
 ```
@@ -177,9 +177,9 @@ Os 226 testes dos geradores estão em `test/generators.test.ts`. Os 8 testes HTT
 **Contato (12 testes)**
 - email (4), emailExemplo (2), telefone (2), celular (2), whatsapp (2)
 
-**Endereço (12 testes)**
+**Endereço (18 testes)**
 - cep (2), logradouro (2), numero (1), complemento (1), endereco (1), enderecoNumero (1)
-- bairro (1), cidade (1), estado (1), timezone (1)
+- bairro (1), cidade (1), estado (1), enderecoCompleto (6), timezone (1)
 
 **Empresa e RH (13 testes)**
 - razaoSocial (2), nomeFantasia (1), emailCorporativo (2), cargo (1), departamento (1)

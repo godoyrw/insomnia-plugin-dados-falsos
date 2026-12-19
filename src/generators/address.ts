@@ -6,7 +6,7 @@
  * - Logradouro (rua, avenida, travessa, etc)
  * - Número e complemento
  * - Bairro, cidade, estado (UF)
- * - País (sempre BR)
+ * - Endereço completo, com cidade, UF e CEP relacionados
  * - Fuso horário brasileiro
  *
  * Todos os dados seguem padrões realistas brasileiros e são úteis para
@@ -16,7 +16,28 @@
  */
 
 import { randInt, pickRandom, pad } from '../utils';
-import { STREET_TYPES, STREET_NAMES, NEIGHBORHOODS, CITIES, UF, TIMEZONES } from '../constants/locations';
+import {
+  STREET_TYPES,
+  STREET_NAMES,
+  NEIGHBORHOODS,
+  CITIES,
+  UF,
+  TIMEZONES,
+  LOCALIDADES,
+  COMMON_STREET_TYPES,
+  COMMON_NEIGHBORHOODS
+} from '../constants/locations';
+
+/** Endereço sintético com cidade, UF e CEP relacionados. */
+export interface EnderecoCompleto {
+  cep: string;
+  logradouro: string;
+  numero: string;
+  complemento: string;
+  bairro: string;
+  cidade: string;
+  uf: string;
+}
 
 /**
  * Gera CEP brasileiro válido
@@ -131,4 +152,59 @@ export function genStateUf(): string {
  */
 export function genTimezone(): string {
   return pickRandom(TIMEZONES);
+}
+
+/**
+ * Gera endereço completo com cidade, UF e CEP relacionados.
+ *
+ * Sorteia uma capital e obtém dela a UF e a faixa do CEP. O CEP pode não existir,
+ * e o logradouro e o bairro são nomes comuns, sem relação com ele.
+ *
+ * @param {string} [uf] - Sigla da UF; vazia ou omitida, sorteia entre todas
+ * @returns {EnderecoCompleto} Endereço sintético
+ * @throws {RangeError} Se a UF não existir
+ * @example
+ * genEnderecoCompleto('PR') // { cep: "80240-317", ..., cidade: "Curitiba", uf: "PR" }
+ */
+export function genEnderecoCompleto(uf?: string): EnderecoCompleto {
+  const sigla = (uf ?? '').trim().toUpperCase();
+  const opcoes = LOCALIDADES.filter(local => sigla === '' || local.uf === sigla);
+  if (opcoes.length === 0) {
+    throw new RangeError(`UF inválida: "${uf}"`);
+  }
+
+  const local = pickRandom(opcoes);
+  const [inicio, fim] = pickRandom(local.faixasCep);
+
+  return {
+    // Os Correios usam os sufixos de 000 a 899 para logradouros; 000 é o CEP genérico.
+    cep: `${pad(randInt(inicio, fim), 5)}-${pad(randInt(1, 899), 3)}`,
+    logradouro: `${pickRandom(COMMON_STREET_TYPES)} ${pickRandom(STREET_NAMES)}`,
+    numero: genAddressNumber(),
+    complemento: genComplement(),
+    bairro: pickRandom(COMMON_NEIGHBORHOODS),
+    cidade: local.cidade,
+    uf: local.uf
+  };
+}
+
+/**
+ * Valida se cidade, UF e CEP de um endereço combinam entre si.
+ *
+ * Reconhece somente as cidades de `LOCALIDADES` e não verifica se o CEP existe.
+ *
+ * @param {Pick<EnderecoCompleto, 'cep' | 'cidade' | 'uf'>} endereco - Endereço a ser validado
+ * @returns {boolean} true se o CEP estiver em uma faixa da cidade e da UF
+ * @example
+ * validarEnderecoCompleto({ cep: '80240-317', cidade: 'Curitiba', uf: 'PR' }) // true
+ * validarEnderecoCompleto({ cep: '80240-317', cidade: 'Manaus', uf: 'AM' })   // false
+ */
+export function validarEnderecoCompleto(endereco: Pick<EnderecoCompleto, 'cep' | 'cidade' | 'uf'>): boolean {
+  if (!/^\d{5}-\d{3}$/.test(endereco.cep)) return false;
+  const prefixo = Number(endereco.cep.slice(0, 5));
+  return LOCALIDADES.some(local =>
+    local.cidade === endereco.cidade
+    && local.uf === endereco.uf
+    && local.faixasCep.some(([inicio, fim]) => prefixo >= inicio && prefixo <= fim)
+  );
 }

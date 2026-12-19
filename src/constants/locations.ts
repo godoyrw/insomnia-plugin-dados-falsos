@@ -198,6 +198,63 @@ export const UF: string[] = [
   'SP', 'SE', 'TO'
 ];
 
+/** Cidade com a UF e as faixas de CEP a que pertence. */
+export interface Localidade {
+  cidade: string;
+  uf: string;
+  /** Faixas inclusivas dos 5 primeiros dígitos do CEP. */
+  faixasCep: ReadonlyArray<readonly [number, number]>;
+}
+
+/**
+ * Capitais brasileiras com a UF e as faixas de CEP, usadas em `enderecoCompleto`.
+ *
+ * Faixas comparadas entre tabelas públicas e conferidas com CEPs reais do
+ * ViaCEP em 19/12/2026. Onde as tabelas divergem no fim da faixa, foi mantido
+ * um limite conservador. Para incluir outra cidade, basta acrescentar uma linha.
+ */
+export const LOCALIDADES: readonly Localidade[] = [
+  { cidade: 'Rio Branco', uf: 'AC', faixasCep: [[69900, 69923]] },
+  { cidade: 'Maceió', uf: 'AL', faixasCep: [[57000, 57099]] },
+  { cidade: 'Macapá', uf: 'AP', faixasCep: [[68900, 68914]] },
+  { cidade: 'Manaus', uf: 'AM', faixasCep: [[69000, 69099]] },
+  { cidade: 'Salvador', uf: 'BA', faixasCep: [[40000, 42599]] },
+  { cidade: 'Fortaleza', uf: 'CE', faixasCep: [[60000, 61599]] },
+  { cidade: 'Brasília', uf: 'DF', faixasCep: [[70000, 72799], [73000, 73699]] },
+  { cidade: 'Vitória', uf: 'ES', faixasCep: [[29000, 29099]] },
+  { cidade: 'Goiânia', uf: 'GO', faixasCep: [[74000, 74899]] },
+  { cidade: 'São Luís', uf: 'MA', faixasCep: [[65000, 65099]] },
+  { cidade: 'Cuiabá', uf: 'MT', faixasCep: [[78000, 78099]] },
+  { cidade: 'Campo Grande', uf: 'MS', faixasCep: [[79000, 79124]] },
+  { cidade: 'Belo Horizonte', uf: 'MG', faixasCep: [[30000, 31999]] },
+  { cidade: 'Belém', uf: 'PA', faixasCep: [[66000, 66999]] },
+  { cidade: 'João Pessoa', uf: 'PB', faixasCep: [[58000, 58099]] },
+  { cidade: 'Curitiba', uf: 'PR', faixasCep: [[80000, 82999]] },
+  { cidade: 'Recife', uf: 'PE', faixasCep: [[50000, 52999]] },
+  { cidade: 'Teresina', uf: 'PI', faixasCep: [[64000, 64099]] },
+  { cidade: 'Rio de Janeiro', uf: 'RJ', faixasCep: [[20000, 23799]] },
+  { cidade: 'Natal', uf: 'RN', faixasCep: [[59000, 59139]] },
+  { cidade: 'Porto Alegre', uf: 'RS', faixasCep: [[90000, 91999]] },
+  { cidade: 'Porto Velho', uf: 'RO', faixasCep: [[76800, 76834]] },
+  { cidade: 'Boa Vista', uf: 'RR', faixasCep: [[69300, 69339]] },
+  { cidade: 'Florianópolis', uf: 'SC', faixasCep: [[88000, 88099]] },
+  { cidade: 'São Paulo', uf: 'SP', faixasCep: [[1000, 5999], [8000, 8499]] },
+  { cidade: 'Aracaju', uf: 'SE', faixasCep: [[49000, 49098]] },
+  { cidade: 'Palmas', uf: 'TO', faixasCep: [[77000, 77249]] }
+];
+
+/** Tipos de logradouro usados em `enderecoCompleto`. */
+export const COMMON_STREET_TYPES: string[] = ['Rua', 'Avenida', 'Travessa', 'Alameda', 'Praça'];
+
+/**
+ * Nomes de bairro comuns no país, usados em `enderecoCompleto`.
+ * Não indicam que o bairro exista na cidade sorteada.
+ */
+export const COMMON_NEIGHBORHOODS: string[] = [
+  'Centro', 'São José', 'Santo Antônio', 'São Francisco', 'Santa Luzia',
+  'Boa Vista', 'Bela Vista', 'Vila Nova', 'Jardim América', 'Industrial'
+];
+
 /** Códigos DDD atribuídos no Brasil conforme o Plano de Numeração da Anatel. */
 export const DDD_CODES: string[] = [
   '11', '12', '13', '14', '15', '16', '17', '18', '19',
