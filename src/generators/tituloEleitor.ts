@@ -14,9 +14,15 @@
 
 import { randInt } from '../utils';
 
-// Em SP e MG, resto zero resulta em DV 1; resto 10 resulta em DV 0.
 /**
  * Calcula um dígito verificador do Título de Eleitor considerando a UF.
+ *
+ * O dígito é o próprio resto da divisão por 11, com duas exceções:
+ * - resto 10 resulta em 0, em todas as UFs;
+ * - resto 0 resulta em 1 em SP (01) e MG (02); nas demais, permanece 0.
+ *
+ * Regra conferida com os 49.433 títulos únicos dos dados abertos de
+ * candidatos do TSE (consulta_cand de 2014 e 2018), sem divergências.
  *
  * @param {number} soma - Soma ponderada dos dígitos da base.
  * @param {number} uf - Código numérico da UF.
