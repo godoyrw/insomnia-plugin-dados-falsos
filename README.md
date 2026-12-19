@@ -464,96 +464,6 @@ Para compilar ou contribuir:
 
 ## Desenvolvimento
 
-### Estrutura do Projeto
-
-```
-.
-├── src/
-│   ├── main.ts                      # Entry point do plugin
-│   ├── types.ts                     # Interfaces compartilhadas
-│   ├── utils.ts                     # Funções utilitárias
-│   ├── constants/
-│   │   ├── names.ts                 # Nomes e sobrenomes brasileiros
-│   │   ├── locations.ts             # Cidades, estados, bairros, DDDs e timezones
-│   │   ├── business.ts              # Cargos, departamentos, sufixos, domínios
-│   │   ├── enums.ts                 # Status, planos, tipos, emojis
-│   │   ├── countries.ts             # Países, códigos ISO, telefones, moedas
-│   │   ├── http.ts                  # Status HTTP e valores comuns de headers
-│   │   ├── banking.ts                # Bancos FEBRABAN/COMPE e tipos de conta
-│   │   └── templateTags.ts           # Definição das 122 template tags
-│   └── generators/
-│       ├── address.ts               # CEP, logradouro, bairro, cidade, estado
-│       ├── allergy.ts               # Alergias
-│       ├── bancario.ts              # Agência, conta e Pix
-│       ├── boleto.ts                # Boletos sintéticos, linha digitável e validação
-│       ├── bloodType.ts             # Tipo sanguíneo
-│       ├── cnh.ts                   # CNH — geração e validação
-│       ├── cnpj.ts                  # CNPJ — geração e validação
-│       ├── cns.ts                   # CNS — geração e validação
-│       ├── company.ts               # Dados corporativos e informações sintéticas de RH
-│       ├── consentimentoLgpd.ts     # Registro sintético de consentimento para testes
-│       ├── contact.ts               # Email, telefone, celular, WhatsApp
-│       ├── content.ts               # Título, texto, emoji, cor, booleano
-│       ├── countries.ts             # Países, códigos ISO, moeda
-│       ├── cpf.ts                   # CPF — geração e validação
-│       ├── creditCard.ts            # Cartões de crédito sintéticos e Luhn
-│       ├── datetime.ts              # DateTime ISO e timezone
-│       ├── ecommerce.ts             # SKU, EAN, pedido, status, frete
-│       ├── education.ts             # Instituição, curso e dados acadêmicos
-│       ├── financial.ts             # Moeda, valor, plano, status, cupom
-│       ├── geo.ts                   # Latitude, longitude, IPv4, IPv6
-│       ├── healthPlan.ts            # Convênio de saúde
-│       ├── http.ts                  # Status HTTP, headers e identificadores de request
-│       ├── identifiers.ts           # UUID, ULID, API Key, JWT, senha, hash
-│       ├── identity.ts              # Nomes e dados demográficos
-│       ├── numeroProcesso.ts        # Processo judicial CNJ e DV módulo 97
-│       ├── passaporte.ts            # Número sintético de passaporte
-│       ├── ctps.ts                  # Identificador sintético da CTPS Digital
-│       ├── cin.ts                   # Número sintético da CIN
-│       ├── medicalRecordNumber.ts   # Número de prontuário
-│       ├── pis.ts                   # PIS/PASEP — geração e validação
-│       ├── professionalRegistration.ts # Conselhos profissionais
-│       ├── rg.ts                    # RG — geração e validação
-│       ├── tituloEleitor.ts         # Título de Eleitor
-│       └── vehicle.ts               # Placas veiculares
-├── test/
-│   ├── generators.test.ts           # Suite de 226 testes (100%)
-│   ├── stress.test.ts               # Teste de stress dos geradores
-│   ├── sandbox.test.ts              # Compatibilidade com o sandbox de plugins do Insomnia
-│   ├── terminal.ts                  # Runner interativo/direto das template tags
-│   ├── check_consistency.js         # Valida consistência do pacote e documentação
-│   └── server/
-│       ├── server.ts                # Endpoint local POST /test-tags
-│       ├── body.txt                # Body de exemplo com todas as tags, para o Insomnia
-│       └── server.test.ts           # Testes HTTP do servidor local (8 testes)
-├── .github/
-│   ├── dependabot.yml               # Atualizações mensais de dependências e actions
-│   ├── scripts/
-│   │   ├── check-package.js         # Confere o conteúdo do pacote npm
-│   │   └── release-notes.js         # Confere tag e versão e extrai notas do CHANGELOG
-│   └── workflows/
-│       ├── test.yml                 # CI: testes (Node 18 a 24), typecheck, build e pacote
-│       └── release.yml              # CD: publica no npm e cria release via tag
-├── assets/
-│   └── images/
-│       ├── icon.png
-│       ├── insomnia-plugin-dados-falsos.jpg
-│       ├── insomnia-plugin-dados-falsos-run.png
-│       ├── logo.png
-│       └── logo_full.png
-├── AGENTS.md
-├── AUDIT_PROTOCOL.md
-├── CHANGELOG.md
-├── package.json
-├── README.md
-├── DEVELOPMENT.md
-├── TESTING.md
-├── INSTALL.md
-├── CONTRIBUTING.md
-├── SECURITY.md
-└── LICENSE
-```
-
 ### Setup
 
 ```bash
@@ -565,7 +475,7 @@ npm test
 Guias para quem vai contribuir:
 
 - [CONTRIBUTING.md](CONTRIBUTING.md): fluxo de branches, commits e pull requests
-- [DEVELOPMENT.md](DEVELOPMENT.md): arquitetura, comandos e como adicionar uma tag
+- [DEVELOPMENT.md](DEVELOPMENT.md): [estrutura do projeto](DEVELOPMENT.md#estrutura-do-projeto), arquitetura, comandos e como adicionar uma tag
 - [TESTING.md](TESTING.md): testes, terminal e servidor local para conferir as tags no Insomnia
 
 ## Roadmap

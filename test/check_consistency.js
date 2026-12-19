@@ -61,24 +61,19 @@ if (unknownReadmeTags.length > 0) {
   failures.push(`README.md declara tags ausentes do catálogo: ${unknownReadmeTags.join(', ')}`);
 }
 
-for (const [label, content] of [
-  ['README.md', readme],
-  ['DEVELOPMENT.md', fs.readFileSync('DEVELOPMENT.md', 'utf8')],
-  ['AGENTS.md', fs.readFileSync('AGENTS.md', 'utf8')]
-]) {
-  const tree = content.match(/^├── assets\/\n│   └── images\/\n((?:│       [├└]── [^\n]+\n)+)/m);
-  const documentedAssets = tree
-    ? [...tree[1].matchAll(/[├└]── ([^\n]+)/g)].map(match => match[1]).sort()
-    : [];
-  const missingAssets = imageAssets.filter(name => !documentedAssets.includes(name));
-  const unknownAssets = documentedAssets.filter(name => !imageAssets.includes(name));
-
-  if (!tree || missingAssets.length > 0 || unknownAssets.length > 0) {
-    failures.push(
-      `${label} assets/images inconsistente: faltando [${missingAssets.join(', ')}], ` +
-      `inexistentes [${unknownAssets.join(', ')}]`
-    );
-  }
+// A árvore completa do projeto existe somente no DEVELOPMENT.md.
+const development = fs.readFileSync('DEVELOPMENT.md', 'utf8');
+const assetsTree = development.match(/^├── assets\/\n│   └── images\/\n((?:│       [├└]── [^\n]+\n)+)/m);
+const documentedAssets = assetsTree
+  ? [...assetsTree[1].matchAll(/[├└]── ([^\n]+)/g)].map(match => match[1])
+  : [];
+const missingAssets = imageAssets.filter(name => !documentedAssets.includes(name));
+const unknownAssets = documentedAssets.filter(name => !imageAssets.includes(name));
+if (missingAssets.length > 0 || unknownAssets.length > 0) {
+  failures.push(
+    `DEVELOPMENT.md assets/images inconsistente: faltando [${missingAssets.join(', ')}], ` +
+    `inexistentes [${unknownAssets.join(', ')}]`
+  );
 }
 
 if (testCount === 0) {
@@ -126,11 +121,9 @@ for (const [label, content] of Object.entries(docs)) {
 }
 
 const generatorFiles = fs.readdirSync('src/generators').filter(name => name.endsWith('.ts'));
-for (const label of ['README.md', 'DEVELOPMENT.md', 'AGENTS.md']) {
-  const missing = generatorFiles.filter(name => !docs[label].includes(`── ${name} `));
-  if (missing.length > 0) {
-    failures.push(`${label} não lista estes geradores: ${missing.join(', ')}`);
-  }
+const missingGenerators = generatorFiles.filter(name => !development.includes(`── ${name} `));
+if (missingGenerators.length > 0) {
+  failures.push(`DEVELOPMENT.md não lista estes geradores: ${missingGenerators.join(', ')}`);
 }
 
 // Sem aspas, o Insomnia trata o argumento como variável, e a tag falha ou ignora a opção.
