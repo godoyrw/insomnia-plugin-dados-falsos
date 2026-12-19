@@ -7,10 +7,17 @@
  * @module types
  */
 
-/** Contexto do Insomnia com acesso a variáveis de ambiente */
+/**
+ * Contexto do Insomnia com acesso a variáveis de ambiente.
+ *
+ * O Insomnia expõe as variáveis do Environment diretamente em `context`
+ * (ex.: `context.context.CPF_LIST`). Os formatos `context.environment` e `env`
+ * são mantidos por compatibilidade e para os runners de teste.
+ */
 export interface InsomniaContext {
   context?: {
     environment?: Record<string, string>;
+    [key: string]: unknown;
   };
   env?: Record<string, string>;
 }

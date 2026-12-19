@@ -32,7 +32,8 @@ cd insomnia-plugin-dados-falsos
 **2. Instale as dependências e compile**
 
 ```bash
-npm install
+npm ci
+npm run typecheck
 npm run build
 ```
 
@@ -78,7 +79,7 @@ Em qualquer campo de requisição use a sintaxe de template tag:
 {% uuid %}
 ```
 
-Veja o `README.md` para a lista completa de 121 tags.
+Veja o `README.md` para a lista completa de 122 tags.
 
 ---
 
@@ -171,4 +172,4 @@ Reinicie o Insomnia.
 
 ---
 
-Veja também: `README.md` · `DEVELOPMENT.md` · `CONTRIBUTING.md`
+Veja também: `README.md` · `DEVELOPMENT.md` · `CONTRIBUTING.md` · `AUDIT_PROTOCOL.md`

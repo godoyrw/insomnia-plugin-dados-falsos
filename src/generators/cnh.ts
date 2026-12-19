@@ -22,7 +22,7 @@ import { randInt } from '../utils';
  * @returns {string} Número de CNH válido com 11 dígitos.
  *
  * @example
- * genCnh() // "12345678909"
+ * genCnh() // "12345678900"
  */
 export function genCnh(): string {
   const digits = Array.from({ length: 9 }, () => randInt(0, 9));
@@ -62,7 +62,7 @@ export function genCnh(): string {
  * @returns {boolean} true se válido.
  *
  * @example
- * validarCnh("12345678909") // true
+ * validarCnh("12345678900") // true
  */
 export function validarCnh(cnh: string): boolean {
   if (!/^\d{11}$/.test(cnh)) return false;

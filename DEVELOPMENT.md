@@ -16,7 +16,7 @@
 │   │   ├── enums.ts                 # Status, planos, tipos, emojis
 │   │   ├── countries.ts             # Países, códigos ISO, telefones, moedas
 │   │   ├── http.ts                  # Status HTTP e valores comuns de headers
-│   │   └── templateTags.ts          # Definição das 121 template tags
+│   │   └── templateTags.ts          # Definição das 122 template tags
 │   └── generators/
 │       ├── identity.ts              # Nomes e dados demográficos
 │       ├── numeroProcesso.ts        # Processo judicial CNJ e DV módulo 97
@@ -33,6 +33,7 @@
 │       ├── contact.ts               # Email, telefone, celular, WhatsApp + listas
 │       ├── address.ts               # CEP, logradouro, bairro, cidade, estado, timezone
 │       ├── company.ts               # Dados corporativos e RH (salario, cargaHoraria, tipoContrato, matriculaFuncional, dataAdmissao)
+│       ├── consentimentoLgpd.ts     # Registro sintético de consentimento para testes
 │       ├── financial.ts             # Moeda, valor, plano, status, cupom
 │       ├── datetime.ts              # DateTime ISO
 │       ├── identifiers.ts           # UUID, ULID, API Key, JWT, senha, hash + UUID_LIST
@@ -52,17 +53,18 @@
 │       ├── education.ts             # Dados acadêmicos (instituição, curso, nível, status)
 │       └── creditCard.ts            # Cartões sintéticos, testes negativos e titular
 ├── test/
-│   ├── generators.test.ts           # Suite de 216 testes (100%)
+│   ├── generators.test.ts           # Suite de 220 testes (100%)
 │   ├── stress.test.ts               # Teste de stress dos geradores
+│   ├── sandbox.test.ts              # Compatibilidade com o sandbox de plugins do Insomnia
 │   ├── terminal.ts                  # Runner interativo/direto das template tags
+│   ├── check_consistency.js         # Valida consistência do pacote e documentação
 │   └── server/
 │       ├── server.ts                # Endpoint local para testar o body com todas as tags
-│       └── server.test.ts           # Testes HTTP do endpoint local (6 testes)
+│       └── server.test.ts           # Testes HTTP do endpoint local (7 testes)
 ├── dist/                            # Código compilado (gerado pelo build)
 ├── .github/workflows/
 │   ├── test.yml                     # CI — executa testes em todo push/PR
 │   └── release.yml                  # CD — publica no npm e cria release ao criar tag v*
-├── check_consistency.js             # Valida consistência do pacote e documentação
 ├── assets/
 │   └── images/
 │       ├── icon.png
@@ -78,6 +80,7 @@
 ├── TESTING.md
 ├── INSTALL.md
 ├── SECURITY.md
+├── AUDIT_PROTOCOL.md                # Protocolo de auditoria e evolução (antigo ABOUT.md)
 └── LICENSE
 ```
 
@@ -92,26 +95,30 @@
 ## Setup Inicial
 
 ```bash
-npm install    # instala devDependencies (typescript, tsx, @types/node)
+npm ci         # instala devDependencies de forma reproduzível (typescript, tsx, @types/node)
+npm run typecheck
 npm run build  # compila para dist/
-npm test       # executa 216 testes de geradores e 6 testes HTTP locais
+npm test       # executa 220 testes de geradores e 7 testes HTTP locais
 ```
 
 ## Comandos disponíveis
 
 | Comando | Descrição |
 |---|---|
+| `npm run typecheck` | `tsc --noEmit` no projeto + checagem estrita de `test/server/` |
 | `npm run build` | Compila TypeScript para `dist/` |
 | `npm run dev` | Watch mode — recompila ao salvar |
-| `npm test` | Executa a suite de testes uma vez |
+| `npm test` | Executa `check:consistency`, os 220 testes de geradores, os 7 testes HTTP locais e os testes do sandbox |
+| `npm run check:consistency` | Valida versão, contagem de tags e de testes contra o código |
 | `npm run test:terminal` | Explora e executa template tags no terminal |
 | `npm run test:server` | Executa os testes do endpoint local de tags |
+| `npm run test:sandbox` | Verifica as tags com as restrições do sandbox de plugins do Insomnia |
 | `npm run test:server:serve` | Inicia o servidor local em `127.0.0.1:3000` |
 | `npm run test:watch` | Recompila testes ao salvar |
 | `npm run test:stress` | 100 execuções consecutivas para detectar flakiness |
 | `npm run clean` | Remove `dist/` e arquivos compilados |
 
-O endpoint único `POST /test-tags` verifica se o body contém as 121 tags,
+O endpoint único `POST /test-tags` verifica se o body contém as 122 tags,
 valores não vazios e objetos JSON válidos para as tags que os retornam. Ele
 retorna o relatório de validação e os valores recebidos em `values`. Ele escuta
 somente em `127.0.0.1`; no Insomnia, use o body em modo Text/Raw e mantenha
@@ -207,16 +214,19 @@ import { genMeuDado } from '../generators/meuDado';
 
    - `README.md`: tabela da tag, exemplo JSON e contadores;
    - `TESTING.md`: escopo e quantidade de testes;
-   - `DEVELOPMENT.md`, `AGENTS.md` e `CONTRIBUTING.md`: estrutura, listas ou
-     regras que tenham mudado;
+   - `DEVELOPMENT.md`, `AGENTS.md`, `CONTRIBUTING.md` e `AUDIT_PROTOCOL.md`
+     (este último só se o processo mudar): estrutura, listas ou regras que
+     tenham mudado;
    - `src/main.ts` e `package.json`: contadores ou descrição pública, quando
      necessários.
 
 5. Compile e valide:
 
 ```bash
+npm run typecheck
 npm run build
 npm test
+npm run check:consistency
 ```
 
 Use `npm run test:stress` quando a feature introduzir aleatoriedade, limites ou
@@ -231,7 +241,7 @@ regras que possam gerar flakiness.
 - [ ] Tag registrada em `templateTags.ts`, com argumentos e descrição corretos
 - [ ] Testes de registro, formato e regras de negócio adicionados
 - [ ] Documentação, metadados e contadores sincronizados
-- [ ] `npm run build` e `npm test` concluídos com sucesso
+- [ ] `npm run typecheck`, `npm run build` e `npm test` concluídos com sucesso
 
 ## Padrões de Código
 
@@ -274,7 +284,7 @@ export function genMeuDado() { ... }
 
 - **Push para `main`/`production` ou PR** → `test.yml` executa `npm test`
 - **Tag `v*`** → `release.yml` executa testes, build, publicação npm e criação da release GitHub em sequência
-- O CI falha se `Score 100%` não aparecer no output dos testes
+- O CI falha se algum teste falhar (código de saída 1) ou se `Score 100%` não aparecer no output
 
 ## Licença
 

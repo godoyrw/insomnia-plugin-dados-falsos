@@ -26,6 +26,7 @@ import {
   genAge,
   genUsername
 } from '../generators/identity';
+import { genConsentimentoLgpd } from '../generators/consentimentoLgpd';
 
 // Importa geradores de documentos de identificação
 import { genCpf } from '../generators/cpf';
@@ -225,7 +226,7 @@ import {
 } from '../generators/creditCard';
 /**
  * Array de template tags exportado para o Insomnia
- * Contém todas as 121 tags organizadas por categoria
+ * Contém todas as 122 tags organizadas por categoria
  */
 export const templateTags: TemplateTag[] = [
   // ========================================================================
@@ -438,6 +439,17 @@ export const templateTags: TemplateTag[] = [
     description: 'Título de Eleitor válido',
     args: [],
     run: async () => genTituloEleitor()
+  },
+
+  // ========================================================================
+  // PRIVACIDADE E LGPD
+  // ========================================================================
+  {
+    name: 'consentimentoLgpd',
+    displayName: 'dados-falsos → consentimentoLgpd',
+    description: 'Registro JSON sintético para testes; não representa consentimento legal válido',
+    args: [],
+    run: async () => JSON.stringify(genConsentimentoLgpd())
   },
 
   // ========================================================================

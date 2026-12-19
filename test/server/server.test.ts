@@ -104,6 +104,7 @@ test('POST /test-tags lista campos ausentes, extras e inválidos', async () => {
   delete payload.nomeCompleto;
   payload.email = ' ';
   payload.cartaoCompleto = '{}';
+  payload.consentimentoLgpd = '{}';
   payload.extra = 'não esperado';
 
   const response = await sendRequest(baseUrl, 'POST', '/test-tags', JSON.stringify(payload));
@@ -113,8 +114,29 @@ test('POST /test-tags lista campos ausentes, extras e inválidos', async () => {
   assert.equal(response.body.ok, false);
   assert.deepEqual(response.body.missingFields, ['nomeCompleto']);
   assert.deepEqual(response.body.unexpectedFields, ['extra']);
-  assert.deepEqual(response.body.invalidFields, ['email', 'cartaoCompleto']);
+  assert.deepEqual(response.body.invalidFields, ['consentimentoLgpd', 'email', 'cartaoCompleto']);
   assert.deepEqual(response.body.values, payload);
+});
+
+test('POST /test-tags aceita variações de tags e aponta as inválidas', async () => {
+  const payload = { ...buildValidPayload(), cnpj__numerico: '12345678000195', cartaoCompleto__Visa: { sample: true } };
+  const accepted = await sendRequest(baseUrl, 'POST', '/test-tags', JSON.stringify(payload));
+
+  assert.equal(accepted.statusCode, 200);
+  assert.ok(isRecord(accepted.body));
+  assert.equal(accepted.body.variationFieldCount, 2);
+
+  const rejected = await sendRequest(
+    baseUrl,
+    'POST',
+    '/test-tags',
+    JSON.stringify({ ...payload, cnpj__numerico: '', cartaoCompleto__Visa: 'texto', inexistente__a: 'x', cpf__: 'x' })
+  );
+
+  assert.equal(rejected.statusCode, 422);
+  assert.ok(isRecord(rejected.body));
+  assert.deepEqual(rejected.body.invalidFields, ['cnpj__numerico', 'cartaoCompleto__Visa']);
+  assert.deepEqual(rejected.body.unexpectedFields, ['inexistente__a', 'cpf__']);
 });
 
 test('POST /test-tags rejeita JSON malformado', async () => {

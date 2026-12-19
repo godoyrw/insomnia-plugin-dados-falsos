@@ -234,8 +234,7 @@ export const TIMEZONES: string[] = [
   'America/Campo_Grande',
   // UTC-3 (maioria)
   'America/Sao_Paulo',
-  'America/Rio_de_Janeiro',  // mesmo fuso, variação regional
-  'America/Belém',
+  'America/Belem',
   'America/Fortaleza',
   'America/Recife',
   'America/Maceio',

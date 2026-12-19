@@ -34,7 +34,8 @@ export function genUuid(context?: InsomniaContext): string {
 
 /**
  * Gera ULID (Universally Unique Lexicographically Sortable Identifier)
- * Formato: 26 caracteres alfanuméricos (base32)
+ * Formato: 26 caracteres Crockford Base32 — 10 de timestamp (48 bits, em
+ * milissegundos) e 16 aleatórios (80 bits)
  * ULIDs são sortáveis e mais legíveis que UUIDs
  *
  * @returns {string} ULID válido
@@ -43,8 +44,13 @@ export function genUuid(context?: InsomniaContext): string {
  */
 export function genUlid(): string {
   const chars = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+  let timestamp = Date.now();
   let ulid = '';
-  for (let i = 0; i < 26; i++) ulid += chars[randInt(0, chars.length - 1)];
+  for (let i = 0; i < 10; i++) {
+    ulid = chars[timestamp % 32] + ulid;
+    timestamp = Math.floor(timestamp / 32);
+  }
+  for (let i = 0; i < 16; i++) ulid += chars[randInt(0, chars.length - 1)];
   return ulid;
 }
 
