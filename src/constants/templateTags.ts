@@ -58,8 +58,10 @@ import {
   genNeighborhood,
   genCity,
   genStateUf,
-  genTimezone
+  genTimezone,
+  genEnderecoCompleto
 } from '../generators/address';
+import { UF } from './locations';
 
 // Importa geradores de empresa
 import {
@@ -235,7 +237,7 @@ const ARG_QUANTIDADE: TemplateTagArg = {
 
 /**
  * Array de template tags exportado para o Insomnia
- * Contém todas as 122 tags organizadas por categoria
+ * Contém todas as 123 tags organizadas por categoria
  */
 export const templateTags: TemplateTag[] = [
   // ========================================================================
@@ -513,7 +515,7 @@ export const templateTags: TemplateTag[] = [
   // ========================================================================
   /**
    * Tags relacionadas a endereços brasileiros.
-   * Incluem CEP, logradouro, número, complemento, bairro, cidade e estado.
+   * Incluem CEP, logradouro, número, complemento, bairro, cidade, estado e endereço completo.
    */
   {
     name: 'cep',
@@ -577,6 +579,23 @@ export const templateTags: TemplateTag[] = [
     description: 'Estado (UF)',
     args: [],
     run: async () => genStateUf()
+  },
+  {
+    name: 'enderecoCompleto',
+    displayName: 'dados-falsos → enderecoCompleto',
+    description: 'Endereço em JSON com cidade, UF e CEP relacionados (capitais)',
+    args: [
+      {
+        displayName: 'UF',
+        type: 'enum',
+        options: [
+          { displayName: 'Aleatória', value: '' },
+          ...UF.map(sigla => ({ displayName: sigla, value: sigla }))
+        ],
+        defaultValue: ''
+      }
+    ],
+    run: async (_context, uf) => JSON.stringify(genEnderecoCompleto(String(uf ?? '')))
   },
 
   // ========================================================================
