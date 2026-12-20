@@ -6,7 +6,7 @@ Documentação completa sobre os testes de qualidade do plugin Dados Falsos.
 
 O projeto inclui uma suite de testes de qualidade que valida todos os geradores de dados. Os testes garantem que os dados gerados seguem os padrões brasileiros e formatos esperados.
 
-A suite cobre as 123 template tags do plugin com 232 testes de geradores, além de 8 testes HTTP para o endpoint local de integração. Os testes dos geradores verificam formato, regras de negócio e cenários de stress.
+A suite cobre as 123 template tags do plugin com 234 testes de geradores, além de 8 testes HTTP para o endpoint local de integração. Os testes dos geradores verificam formato, regras de negócio e cenários de stress.
 
 | Categoria | Escopo |
 |-----------|--------|
@@ -116,7 +116,7 @@ A opção experimental "Sandbox all plugin code" do Insomnia executa plugins iso
 
 ## Estrutura dos Testes
 
-Os 232 testes dos geradores estão em `test/generators.test.ts`. Os 8 testes HTTP do servidor local estão em `test/server/server.test.ts`.
+Os 234 testes dos geradores estão em `test/generators.test.ts`. Os 8 testes HTTP do servidor local estão em `test/server/server.test.ts`.
 
 ### Categorias de Testes
 
@@ -150,8 +150,8 @@ Os 232 testes dos geradores estão em `test/generators.test.ts`. Os 8 testes HTT
 ──────────────────────────────────────────────────
   Resultados
 ──────────────────────────────────────────────────
-  Total   232 testes
-  Passou  232
+  Total   234 testes
+  Passou  234
   Score   100%
 ──────────────────────────────────────────────────
 ```
@@ -177,9 +177,9 @@ Os 232 testes dos geradores estão em `test/generators.test.ts`. Os 8 testes HTT
 **Contato (12 testes)**
 - email (4), emailExemplo (2), telefone (2), celular (2), whatsapp (2)
 
-**Endereço (18 testes)**
+**Endereço (20 testes)**
 - cep (2), logradouro (2), numero (1), complemento (1), endereco (1), enderecoNumero (1)
-- bairro (1), cidade (1), estado (1), enderecoCompleto (6), timezone (1)
+- bairro (1), cidade (1), estado (1), enderecoCompleto (8), timezone (1)
 
 **Empresa e RH (13 testes)**
 - razaoSocial (2), nomeFantasia (1), emailCorporativo (2), cargo (1), departamento (1)
