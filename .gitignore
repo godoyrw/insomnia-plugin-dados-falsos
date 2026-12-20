@@ -11,4 +11,3 @@ test/**/*.js
 test/**/*.d.ts
 *.tgz
 .claude/*
-.dev/
