@@ -6,14 +6,14 @@ Este documento separa funcionalidades já entregues de propostas ainda pendentes
 
 | Prioridade | Proposta | Tag relacionada | Esforço | Escopo e observações |
 |---:|---|---|---|---|
-| 1 | Acrescentar 2 ou 3 cidades por estado além da capital | `enderecoCompleto` | Médio | Hoje a UF fixa devolve sempre a capital. Basta incluir linhas em `LOCALIDADES`, com as faixas de CEP conferidas em mais de uma fonte. O DF continua só com Brasília. |
-| 2 | Dar coerência aos campos do registro acadêmico | `registroAcademico` | Médio | Curso, nível e semestre são sorteados sem relação entre si e podem formar combinações improváveis. |
+| 1 | Dar coerência aos campos do registro acadêmico | `registroAcademico` | Médio | Curso, nível e semestre são sorteados sem relação entre si e podem formar combinações improváveis. |
 
 ## Concluído
 
 | Proposta | Tag relacionada | Conclusão |
 |---|---|---|
 | Gerar endereço completo correlacionado | `enderecoCompleto` | Publicada na 4.1.0, em 19/12/2026. Relaciona cidade, UF e CEP das 26 capitais estaduais e Brasília. O CEP está na faixa da cidade, mas pode não existir; rua e bairro não têm relação com ele. |
+| Acrescentar cidades além da capital | `enderecoCompleto` | Implementada em 20/12/2026, ainda não publicada. São 74 cidades. AC, DF e RR seguem só com a capital: as outras cidades conferidas no AC e em RR têm apenas CEP geral. |
 
 ## Critérios para implementar propostas
 

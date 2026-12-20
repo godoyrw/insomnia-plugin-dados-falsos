@@ -157,7 +157,7 @@ export function genTimezone(): string {
 /**
  * Gera endereço completo com cidade, UF e CEP relacionados.
  *
- * Sorteia uma capital e obtém dela a UF e a faixa do CEP. O CEP pode não existir,
+ * Sorteia a UF, depois uma cidade dela, e obtém da cidade a faixa do CEP. O CEP pode não existir,
  * e o logradouro e o bairro são nomes comuns, sem relação com ele.
  *
  * @param {string} [uf] - Sigla da UF; vazia ou omitida, sorteia entre todas
@@ -167,8 +167,9 @@ export function genTimezone(): string {
  * genEnderecoCompleto('PR') // { cep: "80240-317", ..., cidade: "Curitiba", uf: "PR" }
  */
 export function genEnderecoCompleto(uf?: string): EnderecoCompleto {
-  const sigla = (uf ?? '').trim().toUpperCase();
-  const opcoes = LOCALIDADES.filter(local => sigla === '' || local.uf === sigla);
+  // Sortear primeiro a UF evita que estados com mais cidades saiam com mais frequência.
+  const sigla = (uf ?? '').trim().toUpperCase() || pickRandom(UF);
+  const opcoes = LOCALIDADES.filter(local => local.uf === sigla);
   if (opcoes.length === 0) {
     throw new RangeError(`UF inválida: "${uf}"`);
   }

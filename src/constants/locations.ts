@@ -207,40 +207,91 @@ export interface Localidade {
 }
 
 /**
- * Capitais brasileiras com a UF e as faixas de CEP, usadas em `enderecoCompleto`.
+ * Cidades com a UF e as faixas de CEP, usadas em `enderecoCompleto`.
  *
- * Faixas comparadas entre tabelas públicas e conferidas com CEPs reais do
- * ViaCEP em 19/12/2026. Onde as tabelas divergem no fim da faixa, foi mantido
- * um limite conservador. Para incluir outra cidade, basta acrescentar uma linha.
+ * Contém as capitais e até duas outras cidades por estado. AC, DF e RR têm só a
+ * capital: as demais cidades conferidas no AC e em RR usam um CEP geral, sem CEP
+ * por logradouro.
+ *
+ * Faixas de tabelas públicas, conferidas com CEPs reais do ViaCEP em 19 e
+ * 20/12/2026. Onde houve divergência no fim da faixa, foi mantido um limite
+ * conservador. Para incluir outra cidade, confira a faixa e acrescente uma linha.
  */
 export const LOCALIDADES: readonly Localidade[] = [
   { cidade: 'Rio Branco', uf: 'AC', faixasCep: [[69900, 69923]] },
   { cidade: 'Maceió', uf: 'AL', faixasCep: [[57000, 57099]] },
+  { cidade: 'Arapiraca', uf: 'AL', faixasCep: [[57300, 57317]] },
+  { cidade: 'Palmeira dos Índios', uf: 'AL', faixasCep: [[57600, 57609]] },
   { cidade: 'Macapá', uf: 'AP', faixasCep: [[68900, 68914]] },
+  { cidade: 'Santana', uf: 'AP', faixasCep: [[68925, 68939]] },
   { cidade: 'Manaus', uf: 'AM', faixasCep: [[69000, 69099]] },
+  { cidade: 'Parintins', uf: 'AM', faixasCep: [[69150, 69157]] },
+  { cidade: 'Itacoatiara', uf: 'AM', faixasCep: [[69100, 69109]] },
   { cidade: 'Salvador', uf: 'BA', faixasCep: [[40000, 42599]] },
+  { cidade: 'Feira de Santana', uf: 'BA', faixasCep: [[44000, 44099]] },
+  { cidade: 'Vitória da Conquista', uf: 'BA', faixasCep: [[45000, 45099]] },
   { cidade: 'Fortaleza', uf: 'CE', faixasCep: [[60000, 61599]] },
+  { cidade: 'Caucaia', uf: 'CE', faixasCep: [[61600, 61676]] },
+  { cidade: 'Juazeiro do Norte', uf: 'CE', faixasCep: [[63000, 63079]] },
   { cidade: 'Brasília', uf: 'DF', faixasCep: [[70000, 72799], [73000, 73699]] },
   { cidade: 'Vitória', uf: 'ES', faixasCep: [[29000, 29099]] },
+  { cidade: 'Vila Velha', uf: 'ES', faixasCep: [[29100, 29129]] },
+  { cidade: 'Serra', uf: 'ES', faixasCep: [[29160, 29184]] },
   { cidade: 'Goiânia', uf: 'GO', faixasCep: [[74000, 74899]] },
+  { cidade: 'Aparecida de Goiânia', uf: 'GO', faixasCep: [[74900, 74999]] },
+  { cidade: 'Anápolis', uf: 'GO', faixasCep: [[75000, 75149]] },
   { cidade: 'São Luís', uf: 'MA', faixasCep: [[65000, 65099]] },
+  { cidade: 'Imperatriz', uf: 'MA', faixasCep: [[65900, 65919]] },
+  { cidade: 'Caxias', uf: 'MA', faixasCep: [[65600, 65609]] },
   { cidade: 'Cuiabá', uf: 'MT', faixasCep: [[78000, 78099]] },
+  { cidade: 'Várzea Grande', uf: 'MT', faixasCep: [[78110, 78164]] },
+  { cidade: 'Rondonópolis', uf: 'MT', faixasCep: [[78700, 78750]] },
   { cidade: 'Campo Grande', uf: 'MS', faixasCep: [[79000, 79124]] },
+  { cidade: 'Dourados', uf: 'MS', faixasCep: [[79800, 79849]] },
+  { cidade: 'Três Lagoas', uf: 'MS', faixasCep: [[79600, 79649]] },
   { cidade: 'Belo Horizonte', uf: 'MG', faixasCep: [[30000, 31999]] },
+  { cidade: 'Uberlândia', uf: 'MG', faixasCep: [[38400, 38438]] },
+  { cidade: 'Juiz de Fora', uf: 'MG', faixasCep: [[36000, 36099]] },
   { cidade: 'Belém', uf: 'PA', faixasCep: [[66000, 66999]] },
+  { cidade: 'Ananindeua', uf: 'PA', faixasCep: [[67000, 67199]] },
+  { cidade: 'Santarém', uf: 'PA', faixasCep: [[68000, 68099]] },
   { cidade: 'João Pessoa', uf: 'PB', faixasCep: [[58000, 58099]] },
+  { cidade: 'Campina Grande', uf: 'PB', faixasCep: [[58400, 58439]] },
+  { cidade: 'Patos', uf: 'PB', faixasCep: [[58700, 58708]] },
   { cidade: 'Curitiba', uf: 'PR', faixasCep: [[80000, 82999]] },
+  { cidade: 'Londrina', uf: 'PR', faixasCep: [[86000, 86099]] },
+  { cidade: 'Maringá', uf: 'PR', faixasCep: [[87000, 87109]] },
   { cidade: 'Recife', uf: 'PE', faixasCep: [[50000, 52999]] },
+  { cidade: 'Jaboatão dos Guararapes', uf: 'PE', faixasCep: [[54000, 54499]] },
+  { cidade: 'Caruaru', uf: 'PE', faixasCep: [[55000, 55099]] },
   { cidade: 'Teresina', uf: 'PI', faixasCep: [[64000, 64099]] },
+  { cidade: 'Parnaíba', uf: 'PI', faixasCep: [[64200, 64219]] },
+  { cidade: 'Picos', uf: 'PI', faixasCep: [[64600, 64608]] },
   { cidade: 'Rio de Janeiro', uf: 'RJ', faixasCep: [[20000, 23799]] },
+  { cidade: 'Niterói', uf: 'RJ', faixasCep: [[24000, 24399]] },
+  { cidade: 'Campos dos Goytacazes', uf: 'RJ', faixasCep: [[28000, 28099]] },
   { cidade: 'Natal', uf: 'RN', faixasCep: [[59000, 59139]] },
+  { cidade: 'Mossoró', uf: 'RN', faixasCep: [[59600, 59649]] },
+  { cidade: 'Parnamirim', uf: 'RN', faixasCep: [[59140, 59161]] },
   { cidade: 'Porto Alegre', uf: 'RS', faixasCep: [[90000, 91999]] },
+  { cidade: 'Caxias do Sul', uf: 'RS', faixasCep: [[95000, 95124]] },
+  { cidade: 'Pelotas', uf: 'RS', faixasCep: [[96000, 96099]] },
   { cidade: 'Porto Velho', uf: 'RO', faixasCep: [[76800, 76834]] },
+  { cidade: 'Ji-Paraná', uf: 'RO', faixasCep: [[76900, 76914]] },
+  { cidade: 'Ariquemes', uf: 'RO', faixasCep: [[76870, 76878]] },
   { cidade: 'Boa Vista', uf: 'RR', faixasCep: [[69300, 69339]] },
   { cidade: 'Florianópolis', uf: 'SC', faixasCep: [[88000, 88099]] },
+  { cidade: 'Joinville', uf: 'SC', faixasCep: [[89200, 89239]] },
+  { cidade: 'Blumenau', uf: 'SC', faixasCep: [[89000, 89079]] },
   { cidade: 'São Paulo', uf: 'SP', faixasCep: [[1000, 5999], [8000, 8499]] },
+  { cidade: 'Campinas', uf: 'SP', faixasCep: [[13000, 13139]] },
+  { cidade: 'Santos', uf: 'SP', faixasCep: [[11000, 11199]] },
   { cidade: 'Aracaju', uf: 'SE', faixasCep: [[49000, 49098]] },
-  { cidade: 'Palmas', uf: 'TO', faixasCep: [[77000, 77249]] }
+  { cidade: 'Nossa Senhora do Socorro', uf: 'SE', faixasCep: [[49150, 49164]] },
+  { cidade: 'Itabaiana', uf: 'SE', faixasCep: [[49500, 49511]] },
+  { cidade: 'Palmas', uf: 'TO', faixasCep: [[77000, 77249]] },
+  { cidade: 'Araguaína', uf: 'TO', faixasCep: [[77800, 77834]] },
+  { cidade: 'Gurupi', uf: 'TO', faixasCep: [[77400, 77448]] }
 ];
 
 /** Tipos de logradouro usados em `enderecoCompleto`. */

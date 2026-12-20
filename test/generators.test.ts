@@ -829,6 +829,28 @@ test('enderecoCompleto: deve respeitar cada UF informada', () => {
   }
 });
 
+test('enderecoCompleto: UF aleatória deve sortear os estados por igual', () => {
+  const total = 27000;
+  const contagem = new Map<string, number>();
+  for (let i = 0; i < total; i++) {
+    const { uf } = genEnderecoCompleto();
+    contagem.set(uf, (contagem.get(uf) ?? 0) + 1);
+  }
+  for (const uf of UF) {
+    const vezes = contagem.get(uf) ?? 0;
+    // Esperado: 1000 por UF, com desvio padrão próximo de 31.
+    assert(vezes > 750 && vezes < 1250, `UF ${uf} saiu ${vezes} vezes em ${total}`);
+  }
+});
+
+test('enderecoCompleto: UF fixa deve sortear todas as cidades dela', () => {
+  for (const uf of UF) {
+    const esperadas = LOCALIDADES.filter(local => local.uf === uf).map(local => local.cidade);
+    const geradas = new Set(Array.from({ length: 200 }, () => genEnderecoCompleto(uf).cidade));
+    assert(geradas.size === esperadas.length && esperadas.every(cidade => geradas.has(cidade)), `UF ${uf}: ${Array.from(geradas).join(", ")}`);
+  }
+});
+
 test('enderecoCompleto: deve recusar UF inexistente', () => {
   assert.throws(() => genEnderecoCompleto('XX'), RangeError);
 });
