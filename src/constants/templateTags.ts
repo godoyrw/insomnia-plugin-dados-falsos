@@ -583,7 +583,7 @@ export const templateTags: TemplateTag[] = [
   {
     name: 'enderecoCompleto',
     displayName: 'dados-falsos → enderecoCompleto',
-    description: 'Endereço em JSON com cidade, UF e CEP relacionados (capitais)',
+    description: 'Endereço em JSON com cidade, UF e CEP relacionados',
     args: [
       {
         displayName: 'UF',

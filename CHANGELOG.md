@@ -7,6 +7,9 @@ e este projeto segue [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+### Changed
+- `enderecoCompleto` passa a sortear entre 74 cidades: as capitais e até duas outras por estado. Uma UF fixa deixa de devolver sempre a capital, exceto em AC, DF e RR. Sem UF informada, todos os estados têm a mesma chance.
+
 ## [4.1.0] - 2026-12-19
 
 ### Added

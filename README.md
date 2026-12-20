@@ -20,7 +20,7 @@
   ![Zero Dependencies](https://img.shields.io/badge/0-Production%20Dependencies-2ea44f)
   ![Official Algorithms](https://img.shields.io/badge/Algorithms-Official-6f42c1)
   ![123 Template Tags](https://img.shields.io/badge/Template%20Tags-123-orange)
-  ![232 Tests](https://img.shields.io/badge/Tests-232%20Passing-success)
+  ![234 Tests](https://img.shields.io/badge/Tests-234%20Passing-success)
   [![Known Vulnerabilities](https://snyk.io/test/github/godoyrw/insomnia-plugin-dados-falsos/badge.svg)](https://snyk.io/test/github/godoyrw/insomnia-plugin-dados-falsos)
   [![Tests](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/test.yml/badge.svg)](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/test.yml)
   [![Release](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/release.yml/badge.svg)](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/release.yml)
@@ -269,7 +269,7 @@ Cada tag devolve um objeto JSON, por isso vai **sem** aspas ao redor:
 }
 ```
 
-**Como funciona:** a tag sorteia uma capital, e dela saem a UF e a faixa em que o CEP é gerado.
+**Como funciona:** a tag sorteia um estado (ou usa a UF que você escolheu), depois uma cidade dele, e gera o CEP na faixa dessa cidade.
 
 | Campos | Combinam? |
 |---|---|
@@ -279,7 +279,7 @@ Cada tag devolve um objeto JSON, por isso vai **sem** aspas ao redor:
 
 - **Serve para** testar cadastros, cálculo de frete por faixa de CEP e regras por estado.
 - **Não serve para** testar consulta de CEP: serviços como ViaCEP e Correios podem não encontrar o CEP ou devolver outra rua. Nesse caso, use um CEP real conhecido.
-- **Cidades:** somente as 26 capitais estaduais e Brasília. Por isso, a mesma UF devolve sempre a mesma cidade: `'PR'` é sempre Curitiba.
+- **Cidades:** são 74, entre as capitais e até duas outras cidades por estado. `'PR'`, por exemplo, sorteia entre Curitiba, Londrina e Maringá. O Amapá tem duas cidades; Acre, Distrito Federal e Roraima têm só a capital.
 - **Cada uso da tag gera um endereço novo.** Para ter os campos do mesmo endereço, use o objeto inteiro.
 - Uma UF que não existe, como `'XX'`, resulta em erro.
 
