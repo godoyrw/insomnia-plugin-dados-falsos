@@ -7,8 +7,6 @@ e este projeto segue [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
-## [4.3.0] - 2026-12-22
-
 ### Added
 - Tag `pixCopiaECola`: Pix copia e cola (BR Code estático) com chave aleatória sintética, valor, recebedor, cidade, txid e CRC16 válido.
 - Tag `chaveNfe`: chave de acesso de NF-e ou NFC-e com 44 dígitos e DV, com escolha opcional de UF e modelo. A nota não existe na SEFAZ.
