@@ -53,6 +53,9 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
+          # O exemplo oficial de trusted publishing do npm mantém o registry-url;
+          # sem ele, o npm não autentica pelo OIDC e falha com ENEEDAUTH.
+          registry-url: https://registry.npmjs.org/
           # O job que publica não reutiliza cache de outras execuções.
           package-manager-cache: false
 
