@@ -40,6 +40,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment: npm
+    # Trusted publishing: o npm troca o token OIDC do GitHub por uma credencial
+    # de uso único e gera o provenance. Nenhum token do npm fica guardado.
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@v7
         with:
@@ -48,17 +53,18 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
-          registry-url: https://registry.npmjs.org/
           # O job que publica não reutiliza cache de outras execuções.
           package-manager-cache: false
+
+      # Trusted publishing exige npm 11.5.1 ou superior.
+      - name: Update npm
+        run: npm install --global npm@11
 
       - run: npm ci
       - run: npm run build
       - run: npm run check:package
 
       - run: npm publish --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
   create-github-release:
     needs: publish-npm

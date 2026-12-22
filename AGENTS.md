@@ -282,6 +282,7 @@ Toda alteração deve manter estes arquivos sincronizados:
 - **Push para `production` ou PR** → `test.yml`: `npm test` em Node.js 18, 20, 22 e 24; typecheck, build e `check:package` no 24
 - **Tag `v*`** → `release.yml`: verificação da tag, testes, build, publicação npm e criação da release GitHub
   - A tag precisa apontar para um commit da `production` e corresponder à versão do `package.json`
+  - Publicação por trusted publishing (OIDC, environment `npm`), com provenance; sem token do npm em secrets
   - O `CHANGELOG.md` precisa ter a seção `## [X.Y.Z]` da versão, usada como notas da release. Registre as mudanças em `[Unreleased]`; o mantenedor cria a seção da versão no release
 
 ---

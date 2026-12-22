@@ -7,6 +7,9 @@ e este projeto segue [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+### Changed
+- A publicação no npm passa a usar trusted publishing (OIDC do GitHub Actions) com provenance, no lugar do token fixo `NPM_TOKEN`.
+
 ## [4.2.0] - 2026-12-20
 
 ### Changed

@@ -273,6 +273,7 @@ export function genMeuDado() { ... }
 
 - **Push para `production` ou PR** → `test.yml` executa `npm test` em Node.js 18, 20, 22 e 24, além de typecheck, build e `check:package`
 - **Tag `v*`** → `release.yml` verifica a tag, executa os testes, publica no npm e cria a release GitHub
+- A publicação usa trusted publishing: o npm aceita o token OIDC do job `publish-npm` (workflow `release.yml`, environment `npm`) e gera o provenance. Não há token do npm nos secrets do repositório
 - Registre as mudanças em `[Unreleased]` no `CHANGELOG.md`. No release, o mantenedor atualiza a versão e move o conteúdo para `[X.Y.Z] - AAAA-MM-DD`; sem essa seção, o `npm test` e a publicação falham
 
 ## Licença
