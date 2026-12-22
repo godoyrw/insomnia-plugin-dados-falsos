@@ -185,10 +185,16 @@ import {
 
 // Importa geradores veiculares
 import {
+  genChassi,
   genPlaca,
   genPlacaAntiga,
-  genPlacaMercosul
+  genPlacaMercosul,
+  genRenavam
 } from '../generators/vehicle';
+
+// Importa geradores fiscais
+import { genChaveNfe } from '../generators/nfe';
+import { genInscricaoEstadual } from '../generators/inscricaoEstadual';
 
 // Importa geradores bancários
 import {
@@ -206,6 +212,7 @@ import {
   genCodigoBarrasBoleto,
   genLinhaDigitavelBoleto
 } from '../generators/boleto';
+import { genPixCopiaECola } from '../generators/pix';
 
 // Importa geradores de educação
 import {
@@ -237,7 +244,7 @@ const ARG_QUANTIDADE: TemplateTagArg = {
 
 /**
  * Array de template tags exportado para o Insomnia
- * Contém todas as 123 tags organizadas por categoria
+ * Contém todas as 128 tags organizadas por categoria
  */
 export const templateTags: TemplateTag[] = [
   // ========================================================================
@@ -1162,6 +1169,72 @@ export const templateTags: TemplateTag[] = [
     args: [],
     run: async () => genPlacaMercosul()
   },
+  {
+    name: 'renavam',
+    displayName: 'dados-falsos → renavam',
+    description: 'RENAVAM com 11 dígitos e DV válido',
+    args: [],
+    run: async () => genRenavam()
+  },
+  {
+    name: 'chassi',
+    displayName: 'dados-falsos → chassi',
+    description: 'Chassi (VIN) de 17 caracteres de montadora brasileira, com DV na posição 9',
+    args: [],
+    run: async () => genChassi()
+  },
+
+  // ========================================================================
+  // FISCAL
+  // ========================================================================
+  /**
+   * Tags de documentos fiscais.
+   * Inclui chave de acesso de NF-e/NFC-e e inscrição estadual por UF.
+   */
+  {
+    name: 'chaveNfe',
+    displayName: 'dados-falsos → chaveNfe',
+    description: 'Chave de acesso de NF-e ou NFC-e com 44 dígitos e DV válido (nota inexistente)',
+    args: [
+      {
+        displayName: 'UF',
+        type: 'enum',
+        options: [
+          { displayName: 'Aleatória', value: '' },
+          ...UF.map(sigla => ({ displayName: sigla, value: sigla }))
+        ],
+        defaultValue: ''
+      },
+      {
+        displayName: 'Modelo',
+        type: 'enum',
+        options: [
+          { displayName: 'Aleatório', value: '' },
+          { displayName: '55 — NF-e', value: '55' },
+          { displayName: '65 — NFC-e', value: '65' }
+        ],
+        defaultValue: ''
+      }
+    ],
+    run: async (_context, uf, modelo) => genChaveNfe(String(uf ?? ''), String(modelo ?? ''))
+  },
+  {
+    name: 'inscricaoEstadual',
+    displayName: 'dados-falsos → inscricaoEstadual',
+    description: 'Inscrição estadual com DV válido pelas regras da UF, somente dígitos',
+    args: [
+      {
+        displayName: 'UF',
+        type: 'enum',
+        options: [
+          { displayName: 'Aleatória', value: '' },
+          ...UF.map(sigla => ({ displayName: sigla, value: sigla }))
+        ],
+        defaultValue: ''
+      }
+    ],
+    run: async (_context, uf) => genInscricaoEstadual(String(uf ?? ''))
+  },
 
   // ========================================================================
   // BANCÁRIO
@@ -1225,6 +1298,13 @@ export const templateTags: TemplateTag[] = [
     description: 'Chave Pix de telefone no formato internacional +55',
     args: [],
     run: async () => genChavePixTelefone()
+  },
+  {
+    name: 'pixCopiaECola',
+    displayName: 'dados-falsos → pixCopiaECola',
+    description: 'Pix copia e cola (BR Code estático) com chave aleatória sintética e CRC16 válido',
+    args: [],
+    run: async () => genPixCopiaECola()
   },
   {
     name: 'linhaDigitavel',

@@ -16,7 +16,7 @@
 │   │   ├── enums.ts                 # Status, planos, tipos, emojis
 │   │   ├── countries.ts             # Países, códigos ISO, telefones, moedas
 │   │   ├── http.ts                  # Status HTTP e valores comuns de headers
-│   │   └── templateTags.ts          # Definição das 123 template tags
+│   │   └── templateTags.ts          # Definição das 128 template tags
 │   └── generators/
 │       ├── identity.ts              # Nomes e dados demográficos
 │       ├── numeroProcesso.ts        # Processo judicial CNJ e DV módulo 97
@@ -29,7 +29,9 @@
 │       ├── cin.ts                   # Número sintético da CIN
 │       ├── pis.ts                   # PIS/PASEP — geração, validação
 │       ├── cns.ts                   # CNS — geração, validação
-│       ├── vehicle.ts               # Placas veiculares
+│       ├── vehicle.ts               # Placas veiculares, RENAVAM e chassi (VIN)
+│       ├── nfe.ts                   # Chave de acesso de NF-e/NFC-e e DV módulo 11
+│       ├── inscricaoEstadual.ts     # Inscrição estadual das 27 UFs e seus DVs
 │       ├── contact.ts               # Email, telefone, celular, WhatsApp
 │       ├── address.ts               # CEP, logradouro, bairro, cidade, estado, timezone
 │       ├── company.ts               # Dados corporativos e RH (salario, cargaHoraria, tipoContrato, matriculaFuncional, dataAdmissao)
@@ -50,10 +52,11 @@
 │       ├── tituloEleitor.ts         # Título de Eleitor
 │       ├── bancario.ts              # Dados bancários (agência, conta, pix)
 │       ├── boleto.ts                # Boletos sintéticos, linha digitável e validação
+│       ├── pix.ts                   # Pix copia e cola (BR Code) e CRC16
 │       ├── education.ts             # Dados acadêmicos (instituição, curso, nível, status)
 │       └── creditCard.ts            # Cartões sintéticos, testes negativos e titular
 ├── test/
-│   ├── generators.test.ts           # Suite de 234 testes (100%)
+│   ├── generators.test.ts           # Suite de 253 testes (100%)
 │   ├── stress.test.ts               # Teste de stress dos geradores
 │   ├── sandbox.test.ts              # Compatibilidade com o sandbox de plugins do Insomnia
 │   ├── terminal.ts                  # Runner interativo/direto das template tags
@@ -107,7 +110,7 @@
 npm ci         # instala devDependencies de forma reproduzível (typescript, tsx, @types/node)
 npm run typecheck
 npm run build  # compila para dist/
-npm test       # executa 234 testes de geradores e 8 testes HTTP locais
+npm test       # executa 253 testes de geradores e 8 testes HTTP locais
 ```
 
 ## Comandos disponíveis
@@ -117,7 +120,7 @@ npm test       # executa 234 testes de geradores e 8 testes HTTP locais
 | `npm run typecheck` | `tsc --noEmit` no projeto + checagem estrita de `test/server/` |
 | `npm run build` | Compila TypeScript para `dist/` |
 | `npm run dev` | Watch mode — recompila ao salvar |
-| `npm test` | Executa `check:consistency`, os 234 testes de geradores, os 8 testes HTTP locais e os testes do sandbox |
+| `npm test` | Executa `check:consistency`, os 253 testes de geradores, os 8 testes HTTP locais e os testes do sandbox |
 | `npm run check:consistency` | Valida versão, contagem de tags e de testes contra o código |
 | `npm run test:terminal` | Explora e executa template tags no terminal |
 | `npm run test:server` | Executa os testes do endpoint local de tags |

@@ -4,9 +4,9 @@
 
 > ### <b>Gere dados sintéticos brasileiros com validação<br>oficial diretamente nas <i>Template Tags</i> do Insomnia.</b>
 
-✔ CPF &nbsp;✔ CNPJ 2026 &nbsp;✔ CNH &nbsp;✔ CNS &nbsp;✔ PIS &nbsp;✔ RG &nbsp;✔ CEP &nbsp;✔ UUID &nbsp;✔ JWT &nbsp;✔ Placas Mercosul &nbsp;✔ Cartões de Crédito
+✔ CPF &nbsp;✔ CNPJ 2026 &nbsp;✔ CNH &nbsp;✔ CNS &nbsp;✔ PIS &nbsp;✔ RG &nbsp;✔ CEP &nbsp;✔ UUID &nbsp;✔ JWT &nbsp;✔ Placas Mercosul &nbsp;✔ RENAVAM &nbsp;✔ Inscrição Estadual &nbsp;✔ NF-e &nbsp;✔ Pix Copia e Cola &nbsp;✔ Cartões de Crédito
 
-**123 Template Tags &nbsp;·&nbsp; 0 dependências de produção &nbsp;·&nbsp; Plugin em TypeScript**
+**128 Template Tags &nbsp;·&nbsp; 0 dependências de produção &nbsp;·&nbsp; Plugin em TypeScript**
 
 <div>
 
@@ -19,8 +19,8 @@
   ![LGPD Friendly](https://img.shields.io/badge/LGPD-Friendly-0052cc)
   ![Zero Dependencies](https://img.shields.io/badge/0-Production%20Dependencies-2ea44f)
   ![Official Algorithms](https://img.shields.io/badge/Algorithms-Official-6f42c1)
-  ![123 Template Tags](https://img.shields.io/badge/Template%20Tags-123-orange)
-  ![234 Tests](https://img.shields.io/badge/Tests-234%20Passing-success)
+  ![128 Template Tags](https://img.shields.io/badge/Template%20Tags-128-orange)
+  ![253 Tests](https://img.shields.io/badge/Tests-253%20Passing-success)
   [![Known Vulnerabilities](https://snyk.io/test/github/godoyrw/insomnia-plugin-dados-falsos/badge.svg)](https://snyk.io/test/github/godoyrw/insomnia-plugin-dados-falsos)
   [![Tests](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/test.yml/badge.svg)](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/test.yml)
   [![Release](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/release.yml/badge.svg)](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/release.yml)
@@ -69,6 +69,8 @@ Exemplos de valores gerados:
 {% pis %}              → 12345678900
 {% placa %}            → ABC1D23
 {% placaMercosul %}    → BRA1A23
+{% renavam %}          → 63925292891
+{% inscricaoEstadual 'SP' %} → 110042490114
 {% uuid %}             → 550e8400-e29b-41d4-a716-446655440000
 {% tokenJwt %}         → eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
 {% datetimeIso %}      → 2026-07-16T14:35:20Z
@@ -167,6 +169,19 @@ nem garante conformidade com a LGPD.
 | `{% placa %}` | Placa aleatória (antiga ou Mercosul) | ABC1234 |
 | `{% placaAntiga %}` | Formato antigo AAA9999 | ABC1234 |
 | `{% placaMercosul %}` | Formato Mercosul AAA9A99 | ABC1D23 |
+| `{% renavam %}` | RENAVAM com 11 dígitos e DV (DENATRAN) | 63925292891 |
+| `{% chassi %}` | Chassi (VIN) de 17 caracteres, montadora brasileira, DV na posição 9 | 9BWZZZ372VT004251 |
+
+### Fiscal
+
+| Tag | Descrição | Exemplo |
+|---|---|---|
+| `{% chaveNfe %}` | Chave de acesso de NF-e ou NFC-e, 44 dígitos com DV | 35261112345678000195550010000012341123456781 |
+| `{% chaveNfe 'SP', '65' %}` | Chave com UF e modelo escolhidos (55 NF-e, 65 NFC-e) | 35261112345678000195650010000012341123456784 |
+| `{% inscricaoEstadual %}` | Inscrição estadual de UF sorteada, com DV pela regra da UF | 110042490114 |
+| `{% inscricaoEstadual 'MG' %}` | Inscrição estadual da UF escolhida | 0623079040081 |
+
+A chave de NF-e tem UF, mês de emissão (últimos 24 meses), CNPJ do emitente e DV válidos, mas a nota não existe na SEFAZ. A inscrição estadual segue o formato vigente e o cálculo de cada uma das 27 UFs, somente com dígitos.
 
 ### Bancário
 
@@ -180,11 +195,14 @@ nem garante conformidade com a LGPD.
 | `{% chavePixCpf %}` | Chave Pix CPF válida (11 dígitos) | 12345678909 |
 | `{% chavePixEmail %}` | Chave Pix de e-mail válida | ana.souza.1234@example.invalid |
 | `{% chavePixTelefone %}` | Chave Pix de telefone no formato E.164 | +5511998765432 |
+| `{% pixCopiaECola %}` | Pix copia e cola (BR Code estático) com chave aleatória e CRC16 | `00020126580014br.gov.bcb.pix0136...6304A1B2` |
 | `{% linhaDigitavel %}` | Linha digitável bancária sintética com 47 dígitos e DVs | `34198.80590 09681.458726 08761.537565 5 18710022749584` |
 | `{% codigoBarrasBoleto %}` | Código de barras bancário sintético com 44 dígitos e DV geral | `34195187100227495848805909681458720876153756` |
 | `{% boletoCompleto %}` | Objeto JSON com linha digitável e código de barras correlacionados | `{"codigoBarras":"34195187100227495848805909681458720876153756","linhaDigitavel":"34198.80590 09681.458726 08761.537565 5 18710022749584"}` |
 
 Os boletos são apropriados para validar formato e dígitos verificadores em testes; não correspondem a cobranças registradas nem podem ser usados para pagamento.
+
+O `pixCopiaECola` usa sempre uma chave aleatória (UUID) sintética, para que um pagamento feito por engano não chegue a uma chave de CPF, e-mail ou telefone de alguém. Valor, nome do recebedor, cidade e txid são sorteados.
 
 ### Cartão de Crédito
 
@@ -430,12 +448,17 @@ Os validadores são usados nos testes do plugin para conferir os valores gerados
 | CNS — Cartão Nacional de Saúde | `numeroCNS` | ✅ | ✅ | Ministério da Saúde — módulo 11 |
 | Processo judicial | `numeroProcesso` | ✅ | ✅ | CNJ — módulo 97 |
 | Placa antiga (AAA9999) e Mercosul (AAA9A99) | `placa`, `placaAntiga`, `placaMercosul` | ✅ | ✅ | CONTRAN — formato |
+| RENAVAM | `renavam` | ✅ | ✅ | DENATRAN — módulo 11 |
+| Chassi (VIN) | `chassi` | ✅ | ✅ | ISO 3779 — DV da posição 9 no cálculo norte-americano |
+| Chave de acesso de NF-e e NFC-e | `chaveNfe` | ✅ | ✅ | SEFAZ (MOC) — módulo 11 |
+| Inscrição estadual | `inscricaoEstadual` | ✅ | ✅ | SINTEGRA — regra de cada UF |
+| Pix copia e cola (BR Code) | `pixCopiaECola` | ✅ | ✅ | Banco Central — EMV, CRC16-CCITT |
 | Cartão de crédito | `numeroCartao`, `cartaoCompleto` | ✅ | ✅ | Luhn — módulo 10 |
 | Boleto bancário | `linhaDigitavel`, `codigoBarrasBoleto`, `boletoCompleto` | ✅ | ✅ | Módulos 10 e 11 |
 | EAN-13 | `ean` | ✅ | ✅ | GS1 — módulo 10 |
 | UUID v4 | `uuid`, `pixAleatoria` | ✅ | ✅ | RFC 4122 / RFC 9562 |
 
-Boletos gerados são dados estruturais sintéticos, com campo livre aleatório; não representam cobranças registradas e não podem ser pagos.
+Boletos gerados são dados estruturais sintéticos, com campo livre aleatório; não representam cobranças registradas e não podem ser pagos. As chaves de NF-e não correspondem a notas emitidas na SEFAZ. O Brasil não exige o DV da posição 9 do chassi; ele é incluído para que o valor passe também em validadores mais estritos.
 
 ### Somente formato
 
@@ -458,7 +481,7 @@ Os documentos que possuem dígitos verificadores implementam integralmente
 as regras oficiais de validação definidas pelos respectivos órgãos reguladores e entidades normativas.
 
 - **Receita Federal** — CPF (módulo 11), CNPJ numérico e alfanumérico 2026
-- **CONTRAN / DENATRAN** — CNH (dois dígitos verificadores), Placas (antiga e Mercosul)
+- **CONTRAN / DENATRAN** — CNH (dois dígitos verificadores), Placas (antiga e Mercosul), RENAVAM (módulo 11)
 - **Ministério da Saúde** — gera CNS definitivo derivado do PIS; o validador também reconhece CNS provisório
 - **Caixa Econômica Federal** — PIS/PASEP (módulo 11, pesos 3-2-9-8-7-6-5-4-3-2)
 - **SSP-SP** — RG com dígito verificador (módulo 11)
@@ -467,12 +490,16 @@ as regras oficiais de validação definidas pelos respectivos órgãos regulador
 - **Luhn** — número de cartão de crédito (módulo 10)
 - **Boleto bancário** — linha digitável (módulo 10) e código de barras (módulo 11)
 - **GS1** — EAN-13 com dígito verificador
+- **ISO 3779** — chassi (VIN) com DV da posição 9
+- **SEFAZ (MOC)** — chave de acesso de NF-e e NFC-e (módulo 11)
+- **SINTEGRA** — inscrição estadual com as regras de DV de cada uma das 27 UFs
+- **Banco Central (BR Code)** — Pix copia e cola com CRC16-CCITT
 - **RFC 4122 / RFC 9562** — UUID v4
 - **RFC 5737 / RFC 3849** — IPv4 e IPv6 de documentação
 
 ## Performance
 
-Benchmark dos geradores listados abaixo realizado em 1.000 execuções consecutivas (Node.js 24, AMD Ryzen), sem warm-up. O boleto foi medido separadamente após aquecimento.
+Benchmark dos geradores listados abaixo realizado em 1.000 execuções consecutivas (Node.js 24, AMD Ryzen), sem warm-up. Os geradores marcados com * foram medidos separadamente após aquecimento.
 
 | Gerador | Tempo médio |
 |---|---|
@@ -485,9 +512,14 @@ Benchmark dos geradores listados abaixo realizado em 1.000 execuções consecuti
 | CNPJ | 0,005 ms |
 | Nome completo | 0,001 ms |
 | Placa veicular | 0,001 ms |
+| RENAVAM | 0,003 ms* |
+| Chassi | 0,003 ms* |
+| Chave NF-e | 0,005 ms* |
+| Inscrição estadual | 0,002 ms* |
+| Pix copia e cola | 0,009 ms* |
 | Boleto completo | 0,007 ms* |
 
-* Boleto completo medido em Node.js 26.15.0 após 1.000 execuções de aquecimento e 10.000 execuções cronometradas.
+* Boleto completo medido em Node.js 26.15.0 após 1.000 execuções de aquecimento e 10.000 execuções cronometradas. RENAVAM, chassi, chave NF-e, inscrição estadual e Pix copia e cola medidos em Node.js 26.15.0 após 5.000 execuções de aquecimento e 20.000 execuções cronometradas.
 
 Todos os geradores da tabela têm tempo médio **abaixo de 0,01 ms** — sem I/O, sem rede, sem dependências externas.
 

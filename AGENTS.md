@@ -15,7 +15,7 @@
 > **Não é fonte de verdade para:** processo, priorização, regras de Git.
 
 **VERSÃO:** v4.2.0
-**OBJETIVO:** Plugin Insomnia para gerar dados falsos realistas em português brasileiro com 123 template tags, cobrindo identidade, documentos, saúde, veicular, contato, endereço, empresa, RH, financeiro, e-commerce, geolocalização, educação, privacidade, cartões e boletos bancários sintéticos.
+**OBJETIVO:** Plugin Insomnia para gerar dados falsos realistas em português brasileiro com 128 template tags, cobrindo identidade, documentos, fiscal, saúde, veicular, contato, endereço, empresa, RH, financeiro, e-commerce, geolocalização, educação, privacidade, cartões, boletos e Pix copia e cola sintéticos.
 
 ---
 
@@ -24,7 +24,7 @@
 - **Linguagem**: TypeScript 5.0+
 - **Runtime**: Node.js 18+
 - **Build**: `npx tsc` (TypeScript Compiler)
-- **Testes**: 234 testes de geradores em `test/generators.test.ts`; 8 testes HTTP com `node:test` em `test/server/`
+- **Testes**: 253 testes de geradores em `test/generators.test.ts`; 8 testes HTTP com `node:test` em `test/server/`
 - **CI**: GitHub Actions em Node.js 18, 20, 22 e 24 (`.github/workflows/test.yml`)
 - **Gerenciador**: npm 10+
 - **Dependências de produção**: zero
@@ -39,7 +39,7 @@
 | `src/main.ts` | Entry point: exporta `templateTags` para o Insomnia |
 | `src/types.ts` | Interfaces `TemplateTag` e `TemplateTagArg` |
 | `src/utils.ts` | `randInt`, `pickRandom`, `pad`, `genLista` e validadores genéricos (UUID, data, email, senha, EAN-13) |
-| `src/constants/` | Dados estáticos; `templateTags.ts` define as 123 template tags |
+| `src/constants/` | Dados estáticos; `templateTags.ts` define as 128 template tags |
 | `src/generators/` | Um arquivo por domínio, com o gerador e o validador (`cpf.ts`, `boleto.ts`) |
 | `test/` | Testes de geradores, stress e sandbox, runner de terminal e `check_consistency.js` |
 | `test/server/` | Endpoint local `POST /test-tags`, seus testes e o body de exemplo com todas as tags |
@@ -121,10 +121,10 @@ Disponível em `nomeCompleto`, `primeiroNome`, `sobrenome`, `cpf`, `cnpj`, `pis`
 ## 5. TESTES
 
 - **Execução**: `npm test` = `check:consistency` + compilação de `test/generators.test.ts`
-  para `dist/insomnia-plugin-dados-falsos/` + execução dos 234 testes de geradores
+  para `dist/insomnia-plugin-dados-falsos/` + execução dos 253 testes de geradores
   + `test:server` (8 testes HTTP) + `test:sandbox` (2 testes), ambos via `tsx --test`.
 - **CI**: `npm test` em Node.js 18, 20, 22 e 24, mais typecheck, build e `check:package`
-- **Cobertura atual**: 234 testes, 100% de aprovação
+- **Cobertura atual**: 253 testes, 100% de aprovação
 - **Padrão**:
 
 ```typescript
@@ -155,7 +155,7 @@ test('minhaTag: deve ser válido em 1000 iterações', () => {
 | `npm install` | Instala devDependencies |
 | `npm run build` | Compila TypeScript para `dist/` |
 | `npm run dev` | Watch mode — recompila ao salvar |
-| `npm test` | Executa 234 testes dos geradores, 8 testes HTTP locais e 2 do sandbox |
+| `npm test` | Executa 253 testes dos geradores, 8 testes HTTP locais e 2 do sandbox |
 | `npm run test:terminal` | Executa e valida tags manualmente no terminal |
 | `npm run test:server` | Executa os testes HTTP do endpoint local |
 | `npm run test:sandbox` | Verifica as tags com as restrições do sandbox de plugins do Insomnia |
@@ -182,6 +182,11 @@ test('minhaTag: deve ser válido em 1000 iterações', () => {
 - **Número de processo CNJ**: formato `NNNNNNN-DD.AAAA.J.TR.OOOO`; `DD = 98 - (concat(NNNNNNN, AAAA, J, TR, OOOO, "00") mod 97)`.
 - **Cartões sintéticos**: Visa evita prefixos Elo compartilhados; Mastercard contempla as séries 51–55 e 2221–2720.
 - **EAN-13**: dígito verificador GS1.
+- **RENAVAM**: 11 dígitos; DV = `(soma × 10) mod 11` com pesos 3, 2, 9, 8, 7, 6, 5, 4, 3, 2; 10 vira 0.
+- **Chassi (VIN)**: 17 caracteres sem I, O e Q, WMI de montadora brasileira e 4 últimos numéricos. O DV da posição 9 segue o cálculo norte-americano, que o Brasil não exige; `validarChassi` só o confere com `exigirDv`.
+- **Chave de NF-e/NFC-e**: 44 dígitos (cUF IBGE, AAMM dos últimos 24 meses, CNPJ numérico válido, modelo 55 ou 65, série 001–889, tpEmis 1, cNF diferente do número da nota) e DV módulo 11 com pesos 2 a 9. A nota não existe na SEFAZ.
+- **Inscrição estadual**: formato vigente de cada UF, só dígitos, com o DV das regras do SINTEGRA. Pesos de 2 a 7 em PR e RJ; regras próprias em AL, AP, AM, BA, GO, MG, RN, RO, RR e SP. Exemplos oficiais do SINTEGRA estão nos testes; ao mexer numa regra, eles precisam continuar passando.
+- **Pix copia e cola**: BR Code estático com campos TLV e CRC16-CCITT-FALSE. Usar sempre chave aleatória (UUID): chave de CPF, e-mail ou telefone sorteada poderia pertencer a alguém e receber um pagamento por engano.
 - **Boletos bancários**: código de barras com 44 dígitos e DV geral módulo 11; linha digitável com 47 dígitos, três DVs módulo 10 e DV geral. Fator de vencimento reiniciado em 1000 em 22/02/2025. O campo livre é aleatório, portanto os valores são estruturais e não pagáveis.
 - **Endereço completo**: sortear a cidade em `LOCALIDADES` e obter dela a UF e a faixa do CEP; nunca sortear esses campos separadamente. Uma cidade nova exige faixa de CEP conferida em mais de uma fonte. Não afirmar que o CEP existe nem que rua e bairro correspondem a ele.
 - **Placas**: formato antigo `AAA9999` e Mercosul `AAA9A99` — letras sem I, O, Q.
@@ -291,10 +296,10 @@ Toda alteração deve manter estes arquivos sincronizados:
 
 | Métrica | Valor |
 |---|---|
-| Template Tags | 123 |
-| Generators | 34 |
-| Validadores exportados | 18 |
-| Testes | 234 de geradores + 8 HTTP do endpoint local |
+| Template Tags | 128 |
+| Generators | 37 |
+| Validadores exportados | 23 |
+| Testes | 253 de geradores + 8 HTTP do endpoint local |
 | Taxa de aprovação | 100% |
 | Dependências de produção | 0 |
 | Performance média por gerador | < 0,01 ms |
@@ -305,7 +310,7 @@ Toda alteração deve manter estes arquivos sincronizados:
 > e de testes de geradores. A versão no topo deste arquivo e os demais números
 > desta tabela não são conferidos automaticamente.
 
-**Última atualização:** 2026-12-19
+**Última atualização:** 2026-12-22
 
 ---
 
