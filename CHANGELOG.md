@@ -7,7 +7,7 @@ e este projeto segue [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
-## [4.2.0] - 2026-12-22
+## [4.3.0] - 2026-12-22
 
 ### Added
 - Tag `pixCopiaECola`: Pix copia e cola (BR Code estático) com chave aleatória sintética, valor, recebedor, cidade, txid e CRC16 válido.
