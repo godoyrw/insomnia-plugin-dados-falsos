@@ -32,7 +32,7 @@ import { strict as assert } from 'node:assert';
 // IMPORTS — CONSTANTS
 // ============================================================================
 
-import { DDD_CODES, STREET_TYPES, UF, TIMEZONES, LOCALIDADES } from '../src/constants/locations';
+import { CODIGO_UF_IBGE, DDD_CODES, STREET_TYPES, UF, TIMEZONES, LOCALIDADES } from '../src/constants/locations';
 import { COUNTRIES } from '../src/constants/countries';
 import { EMAIL_DOMAINS } from '../src/constants/names';
 import { CORPORATE_DOMAINS } from '../src/constants/business';
@@ -115,7 +115,11 @@ import { genCNS, validarCns } from '../src/generators/cns';
 import { genProfessionalRegistration } from '../src/generators/professionalRegistration';
 
 // Veicular
-import { genPlaca, genPlacaAntiga, genPlacaMercosul, validarPlaca } from '../src/generators/vehicle';
+import { genChassi, genPlaca, genPlacaAntiga, genPlacaMercosul, genRenavam, validarChassi, validarPlaca, validarRenavam } from '../src/generators/vehicle';
+
+// Fiscal
+import { genChaveNfe, validarChaveNfe } from '../src/generators/nfe';
+import { genInscricaoEstadual, validarInscricaoEstadual } from '../src/generators/inscricaoEstadual';
 
 // Bancário
 import {
@@ -135,6 +139,7 @@ import {
   validarCodigoBarrasBoleto,
   validarLinhaDigitavelBoleto
 } from '../src/generators/boleto';
+import { crc16Pix, genPixCopiaECola, validarPixCopiaECola } from '../src/generators/pix';
 
 // Cartão de crédito
 import {
@@ -1607,6 +1612,128 @@ test('boletoCompleto: deve manter código de barras e linha digitável correlaci
 });
 
 // ============================================================================
+// PIX COPIA E COLA
+// ============================================================================
+/**
+ * Testes do BR Code estático: estrutura TLV, campos obrigatórios e CRC16.
+ */
+
+test('pixCopiaECola: CRC16 deve bater com o vetor de referência CCITT-FALSE', () => {
+  assert.equal(crc16Pix('123456789'), '29B1');
+});
+
+test('pixCopiaECola: deve aceitar o exemplo do manual do BR Code', () => {
+  const exemplo = '00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-426655440000'
+    + '5204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63041D3D';
+  assert(validarPixCopiaECola(exemplo), 'Exemplo do Banco Central rejeitado');
+});
+
+test('pixCopiaECola: deve ter chave aleatória UUID, BRL e país BR', () => {
+  const v = genPixCopiaECola();
+  assert(v.startsWith('000201'), `Início inválido: "${v}"`);
+  assert(/0014br\.gov\.bcb\.pix0136[0-9a-f-]{36}/.test(v), `Chave aleatória ausente: "${v}"`);
+  assert(v.includes('5303986') && v.includes('5802BR'), `Moeda ou país inválidos: "${v}"`);
+  assert(/6304[0-9A-F]{4}$/.test(v), `CRC ausente: "${v}"`);
+});
+
+test('pixCopiaECola: deve rejeitar payload alterado', () => {
+  const v = genPixCopiaECola();
+  const alterado = v.replace('5802BR', '5802AR');
+  assert(!validarPixCopiaECola(alterado), `Aceitou payload alterado: "${alterado}"`);
+});
+
+test('pixCopiaECola: deve ser válido em 1000 iterações', () => {
+  for (let i = 0; i < 1000; i++) {
+    const v = genPixCopiaECola();
+    assert(validarPixCopiaECola(v), `Inválido na iteração ${i}: "${v}"`);
+  }
+});
+
+// ============================================================================
+// FISCAL
+// ============================================================================
+/**
+ * Testes de chave de acesso de NF-e/NFC-e e de inscrição estadual.
+ */
+
+test('chaveNfe: deve ter 44 dígitos, modelo 55 ou 65 e DV válido', () => {
+  const v = genChaveNfe();
+  assert(/^\d{44}$/.test(v), `Formato inválido: "${v}"`);
+  assert(['55', '65'].includes(v.slice(20, 22)), `Modelo inválido: "${v}"`);
+  assert(validarChaveNfe(v), `Chave inválida: "${v}"`);
+});
+
+test('chaveNfe: deve respeitar UF e modelo escolhidos na tag', async () => {
+  for (const uf of UF) {
+    const v = await executarTag('chaveNfe', uf, '65');
+    assert.equal(v.slice(0, 2), CODIGO_UF_IBGE[uf], `cUF errado para ${uf}: "${v}"`);
+    assert.equal(v.slice(20, 22), '65', `Modelo errado: "${v}"`);
+  }
+});
+
+test('chaveNfe: emissão deve estar nos últimos 24 meses e DV alterado deve falhar', () => {
+  const hoje = new Date();
+  const atual = hoje.getFullYear() * 12 + hoje.getMonth();
+  for (let i = 0; i < 200; i++) {
+    const v = genChaveNfe();
+    const emissao = (2000 + Number(v.slice(2, 4))) * 12 + Number(v.slice(4, 6)) - 1;
+    assert(atual - emissao >= 0 && atual - emissao <= 23, `Emissão fora do intervalo: "${v}"`);
+    const dvErrado = v.slice(0, 43) + ((Number(v[43]) + 1) % 10);
+    assert(!validarChaveNfe(dvErrado), `Aceitou DV errado: "${dvErrado}"`);
+  }
+});
+
+test('chaveNfe: deve ser válida em 1000 iterações', () => {
+  for (let i = 0; i < 1000; i++) {
+    const v = genChaveNfe();
+    assert(validarChaveNfe(v), `Inválida na iteração ${i}: "${v}"`);
+  }
+});
+
+test('inscricaoEstadual: deve aceitar os exemplos do SINTEGRA', () => {
+  const exemplos: [string, string][] = [
+    ['AC', '01.004.823/001-12'], ['AL', '24000004-8'], ['AP', '03.012.345-9'],
+    ['BA', '1000003-06'], ['CE', '06000001-5'], ['DF', '07.300.001.001-09'],
+    ['GO', '10.987.654-7'], ['MA', '12000038-5'], ['MT', '0013000001-9'],
+    ['MG', '062.307.904/0081'], ['PA', '15-999999-5'], ['PR', '123.45678-50'],
+    ['PE', '0321418-40'], ['PI', '19.301.656-7'], ['RJ', '99.999.99-3'],
+    ['RN', '20.040.040-1'], ['RS', '224/3658792'], ['RO', '0000000062521-3'],
+    ['RR', '24006628-1'], ['SC', '251.040.852'], ['SP', '110.042.490.114'],
+    ['SE', '27123456-3']
+  ];
+  for (const [uf, ie] of exemplos) {
+    assert(validarInscricaoEstadual(ie, uf), `Exemplo de ${uf} rejeitado: "${ie}"`);
+  }
+});
+
+test('inscricaoEstadual: deve rejeitar DV alterado e UF trocada', () => {
+  assert(!validarInscricaoEstadual('110.042.490.115', 'SP'), 'Aceitou DV errado de SP');
+  assert(!validarInscricaoEstadual('110.042.490.114', 'RJ'), 'Aceitou IE de SP como RJ');
+  for (const uf of UF) {
+    const v = genInscricaoEstadual(uf);
+    const dvErrado = v.slice(0, -1) + ((Number(v.slice(-1)) + 1) % 10);
+    assert(!validarInscricaoEstadual(dvErrado, uf), `Aceitou DV errado de ${uf}: "${dvErrado}"`);
+  }
+});
+
+test('inscricaoEstadual: a tag deve respeitar a UF escolhida', async () => {
+  for (const uf of UF) {
+    const v = await executarTag('inscricaoEstadual', uf);
+    assert(/^\d+$/.test(v), `IE com caracteres inválidos: "${v}"`);
+    assert(validarInscricaoEstadual(v, uf), `IE inválida para ${uf}: "${v}"`);
+  }
+});
+
+test('inscricaoEstadual: deve ser válida nas 27 UFs em 1000 iterações', () => {
+  for (const uf of UF) {
+    for (let i = 0; i < 1000; i++) {
+      const v = genInscricaoEstadual(uf);
+      assert(validarInscricaoEstadual(v, uf), `Inválida em ${uf} na iteração ${i}: "${v}"`);
+    }
+  }
+});
+
+// ============================================================================
 // VEICULAR
 // ============================================================================
 /**
@@ -1643,6 +1770,43 @@ test('placaMercosul: deve ter formato AAA9A99', () => {
 test('placaMercosul: deve ter letra na 5ª posição (índice 4)', () => {
   const v = genPlacaMercosul();
   assert(/[A-Z]/.test(v[4]), `5ª posição não é letra: "${v}"`);
+});
+
+test('renavam: deve ter 11 dígitos e DV válido', () => {
+  const v = genRenavam();
+  assert(/^\d{11}$/.test(v), `Formato inválido: "${v}"`);
+  assert(validarRenavam(v), `DV inválido: "${v}"`);
+});
+
+test('renavam: deve rejeitar DV alterado', () => {
+  const v = genRenavam();
+  const dvErrado = v.slice(0, 10) + ((Number(v[10]) + 1) % 10);
+  assert(!validarRenavam(dvErrado), `Aceitou DV errado: "${dvErrado}"`);
+});
+
+test('renavam: deve ser válido em 1000 iterações', () => {
+  for (let i = 0; i < 1000; i++) {
+    const v = genRenavam();
+    assert(validarRenavam(v), `Inválido na iteração ${i}: "${v}"`);
+  }
+});
+
+test('chassi: deve ter 17 caracteres sem I, O e Q e WMI brasileiro', () => {
+  const v = genChassi();
+  assert(/^9[A-HJ-NPR-Z0-9]{12}\d{4}$/.test(v), `Formato inválido: "${v}"`);
+});
+
+test('chassi: deve aceitar o VIN de referência e rejeitar DV alterado', () => {
+  assert(validarChassi('1M8GDM9AXKP042788', true), 'VIN de referência rejeitado');
+  assert(!validarChassi('1M8GDM9A1KP042788', true), 'Aceitou DV errado');
+  assert(!validarChassi('1M8GDM9AXKP04278I'), 'Aceitou letra nos 4 últimos');
+});
+
+test('chassi: deve ser válido com DV em 1000 iterações', () => {
+  for (let i = 0; i < 1000; i++) {
+    const v = genChassi();
+    assert(validarChassi(v, true), `Inválido na iteração ${i}: "${v}"`);
+  }
 });
 
 // ============================================================================

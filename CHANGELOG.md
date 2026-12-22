@@ -7,6 +7,13 @@ e este projeto segue [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+### Added
+- Tag `pixCopiaECola`: Pix copia e cola (BR Code estático) com chave aleatória sintética, valor, recebedor, cidade, txid e CRC16 válido.
+- Tag `chaveNfe`: chave de acesso de NF-e ou NFC-e com 44 dígitos e DV, com escolha opcional de UF e modelo. A nota não existe na SEFAZ.
+- Tag `inscricaoEstadual`: inscrição estadual com DV pelas regras de cada uma das 27 UFs, com escolha opcional da UF.
+- Tag `renavam`: RENAVAM com 11 dígitos e DV.
+- Tag `chassi`: chassi (VIN) de 17 caracteres com WMI de montadora brasileira e DV na posição 9.
+
 ### Changed
 - A publicação no npm passa a usar trusted publishing (OIDC do GitHub Actions) com provenance, no lugar do token fixo `NPM_TOKEN`.
 

@@ -6,7 +6,7 @@ Documentação completa sobre os testes de qualidade do plugin Dados Falsos.
 
 O projeto inclui uma suite de testes de qualidade que valida todos os geradores de dados. Os testes garantem que os dados gerados seguem os padrões brasileiros e formatos esperados.
 
-A suite cobre as 123 template tags do plugin com 234 testes de geradores, além de 8 testes HTTP para o endpoint local de integração. Os testes dos geradores verificam formato, regras de negócio e cenários de stress.
+A suite cobre as 128 template tags do plugin com 253 testes de geradores, além de 8 testes HTTP para o endpoint local de integração. Os testes dos geradores verificam formato, regras de negócio e cenários de stress.
 
 | Categoria | Escopo |
 |-----------|--------|
@@ -29,7 +29,9 @@ A suite cobre as 123 template tags do plugin com 234 testes de geradores, além 
 | Título de Eleitor | Título com validação oficial |
 | Bancário | Agência, conta, bancos, tipos de conta e chaves Pix |
 | Boletos bancários | Código de barras, linha digitável, módulos 10/11 e correlação entre formatos |
-| Veicular | Placas antigas e Mercosul |
+| Pix copia e cola | BR Code estático, campos TLV obrigatórios e CRC16 |
+| Fiscal | Chave de acesso de NF-e/NFC-e e inscrição estadual das 27 UFs |
+| Veicular | Placas antigas e Mercosul, RENAVAM e chassi |
 | Cartão de Crédito | Número, bandeira, CVV, validade, testes negativos e dados do titular |
 | HTTP e APIs | Status, método, valores individuais de headers, Bearer token e IDs de correlação/idempotência |
 
@@ -75,7 +77,7 @@ Após executar o gerador, o runner usa o validador semântico existente quando d
 
 ### Endpoint local de integração das tags
 
-O servidor recebe o body renderizado pelo Insomnia e confere a presença das 123 tags, valores vazios, campos inesperados e objetos JSON. A resposta inclui o relatório e os valores recebidos em `values`, sem persistir o body. O endpoint não repete a validação semântica dos geradores, que permanece coberta pela suite TypeScript. Use somente dados sintéticos.
+O servidor recebe o body renderizado pelo Insomnia e confere a presença das 128 tags, valores vazios, campos inesperados e objetos JSON. A resposta inclui o relatório e os valores recebidos em `values`, sem persistir o body. O endpoint não repete a validação semântica dos geradores, que permanece coberta pela suite TypeScript. Use somente dados sintéticos.
 
 Em um terminal:
 
@@ -87,7 +89,7 @@ No Insomnia:
 
 1. Crie uma requisição `POST` para `http://127.0.0.1:3000/test-tags`.
 2. Defina o header `Content-Type: application/json`.
-3. No body, selecione o modo **JSON** e cole o conteúdo de `test/server/body.txt`, que tem as 123 tags e variações de argumentos. O aviso vermelho nas tags sem aspas, que retornam objetos ou listas, é só visual.
+3. No body, selecione o modo **JSON** e cole o conteúdo de `test/server/body.txt`, que tem as 128 tags e variações de argumentos. O aviso vermelho nas tags sem aspas, que retornam objetos ou listas, é só visual.
 4. Envie a requisição.
 
 | Resposta | Significado |
@@ -116,7 +118,7 @@ A opção experimental "Sandbox all plugin code" do Insomnia executa plugins iso
 
 ## Estrutura dos Testes
 
-Os 234 testes dos geradores estão em `test/generators.test.ts`. Os 8 testes HTTP do servidor local estão em `test/server/server.test.ts`.
+Os 253 testes dos geradores estão em `test/generators.test.ts`. Os 8 testes HTTP do servidor local estão em `test/server/server.test.ts`.
 
 ### Categorias de Testes
 
@@ -138,7 +140,9 @@ Os 234 testes dos geradores estão em `test/generators.test.ts`. Os 8 testes HTT
 - **Título de Eleitor**: tituloEleitor (incluindo 1000 iterações de validação)
 - **Bancário**: agencia, conta, pixAleatoria, codigoBanco, tipoConta, chavePixCpf, chavePixEmail e chavePixTelefone (incluindo 1000 iterações para agência, conta e Pix aleatória)
 - **Boletos bancários**: linhaDigitavel, codigoBarrasBoleto e boletoCompleto (formato, DVs, 1000 iterações e correlação dos formatos)
-- **Veicular**: placa, placaAntiga e placaMercosul
+- **Pix copia e cola**: pixCopiaECola (vetor de referência do CRC16, exemplo do manual do BR Code, rejeição de payload alterado e 1000 iterações)
+- **Fiscal**: chaveNfe e inscricaoEstadual (exemplos do SINTEGRA, rejeição de DV alterado e 1000 iterações por UF)
+- **Veicular**: placa, placaAntiga, placaMercosul, renavam e chassi (incluindo 1000 iterações para RENAVAM e chassi)
 - **Cartão de Crédito**: numeroCartao, bandeiraCartao, cvv, validadeCartao, cartaoCompleto
 - **HTTP e APIs**: statusHttp, metodoHttp, contentType, accept, acceptLanguage, cacheControl, userAgent, authorizationBearer, correlationId, idempotencyKey
 
@@ -150,8 +154,8 @@ Os 234 testes dos geradores estão em `test/generators.test.ts`. Os 8 testes HTT
 ──────────────────────────────────────────────────
   Resultados
 ──────────────────────────────────────────────────
-  Total   234 testes
-  Passou  234
+  Total   253 testes
+  Passou  253
   Score   100%
 ──────────────────────────────────────────────────
 ```
@@ -218,10 +222,20 @@ Os 234 testes dos geradores estão em `test/generators.test.ts`. Os 8 testes HTT
 - registro das tags (1), código de barras (1), linha digitável (1)
 - geração e validação em 1000 iterações (1), rejeição de DVs alterados (1), correlação entre formatos (1)
 
-**Veicular (6 testes)**
+**Pix copia e cola (5 testes)**
+- CRC16 com vetor de referência (1), exemplo do manual do BR Code (1)
+- chave aleatória, moeda e país (1), rejeição de payload alterado (1), 1000 iterações (1)
+
+**Fiscal (8 testes)**
+- chaveNfe: formato e DV (1), UF e modelo da tag (1), mês de emissão e DV alterado (1), 1000 iterações (1)
+- inscricaoEstadual: exemplos do SINTEGRA (1), DV alterado e UF trocada (1), UF da tag (1), 1000 iterações nas 27 UFs (1)
+
+**Veicular (12 testes)**
 - placa: tamanho (1), formato geral (1)
 - placaAntiga: formato AAA9999 (1), letras e dígitos (1)
 - placaMercosul: formato AAA9A99 (1), letra na 5ª posição (1)
+- renavam: formato e DV (1), DV alterado (1), 1000 iterações (1)
+- chassi: formato e WMI brasileiro (1), VIN de referência e DV alterado (1), 1000 iterações (1)
 
 **Cartão de Crédito (15 testes)**
 - numeroCartao (5), bandeiraCartao (1), cvv (2), validadeCartao (3), cartaoCompleto (3), validarCartao (1)
@@ -235,9 +249,9 @@ Os 234 testes dos geradores estão em `test/generators.test.ts`. Os 8 testes HTT
 A suite valida:
 
 - ✅ Formatos de dados brasileiros
-- ✅ Dígitos verificadores reais (CPF, CNPJ, CNH, RG, PIS, CNS, EAN, Título de Eleitor)
+- ✅ Dígitos verificadores reais (CPF, CNPJ, CNH, RG, PIS, CNS, EAN, Título de Eleitor, RENAVAM, chave de NF-e e inscrição estadual das 27 UFs)
 - ✅ Número de processo CNJ sintético com validação do dígito módulo 97
-- ✅ Placas veiculares (formato antigo e Mercosul)
+- ✅ Veículos (placas antiga e Mercosul, RENAVAM e chassi)
 - ✅ Padrões de telefone e email
 - ✅ Identificadores únicos (UUID, ULID)
 - ✅ Datas e horas
@@ -248,6 +262,7 @@ A suite valida:
 - ✅ Dados de saúde e conselhos profissionais
 - ✅ Boletos bancários sintéticos com validação dos módulos 10/11 e correlação dos formatos
 - ✅ Cartões de crédito sintéticos com validação por Luhn
+- ✅ Pix copia e cola com estrutura TLV e CRC16, conferido com o exemplo do manual do BR Code
 - ✅ Utilitários HTTP e APIs (status, método, valores individuais de headers, Bearer token, correlação/idempotência)
 
 ## Adicionando Novos Testes

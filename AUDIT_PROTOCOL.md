@@ -162,9 +162,12 @@ Audite especialmente os geradores que implementam regras formais:
 - Número de processo CNJ.
 - EAN-13.
 - Placas brasileiras.
+- RENAVAM e chassi (VIN).
+- Chave de acesso de NF-e e NFC-e.
+- Inscrição estadual das 27 UFs.
 - UUID.
 - ULID.
-- Pix.
+- Pix (chaves e copia e cola com CRC16).
 - Boletos bancários.
 - Cartões de crédito e algoritmo de Luhn.
 - IPv4 e IPv6 reservados para documentação.
