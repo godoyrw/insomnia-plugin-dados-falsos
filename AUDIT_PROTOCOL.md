@@ -257,11 +257,7 @@ Já implementado, e não deve regredir:
 - Testes em todas as versões suportadas do Node.js.
 - Verificação do conteúdo do pacote antes da publicação.
 - Bloqueio da publicação quando houver falhas ou divergência entre tag, versão e `CHANGELOG.md`.
-
-Avalie a possibilidade de:
-
-- Publicação utilizando provenance, quando suportado.
-- Uso de Trusted Publishing do NPM.
+- Publicação por Trusted Publishing do npm, com provenance, sem token fixo.
 
 Nunca publique uma versão ou altere credenciais e permissões sem autorização explícita.
 
