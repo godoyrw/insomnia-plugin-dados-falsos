@@ -21,7 +21,7 @@
 
 ## 1. TECH STACK
 
-- **Linguagem**: TypeScript 5.0+
+- **Linguagem**: TypeScript 7.1+ (compilador nativo; `tsc -p tsconfig.json`)
 - **Runtime**: Node.js 18+
 - **Build**: `npx tsc` (TypeScript Compiler)
 - **Testes**: 256 testes de geradores em `test/generators.test.ts`; 8 testes HTTP com `node:test` em `test/server/`
@@ -122,9 +122,11 @@ Não usar em tags numéricas, booleanas ou que retornam JSON, pois os itens sair
 
 ## 5. TESTES
 
-- **Execução**: `npm test` = `check:consistency` + compilação de `test/generators.test.ts`
-  para `dist/insomnia-plugin-dados-falsos/` + execução dos 256 testes de geradores
-  + `test:server` (8 testes HTTP) + `test:sandbox` (2 testes), ambos via `tsx --test`.
+- **Execução**: `npm test` = `check:consistency` + compilação do projeto com
+  `tsc -p tsconfig.json` para `dist/insomnia-plugin-dados-falsos/` + execução dos
+  256 testes de geradores + `test:server` (8 testes HTTP, via `tsx --test`) +
+  `test:sandbox` (2 testes, via `node --test` sobre o JS compilado: o TypeScript 7
+  não tem API JS para transpilar dentro do teste).
 - **CI**: `npm test` em Node.js 18, 20, 22 e 24, mais typecheck, build e `check:package`
 - **Cobertura atual**: 256 testes, 100% de aprovação
 - **Padrão**:

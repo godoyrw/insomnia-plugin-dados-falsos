@@ -98,7 +98,7 @@
 
 ## Tecnologias
 
-- **TypeScript 5.0+** — type safety e melhor DX
+- **TypeScript 7.1+** — compilador nativo; type safety e melhor DX
 - **Node.js 18+** — runtime
 - **npm 10+** — gerenciador de pacotes
 - **Insomnia Plugin API** — interface do plugin

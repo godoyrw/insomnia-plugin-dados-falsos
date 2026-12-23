@@ -7,6 +7,11 @@ e este projeto segue [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+### Changed
+- Build e testes com TypeScript 7.1.2 (compilador nativo), no lugar do 5.9. O código gerado continua CommonJS ES2020 e o pacote não muda.
+- `npm test`, `test:watch` e `test:sandbox` compilam com `tsc -p tsconfig.json`; o `typecheck` de `test/server/` usa `--ignoreConfig`. O TypeScript 7 não aceita arquivos na linha de comando quando há `tsconfig.json`.
+- O teste do sandbox roda sobre o JS compilado em `dist/`, o mesmo código publicado, porque o TypeScript 7 não tem API JS para transpilar.
+
 ## [4.3.2] - 2026-12-23
 
 ### Fixed
