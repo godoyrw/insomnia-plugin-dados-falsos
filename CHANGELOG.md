@@ -7,6 +7,8 @@ e este projeto segue [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+## [4.3.1] - 2026-12-22
+
 ### Added
 - Argumento **Quantidade** em mais 36 tags, que passam a gerar listas: `rg`, `cnh`, `tituloEleitor`, `ctps`, `cin`, `passaporte`, `numeroProcesso`, `chaveNfe`, `inscricaoEstadual`, `renavam`, `chassi`, `placaAntiga`, `placaMercosul`, `ulid`, `pixAleatoria`, `correlationId`, `idempotencyKey`, `ean`, `sku`, `pedido`, `numeroCartao`, `linhaDigitavel`, `codigoBarrasBoleto`, `emailCorporativo`, `cep`, `usuario`, `nomeUsuario`, `nomeSocial`, `razaoSocial`, `matriculaFuncional`, `numeroProntuario`, `ipv4`, `ipv6`, `cupom`, `conta` e `pixCopiaECola`. Ao todo, 49 tags geram listas.
 - README: tabela das tags com Quantidade, por grupo, e rótulos de entrada e saída no exemplo de listas.
