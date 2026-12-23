@@ -24,7 +24,7 @@
 - **Linguagem**: TypeScript 5.0+
 - **Runtime**: Node.js 18+
 - **Build**: `npx tsc` (TypeScript Compiler)
-- **Testes**: 253 testes de geradores em `test/generators.test.ts`; 8 testes HTTP com `node:test` em `test/server/`
+- **Testes**: 254 testes de geradores em `test/generators.test.ts`; 8 testes HTTP com `node:test` em `test/server/`
 - **CI**: GitHub Actions em Node.js 18, 20, 22 e 24 (`.github/workflows/test.yml`)
 - **Gerenciador**: npm 10+
 - **Dependências de produção**: zero
@@ -114,17 +114,19 @@ args: [ARG_QUANTIDADE], // sempre o último argumento
 run: async (_context, quantidade) => genLista(genMeuDado, quantidade)
 ```
 
-Disponível em `nomeCompleto`, `primeiroNome`, `sobrenome`, `cpf`, `cnpj`, `pis`, `numeroCNS`, `placa`, `email`, `telefone`, `celular`, `whatsapp` e `uuid`. Não usar em tags numéricas, booleanas ou que retornam JSON, pois os itens sairiam como texto.
+Disponível em 49 das tags do catálogo; a lista completa, por grupo, está no README, seção "Gerar listas", e em `TAGS_COM_LISTA` nos testes. Nas tags com opções (`cnpj`, `email`, `chaveNfe`, `inscricaoEstadual`, `numeroCartao`), a Quantidade vem depois delas, e o gerador vai numa função: `genLista(() => genX(opcao), quantidade)`.
+
+Não usar em tags numéricas, booleanas ou que retornam JSON, pois os itens sairiam como texto, nem em tags com poucos valores possíveis (enums), em que a lista só repetiria valores.
 
 ---
 
 ## 5. TESTES
 
 - **Execução**: `npm test` = `check:consistency` + compilação de `test/generators.test.ts`
-  para `dist/insomnia-plugin-dados-falsos/` + execução dos 253 testes de geradores
+  para `dist/insomnia-plugin-dados-falsos/` + execução dos 254 testes de geradores
   + `test:server` (8 testes HTTP) + `test:sandbox` (2 testes), ambos via `tsx --test`.
 - **CI**: `npm test` em Node.js 18, 20, 22 e 24, mais typecheck, build e `check:package`
-- **Cobertura atual**: 253 testes, 100% de aprovação
+- **Cobertura atual**: 254 testes, 100% de aprovação
 - **Padrão**:
 
 ```typescript
@@ -155,7 +157,7 @@ test('minhaTag: deve ser válido em 1000 iterações', () => {
 | `npm install` | Instala devDependencies |
 | `npm run build` | Compila TypeScript para `dist/` |
 | `npm run dev` | Watch mode — recompila ao salvar |
-| `npm test` | Executa 253 testes dos geradores, 8 testes HTTP locais e 2 do sandbox |
+| `npm test` | Executa 254 testes dos geradores, 8 testes HTTP locais e 2 do sandbox |
 | `npm run test:terminal` | Executa e valida tags manualmente no terminal |
 | `npm run test:server` | Executa os testes HTTP do endpoint local |
 | `npm run test:sandbox` | Verifica as tags com as restrições do sandbox de plugins do Insomnia |
@@ -299,7 +301,7 @@ Toda alteração deve manter estes arquivos sincronizados:
 | Template Tags | 128 |
 | Generators | 37 |
 | Validadores exportados | 23 |
-| Testes | 253 de geradores + 8 HTTP do endpoint local |
+| Testes | 254 de geradores + 8 HTTP do endpoint local |
 | Taxa de aprovação | 100% |
 | Dependências de produção | 0 |
 | Performance média por gerador | < 0,01 ms |
@@ -323,3 +325,67 @@ consulte `AUDIT_PROTOCOL.md`.
 
 **Não duplicar em `AUDIT_PROTOCOL.md`:** estrutura de pastas, contagens,
 versão, comandos, regras de negócio. Essas informações vivem aqui.
+---
+
+## 13. MENSAGENS DE COMMIT
+
+Os tipos (`feat:`, `fix:`, `docs:`, `refactor:`, `test:`, `ci:`, `chore:`) e
+a marcação de breaking change estão em `CONTRIBUTING.md`, "Diretrizes de
+Commit". Esta seção define como escrever a mensagem.
+
+### Assunto
+
+- `tipo: verbo na 3ª pessoa + o quê`, em português, até 72 caracteres, sem
+  ponto final: `feat: adiciona Quantidade nas tags de documentos`.
+- Nomeie as tags, arquivos ou comandos afetados quando couberem.
+
+### Corpo
+
+Separado do assunto por uma linha em branco, com linhas de até 72 caracteres.
+Mudanças pequenas pedem uma ou duas frases: o que mudou e por quê. Mudanças
+maiores seguem esta ordem, e cada seção só entra se tiver conteúdo:
+
+1. **Resumo**: o que muda para quem usa o plugin e o que continua igual.
+2. **Lista do que mudou**: tags, arquivos ou comportamentos, agrupados como
+   no README (Documentos, Fiscal e veicular, Pagamentos…).
+3. **Implementação**: decisões técnicas e o que ficou de fora, com o motivo.
+4. **Testes**: testes novos ou alterados, o que cada um confere e as
+   contagens finais (geradores, HTTP, sandbox), conferidas no `npm test`.
+5. **Documentação**: arquivo por arquivo, o que foi atualizado.
+
+### Regras
+
+- Números são os do código no momento do commit (tags, testes, tempos
+  medidos), nunca estimativas.
+- Explique o porquê das decisões que não são óbvias pelo diff, como uma
+  regra de negócio ou um caso que ficou de fora.
+- Sem linhas de atribuição (`Co-Authored-By`, "Generated with").
+
+### Exemplo
+
+```
+feat: adiciona tags pixCopiaECola, chaveNfe e renavam
+
+Três tags novas, com gerador e validador; o catálogo ganha três
+entradas.
+
+- pixCopiaECola: BR Code estático com chave aleatória e CRC16
+- chaveNfe: chave de acesso com 44 dígitos e DV, UF e modelo opcionais
+- renavam: 11 dígitos com DV do DENATRAN
+
+Implementação:
+
+- A chave Pix é sempre aleatória (UUID): uma chave CPF ou telefone
+  sorteada poderia pertencer a alguém e receber um pagamento por engano.
+
+Testes:
+
+- Exemplo do manual do BR Code e vetor de referência do CRC16.
+- 1000 iterações por tag; N testes de geradores, N HTTP e N do
+  sandbox passando (contagens do `npm test`).
+
+Documentação:
+
+- README (tabelas e documentos suportados), TESTING, AGENTS e
+  CHANGELOG em [Unreleased].
+```

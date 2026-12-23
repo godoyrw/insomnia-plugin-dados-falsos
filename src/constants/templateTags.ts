@@ -279,22 +279,22 @@ export const templateTags: TemplateTag[] = [
     name: 'nomeSocial',
     displayName: 'dados-falsos → nomeSocial',
     description: 'Nome social / apelido',
-    args: [],
-    run: async () => genNickname()
+    args: [ARG_QUANTIDADE],
+    run: async (_context, quantidade) => genLista(genNickname, quantidade)
   },
   {
     name: 'usuario',
     displayName: 'dados-falsos → usuario',
     description: 'Usuário',
-    args: [],
-    run: async () => genUsername()
+    args: [ARG_QUANTIDADE],
+    run: async (_context, quantidade) => genLista(genUsername, quantidade)
   },
   {
     name: 'nomeUsuario',
     displayName: 'dados-falsos → nomeUsuario',
     description: 'Nome de usuário',
-    args: [],
-    run: async () => genUsername()
+    args: [ARG_QUANTIDADE],
+    run: async (_context, quantidade) => genLista(genUsername, quantidade)
   },
   {
     name: 'cpf',
@@ -325,43 +325,43 @@ export const templateTags: TemplateTag[] = [
     name: 'cnh',
     displayName: 'dados-falsos → cnh',
     description: 'CNH válida com 11 dígitos',
-    args: [],
-    run: async () => genCnh()
+    args: [ARG_QUANTIDADE],
+    run: async (_context, quantidade) => genLista(genCnh, quantidade)
   },
   {
     name: 'rg',
     displayName: 'dados-falsos → rg',
     description: 'RG válido',
-    args: [],
-    run: async () => genRg()
+    args: [ARG_QUANTIDADE],
+    run: async (_context, quantidade) => genLista(genRg, quantidade)
   },
   {
     name: 'numeroProcesso',
     displayName: 'dados-falsos → numeroProcesso',
     description: 'Número de processo judicial sintético no padrão CNJ com DV módulo 97',
-    args: [],
-    run: async () => genNumeroProcesso()
+    args: [ARG_QUANTIDADE],
+    run: async (_context, quantidade) => genLista(genNumeroProcesso, quantidade)
   },
   {
     name: 'passaporte',
     displayName: 'dados-falsos → passaporte',
     description: 'Número sintético de passaporte (apenas estrutural)',
-    args: [],
-    run: async () => genPassaporte()
+    args: [ARG_QUANTIDADE],
+    run: async (_context, quantidade) => genLista(genPassaporte, quantidade)
   },
   {
     name: 'ctps',
     displayName: 'dados-falsos → ctps',
     description: 'Identificador sintético da CTPS Digital (CPF)',
-    args: [],
-    run: async () => genCtps()
+    args: [ARG_QUANTIDADE],
+    run: async (_context, quantidade) => genLista(genCtps, quantidade)
   },
   {
     name: 'cin',
     displayName: 'dados-falsos → cin',
     description: 'Número sintético da Carteira de Identidade Nacional (CPF)',
-    args: [],
-    run: async () => genCin()
+    args: [ARG_QUANTIDADE],
+    run: async (_context, quantidade) => genLista(genCin, quantidade)
   },
   {
     name: 'dataNascimento',
@@ -456,8 +456,8 @@ export const templateTags: TemplateTag[] = [
     name: 'tituloEleitor',
     displayName: 'dados-falsos → tituloEleitor',
     description: 'Título de Eleitor válido',
-    args: [],
-    run: async () => genTituloEleitor()
+    args: [ARG_QUANTIDADE],
+    run: async (_context, quantidade) => genLista(genTituloEleitor, quantidade)
   },
 
   // ========================================================================
@@ -528,8 +528,8 @@ export const templateTags: TemplateTag[] = [
     name: 'cep',
     displayName: 'dados-falsos → cep',
     description: 'CEP',
-    args: [],
-    run: async () => genCep()
+    args: [ARG_QUANTIDADE],
+    run: async (_context, quantidade) => genLista(genCep, quantidade)
   },
   {
     name: 'logradouro',
@@ -616,8 +616,8 @@ export const templateTags: TemplateTag[] = [
     name: 'razaoSocial',
     displayName: 'dados-falsos → razaoSocial',
     description: 'Razão social',
-    args: [],
-    run: async () => genCompanyName()
+    args: [ARG_QUANTIDADE],
+    run: async (_context, quantidade) => genLista(genCompanyName, quantidade)
   },
   {
     name: 'nomeFantasia',
@@ -630,8 +630,8 @@ export const templateTags: TemplateTag[] = [
     name: 'emailCorporativo',
     displayName: 'dados-falsos → emailCorporativo',
     description: 'E-mail corporativo',
-    args: [],
-    run: async () => genCorporateEmail()
+    args: [ARG_QUANTIDADE],
+    run: async (_context, quantidade) => genLista(genCorporateEmail, quantidade)
   },
   {
     name: 'cargo',
@@ -672,8 +672,8 @@ export const templateTags: TemplateTag[] = [
     name: 'matriculaFuncional',
     displayName: 'dados-falsos → matriculaFuncional',
     description: 'Matrícula funcional sintética',
-    args: [],
-    run: async () => genEmployeeId()
+    args: [ARG_QUANTIDADE],
+    run: async (_context, quantidade) => genLista(genEmployeeId, quantidade)
   },
   {
     name: 'dataAdmissao',
@@ -715,8 +715,8 @@ export const templateTags: TemplateTag[] = [
     name: 'cupom',
     displayName: 'dados-falsos → cupom',
     description: 'Cupom',
-    args: [],
-    run: async () => genCoupon()
+    args: [ARG_QUANTIDADE],
+    run: async (_context, quantidade) => genLista(genCoupon, quantidade)
   },
   {
     name: 'statusPagamento',
@@ -771,8 +771,8 @@ export const templateTags: TemplateTag[] = [
     name: 'ulid',
     displayName: 'dados-falsos → ulid',
     description: 'Identificador único (ULID)',
-    args: [],
-    run: async () => genUlid()
+    args: [ARG_QUANTIDADE],
+    run: async (_context, quantidade) => genLista(genUlid, quantidade)
   },
   {
     name: 'chaveIdempotencia',
@@ -873,15 +873,15 @@ export const templateTags: TemplateTag[] = [
     name: 'correlationId',
     displayName: 'dados-falsos → correlationId',
     description: 'ID de correlação UUID v4',
-    args: [],
-    run: async () => genCorrelationId()
+    args: [ARG_QUANTIDADE],
+    run: async (_context, quantidade) => genLista(genCorrelationId, quantidade)
   },
   {
     name: 'idempotencyKey',
     displayName: 'dados-falsos → idempotencyKey',
     description: 'Chave de idempotência UUID v4',
-    args: [],
-    run: async () => genHttpIdempotencyKey()
+    args: [ARG_QUANTIDADE],
+    run: async (_context, quantidade) => genLista(genHttpIdempotencyKey, quantidade)
   },
 
   // ========================================================================
@@ -931,22 +931,22 @@ export const templateTags: TemplateTag[] = [
     name: 'sku',
     displayName: 'dados-falsos → sku',
     description: 'Código de produto (SKU)',
-    args: [],
-    run: async () => genSku()
+    args: [ARG_QUANTIDADE],
+    run: async (_context, quantidade) => genLista(genSku, quantidade)
   },
   {
     name: 'ean',
     displayName: 'dados-falsos → ean',
     description: 'Código de barras (EAN)',
-    args: [],
-    run: async () => genEan()
+    args: [ARG_QUANTIDADE],
+    run: async (_context, quantidade) => genLista(genEan, quantidade)
   },
   {
     name: 'pedido',
     displayName: 'dados-falsos → pedido',
     description: 'Pedido',
-    args: [],
-    run: async () => genOrderId()
+    args: [ARG_QUANTIDADE],
+    run: async (_context, quantidade) => genLista(genOrderId, quantidade)
   },
   {
     name: 'statusPedido',
@@ -995,15 +995,15 @@ export const templateTags: TemplateTag[] = [
     name: 'ipv4',
     displayName: 'dados-falsos → ipv4',
     description: 'Endereço IP v4',
-    args: [],
-    run: async () => genIpv4()
+    args: [ARG_QUANTIDADE],
+    run: async (_context, quantidade) => genLista(genIpv4, quantidade)
   },
   {
     name: 'ipv6',
     displayName: 'dados-falsos → ipv6',
     description: 'Endereço IP v6',
-    args: [],
-    run: async () => genIpv6()
+    args: [ARG_QUANTIDADE],
+    run: async (_context, quantidade) => genLista(genIpv6, quantidade)
   },
 
   // ========================================================================
@@ -1088,8 +1088,8 @@ export const templateTags: TemplateTag[] = [
     name: 'numeroProntuario',
     displayName: 'dados-falsos → numeroProntuario',
     description: 'Número de prontuário médico',
-    args: [],
-    run: async () => genMedicalRecordNumber()
+    args: [ARG_QUANTIDADE],
+    run: async (_context, quantidade) => genLista(genMedicalRecordNumber, quantidade)
   },
   {
     name: 'numeroCNS',
@@ -1159,29 +1159,29 @@ export const templateTags: TemplateTag[] = [
     name: 'placaAntiga',
     displayName: 'dados-falsos → placaAntiga',
     description: 'Placa veicular formato antigo (AAA9999)',
-    args: [],
-    run: async () => genPlacaAntiga()
+    args: [ARG_QUANTIDADE],
+    run: async (_context, quantidade) => genLista(genPlacaAntiga, quantidade)
   },
   {
     name: 'placaMercosul',
     displayName: 'dados-falsos → placaMercosul',
     description: 'Placa veicular formato Mercosul (AAA9A99)',
-    args: [],
-    run: async () => genPlacaMercosul()
+    args: [ARG_QUANTIDADE],
+    run: async (_context, quantidade) => genLista(genPlacaMercosul, quantidade)
   },
   {
     name: 'renavam',
     displayName: 'dados-falsos → renavam',
     description: 'RENAVAM com 11 dígitos e DV válido',
-    args: [],
-    run: async () => genRenavam()
+    args: [ARG_QUANTIDADE],
+    run: async (_context, quantidade) => genLista(genRenavam, quantidade)
   },
   {
     name: 'chassi',
     displayName: 'dados-falsos → chassi',
     description: 'Chassi (VIN) de 17 caracteres de montadora brasileira, com DV na posição 9',
-    args: [],
-    run: async () => genChassi()
+    args: [ARG_QUANTIDADE],
+    run: async (_context, quantidade) => genLista(genChassi, quantidade)
   },
 
   // ========================================================================
@@ -1214,9 +1214,13 @@ export const templateTags: TemplateTag[] = [
           { displayName: '65 — NFC-e', value: '65' }
         ],
         defaultValue: ''
-      }
+      },
+      ARG_QUANTIDADE
     ],
-    run: async (_context, uf, modelo) => genChaveNfe(String(uf ?? ''), String(modelo ?? ''))
+    run: async (_context, uf, modelo, quantidade) => genLista(
+      () => genChaveNfe(String(uf ?? ''), String(modelo ?? '')),
+      quantidade
+    )
   },
   {
     name: 'inscricaoEstadual',
@@ -1231,9 +1235,10 @@ export const templateTags: TemplateTag[] = [
           ...UF.map(sigla => ({ displayName: sigla, value: sigla }))
         ],
         defaultValue: ''
-      }
+      },
+      ARG_QUANTIDADE
     ],
-    run: async (_context, uf) => genInscricaoEstadual(String(uf ?? ''))
+    run: async (_context, uf, quantidade) => genLista(() => genInscricaoEstadual(String(uf ?? '')), quantidade)
   },
 
   // ========================================================================
@@ -1254,15 +1259,15 @@ export const templateTags: TemplateTag[] = [
     name: 'conta',
     displayName: 'dados-falsos → conta',
     description: 'Conta bancária sintética (XXXXX-X)',
-    args: [],
-    run: async () => genConta()
+    args: [ARG_QUANTIDADE],
+    run: async (_context, quantidade) => genLista(genConta, quantidade)
   },
   {
     name: 'pixAleatoria',
     displayName: 'dados-falsos → pixAleatoria',
     description: 'Chave Pix Aleatória (UUID v4 — formato Banco Central)',
-    args: [],
-    run: async () => genPixAleatoria()
+    args: [ARG_QUANTIDADE],
+    run: async (_context, quantidade) => genLista(genPixAleatoria, quantidade)
   },
   {
     name: 'codigoBanco',
@@ -1303,22 +1308,22 @@ export const templateTags: TemplateTag[] = [
     name: 'pixCopiaECola',
     displayName: 'dados-falsos → pixCopiaECola',
     description: 'Pix copia e cola (BR Code estático) com chave aleatória sintética e CRC16 válido',
-    args: [],
-    run: async () => genPixCopiaECola()
+    args: [ARG_QUANTIDADE],
+    run: async (_context, quantidade) => genLista(genPixCopiaECola, quantidade)
   },
   {
     name: 'linhaDigitavel',
     displayName: 'dados-falsos → linhaDigitavel',
     description: 'Linha digitável bancária sintética (47 dígitos com DV)',
-    args: [],
-    run: async () => genLinhaDigitavelBoleto()
+    args: [ARG_QUANTIDADE],
+    run: async (_context, quantidade) => genLista(genLinhaDigitavelBoleto, quantidade)
   },
   {
     name: 'codigoBarrasBoleto',
     displayName: 'dados-falsos → codigoBarrasBoleto',
     description: 'Código de barras bancário sintético (44 dígitos com DV)',
-    args: [],
-    run: async () => genCodigoBarrasBoleto()
+    args: [ARG_QUANTIDADE],
+    run: async (_context, quantidade) => genLista(genCodigoBarrasBoleto, quantidade)
   },
   {
     name: 'boletoCompleto',
@@ -1361,11 +1366,12 @@ export const templateTags: TemplateTag[] = [
           { displayName: 'Inválido (teste negativo)', value: 'invalid' }
         ],
         defaultValue: 'valid'
-      }
+      },
+      ARG_QUANTIDADE
     ],
-    run: async (_context, bandeira, luhnMode) => genNumeroCartao(
-      typeof bandeira === 'string' ? bandeira : undefined,
-      luhnMode === 'invalid'
+    run: async (_context, bandeira, luhnMode, quantidade) => genLista(
+      () => genNumeroCartao(typeof bandeira === 'string' ? bandeira : undefined, luhnMode === 'invalid'),
+      quantidade
     )
   },
   {

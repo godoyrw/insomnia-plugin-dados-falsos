@@ -279,7 +279,58 @@ const TAGS_COM_LISTA: Record<string, (valor: string) => boolean> = {
   uuid: validarUuid,
   numeroCNS: validarCns,
   pis: validarPis,
-  placa: validarPlaca
+  placa: validarPlaca,
+  // Documentos
+  rg: validarRg,
+  cnh: validarCnh,
+  tituloEleitor: validarTituloEleitor,
+  ctps: validarCpf,
+  cin: validarCpf,
+  passaporte: v => /^[A-Z]{2}\d{6}$/.test(v),
+  numeroProcesso: validarNumeroProcesso,
+  // Fiscal e veicular
+  chaveNfe: validarChaveNfe,
+  inscricaoEstadual: v => UF.some(uf => validarInscricaoEstadual(v, uf)),
+  renavam: validarRenavam,
+  chassi: v => validarChassi(v, true),
+  placaAntiga: v => /^[A-Z]{3}\d{4}$/.test(v),
+  placaMercosul: v => /^[A-Z]{3}\d[A-Z]\d{2}$/.test(v),
+  // Identificadores
+  ulid: v => /^[0-9A-HJKMNP-TV-Z]{26}$/.test(v),
+  pixAleatoria: validarUuid,
+  correlationId: validarUuid,
+  idempotencyKey: validarUuid,
+  // E-commerce
+  ean: validarEan13,
+  sku: v => /^SKU-\d{5}$/.test(v),
+  pedido: v => /^ORD-\d{8}-\d{4}$/.test(v),
+  // Pagamentos
+  numeroCartao: validarCartao,
+  linhaDigitavel: validarLinhaDigitavelBoleto,
+  codigoBarrasBoleto: validarCodigoBarrasBoleto,
+  pixCopiaECola: validarPixCopiaECola,
+  conta: v => /^\d{5}-\d$/.test(v),
+  // Contato, empresa e outros
+  emailCorporativo: validarEmail,
+  cep: v => /^\d{5}-\d{3}$/.test(v),
+  usuario: v => /^\S{3,}$/.test(v),
+  nomeUsuario: v => /^\S{3,}$/.test(v),
+  nomeSocial: v => v.trim().length >= 2,
+  razaoSocial: v => v.trim().length >= 3,
+  matriculaFuncional: v => /^MAT-\d{6}$/.test(v),
+  numeroProntuario: v => /\d/.test(v),
+  cupom: v => /^[A-Z0-9]{3,}$/.test(v),
+  ipv4: v => /^(192\.0\.2|198\.51\.100|203\.0\.113)\.\d{1,3}$/.test(v),
+  ipv6: v => /^2001:db8:/i.test(v)
+};
+
+/** Opções passadas antes da Quantidade nas tags que têm outros argumentos. */
+const OPCOES_LISTA: Record<string, string[]> = {
+  cnpj: ['alfanumerico'],
+  email: [''],
+  chaveNfe: ['', ''],
+  inscricaoEstadual: [''],
+  numeroCartao: ['', 'valid']
 };
 
 async function executarTag(nome: string, ...args: string[]): Promise<string> {
@@ -327,7 +378,7 @@ test('listas: cada tag deve gerar valor puro por padrão e itens válidos em lis
     const unico = await executarTag(nome);
     assert(valido(unico), `${nome} inválido sem quantidade: "${unico}"`);
 
-    const opcoes = nome === 'cnpj' ? ['alfanumerico'] : nome === 'email' ? [''] : [];
+    const opcoes = OPCOES_LISTA[nome] ?? [];
     const valores = JSON.parse(await executarTag(nome, ...opcoes, '5')) as string[];
     assert.equal(valores.length, 5, `${nome} gerou ${valores.length} itens`);
     for (const valor of valores) assert(valido(valor), `${nome} inválido na lista: "${valor}"`);
@@ -339,6 +390,15 @@ test('listas: cnpj e email devem respeitar a opção própria da tag', async () 
   assert(cnpjs.every(v => /^\d{14}$/.test(v)), `CNPJ não numérico: ${cnpjs}`);
   const emails = JSON.parse(await executarTag('email', 'empresa.invalid', '10')) as string[];
   assert(emails.every(v => v.endsWith('@empresa.invalid')), `Domínio ignorado: ${emails}`);
+});
+
+test('listas: chaveNfe, inscricaoEstadual e numeroCartao devem respeitar as opções da tag', async () => {
+  const chaves = JSON.parse(await executarTag('chaveNfe', 'SP', '65', '10')) as string[];
+  assert(chaves.every(v => v.startsWith('35') && v.slice(20, 22) === '65'), `UF ou modelo ignorados: ${chaves}`);
+  const inscricoes = JSON.parse(await executarTag('inscricaoEstadual', 'MG', '10')) as string[];
+  assert(inscricoes.every(v => validarInscricaoEstadual(v, 'MG')), `UF ignorada: ${inscricoes}`);
+  const cartoes = JSON.parse(await executarTag('numeroCartao', 'Visa', 'invalid', '10')) as string[];
+  assert(cartoes.every(v => v.startsWith('4') && !validarCartao(v)), `Bandeira ou Luhn ignorados: ${cartoes}`);
 });
 
 // ============================================================================

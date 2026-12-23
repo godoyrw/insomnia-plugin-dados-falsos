@@ -6,7 +6,7 @@ Documentação completa sobre os testes de qualidade do plugin Dados Falsos.
 
 O projeto inclui uma suite de testes de qualidade que valida todos os geradores de dados. Os testes garantem que os dados gerados seguem os padrões brasileiros e formatos esperados.
 
-A suite cobre as 128 template tags do plugin com 253 testes de geradores, além de 8 testes HTTP para o endpoint local de integração. Os testes dos geradores verificam formato, regras de negócio e cenários de stress.
+A suite cobre as 128 template tags do plugin com 254 testes de geradores, além de 8 testes HTTP para o endpoint local de integração. Os testes dos geradores verificam formato, regras de negócio e cenários de stress.
 
 | Categoria | Escopo |
 |-----------|--------|
@@ -118,7 +118,7 @@ A opção experimental "Sandbox all plugin code" do Insomnia executa plugins iso
 
 ## Estrutura dos Testes
 
-Os 253 testes dos geradores estão em `test/generators.test.ts`. Os 8 testes HTTP do servidor local estão em `test/server/server.test.ts`.
+Os 254 testes dos geradores estão em `test/generators.test.ts`. Os 8 testes HTTP do servidor local estão em `test/server/server.test.ts`.
 
 ### Categorias de Testes
 
@@ -154,8 +154,8 @@ Os 253 testes dos geradores estão em `test/generators.test.ts`. Os 8 testes HTT
 ──────────────────────────────────────────────────
   Resultados
 ──────────────────────────────────────────────────
-  Total   253 testes
-  Passou  253
+  Total   254 testes
+  Passou  254
   Score   100%
 ──────────────────────────────────────────────────
 ```
@@ -165,8 +165,8 @@ Os 253 testes dos geradores estão em `test/generators.test.ts`. Os 8 testes HTT
 **Utilitários (2 testes)**
 - randInt (1), pickRandom (1)
 
-**Listas geradas (7 testes)**
-- genLista (4), argumento Quantidade nas tags (3)
+**Listas geradas (8 testes)**
+- genLista (4), argumento Quantidade em cada tag com lista (4)
 
 **Identidade, educação e documentos (55 testes)**
 - nomeCompleto (2), primeiroNome (2), sobrenome (1), nomeSocial (1), usuario (2), nomeUsuario (2)

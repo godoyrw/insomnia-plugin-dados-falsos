@@ -20,7 +20,7 @@
   ![Zero Dependencies](https://img.shields.io/badge/0-Production%20Dependencies-2ea44f)
   ![Official Algorithms](https://img.shields.io/badge/Algorithms-Official-6f42c1)
   ![128 Template Tags](https://img.shields.io/badge/Template%20Tags-128-orange)
-  ![253 Tests](https://img.shields.io/badge/Tests-253%20Passing-success)
+  ![254 Tests](https://img.shields.io/badge/Tests-254%20Passing-success)
   [![Known Vulnerabilities](https://snyk.io/test/github/godoyrw/insomnia-plugin-dados-falsos/badge.svg)](https://snyk.io/test/github/godoyrw/insomnia-plugin-dados-falsos)
   [![Tests](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/test.yml/badge.svg)](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/test.yml)
   [![Release](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/release.yml/badge.svg)](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/release.yml)
@@ -80,12 +80,16 @@ Exemplos de valores gerados:
 
 Para receber vários valores de uma vez, informe a **Quantidade** (de 2 a 100). A tag devolve um array JSON:
 
+**Entrada**
+
 ```
 {
   "cpf": "{% cpf %}",
   "cpfs": {% cpf '3' %}
 }
 ```
+
+**Saída**
 
 ```json
 {
@@ -96,11 +100,95 @@ Para receber vários valores de uma vez, informe a **Quantidade** (de 2 a 100). 
 
 > **Atenção às aspas:** um valor único vai **com** aspas; uma lista vai **sem** aspas.
 
-Disponível em `nomeCompleto`, `primeiroNome`, `sobrenome`, `cpf`, `cnpj`, `pis`, `numeroCNS`, `placa`, `email`, `telefone`, `celular`, `whatsapp` e `uuid`.
+As tags abaixo aceitam **Quantidade** (49 no total):
 
-- A quantidade é sempre o último argumento: `{% cnpj 'numerico', '3' %}` e `{% email 'empresa.invalid', '2' %}`.
+#### Identidade e documentos
+
+| Tag | Descrição | Exemplo |
+|---|---|---|
+| `{% nomeCompleto '2' %}` | Nomes completos | ["Helena Xavier Pinto","Valter Vasconcelos"] |
+| `{% primeiroNome '3' %}` | Primeiros nomes | ["Ismail","Tatiana","Larissa"] |
+| `{% sobrenome '3' %}` | Sobrenomes | ["Teixeira","Dias","Oliveira"] |
+| `{% nomeSocial '2' %}` | Nomes sociais | ["Gabi","Lú"] |
+| `{% usuario '2' %}` | Usuários | ["renata.oliveira.5627","isabela.aguiar.9398"] |
+| `{% nomeUsuario '2' %}` | Nomes de usuário | ["tiago.jardim.718","diego_yates_8058"] |
+| `{% cpf '3' %}` | CPFs com DV válido | ["78911448427","02584207150","13540043454"] |
+| `{% cnpj 'numerico', '2' %}` | CNPJs no formato escolhido | ["94537262251802","07610770925859"] |
+| `{% rg '3' %}` | RGs com DV (SSP-SP) | ["656457686","097855472","987846175"] |
+| `{% cnh '2' %}` | CNHs com 2 DVs | ["20216303970","11024763686"] |
+| `{% tituloEleitor '2' %}` | Títulos de eleitor com DV | ["362406431902","567004002178"] |
+| `{% ctps '2' %}` | CTPS Digital (mesmo número do CPF) | ["25458916905","06456632714"] |
+| `{% cin '2' %}` | CIN (mesmo número do CPF) | ["16454508803","07223848820"] |
+| `{% passaporte '2' %}` | Números sintéticos de passaporte | ["QH890424","WX245458"] |
+| `{% numeroProcesso '2' %}` | Processos CNJ com DV módulo 97 | ["4026666-91.2018.5.57.7837","7606905-61.2007.5.80.7855"] |
+
+#### Fiscal e veicular
+
+| Tag | Descrição | Exemplo |
+|---|---|---|
+| `{% chaveNfe 'SP', '55', '2' %}` | Chaves de NF-e/NFC-e com UF e modelo escolhidos | ["35251025095264...","35250390694293..."] |
+| `{% inscricaoEstadual 'SP', '3' %}` | Inscrições estaduais da UF escolhida | ["165557604551","927421176030","445429783405"] |
+| `{% placa '3' %}` | Placas antigas ou Mercosul | ["HEL9948","JTD5203","ANN9S47"] |
+| `{% placaAntiga '3' %}` | Placas AAA9999 | ["USL9927","AFB9418","ZET3152"] |
+| `{% placaMercosul '3' %}` | Placas AAA9A99 | ["JSG7Z76","USY8W86","FUT5H81"] |
+| `{% renavam '3' %}` | RENAVAMs com DV | ["92213945357","52661159895","04513471815"] |
+| `{% chassi '2' %}` | Chassis (VIN) com DV | ["93H66M7CXJX790559","93HEAFK96NF941961"] |
+
+#### Saúde
+
+| Tag | Descrição | Exemplo |
+|---|---|---|
+| `{% numeroCNS '2' %}` | CNS com DV | ["109835487030009","178249963770003"] |
+| `{% pis '2' %}` | PIS/PASEP com DV | ["65455152939","92202347895"] |
+| `{% numeroProntuario '2' %}` | Números de prontuário | ["PRONTUARIO 25685","PRONT 843602"] |
+
+#### Contato e empresa
+
+| Tag | Descrição | Exemplo |
+|---|---|---|
+| `{% email 'empresa.invalid', '2' %}` | E-mails, com domínio opcional | ["karina.lima.8732@empresa.invalid","julio.queiroz.7728@empresa.invalid"] |
+| `{% emailCorporativo '2' %}` | E-mails corporativos | ["amelia.nascimento@souzatech.invalid","pedro.goncalves@corp.invalid"] |
+| `{% telefone '2' %}` | Telefones fixos | ["(61) 7107-6820","(31) 7519-1864"] |
+| `{% celular '2' %}` | Celulares | ["(99) 90104-3105","(82) 99503-3884"] |
+| `{% whatsapp '2' %}` | Números de WhatsApp | ["+55 89 93063-7585","+55 71 92695-2833"] |
+| `{% cep '3' %}` | CEPs | ["27853-800","78735-841","88264-767"] |
+| `{% razaoSocial '2' %}` | Razões sociais | ["Pereira Consultoria ME","Silva Consultoria LTDA"] |
+| `{% matriculaFuncional '3' %}` | Matrículas funcionais | ["MAT-614166","MAT-320343","MAT-554863"] |
+
+#### Pagamentos
+
+| Tag | Descrição | Exemplo |
+|---|---|---|
+| `{% numeroCartao 'Visa', 'valid', '2' %}` | Cartões da bandeira escolhida, com Luhn válido ou inválido | ["4395521339545535","4225692795429393"] |
+| `{% linhaDigitavel '2' %}` | Linhas digitáveis com DVs | ["32396.04949 84...","00193.09269 27..."] |
+| `{% codigoBarrasBoleto '2' %}` | Códigos de barras de boleto com DV | ["03395185800117...","03391197800128..."] |
+| `{% pixCopiaECola '2' %}` | Pix copia e cola com CRC16 | ["00020126580014...","00020126580014..."] |
+| `{% pixAleatoria '2' %}` | Chaves Pix aleatórias (UUID v4) | ["20c6bfa2-6016-4b63-a64b-5746468c15ee","318c5214-d617-427d-811d-c62c4f7d0e72"] |
+| `{% conta '3' %}` | Contas bancárias sintéticas | ["96474-5","41442-9","90202-9"] |
+| `{% cupom '3' %}` | Cupons de desconto | ["NOVO28","BEMVINDO66","PROMO13"] |
+
+#### Identificadores e rede
+
+| Tag | Descrição | Exemplo |
+|---|---|---|
+| `{% uuid '2' %}` | UUIDs v4 | ["d78c0df2-3a46-4026-bded-062dea430196","f357540f-12ca-4398-95ec-b0d65f66519e"] |
+| `{% ulid '2' %}` | ULIDs | ["01MAG2XKZEPNDY7YV4BX5VYXJH","01MAG2XKZECQ5X7M7V5A0D4BC8"] |
+| `{% correlationId '2' %}` | IDs de correlação | ["ee38851a-c0ec-4a02-b7f9-77f48d63451f","4dbaae38-7b02-479b-aa4d-b56020d86bb9"] |
+| `{% idempotencyKey '2' %}` | Chaves de idempotência | ["c3722dd1-2739-46d2-94f8-2fdf380b3e5f","497353ef-6c52-463b-bc48-16460b3aec6f"] |
+| `{% ipv4 '3' %}` | IPv4 de documentação (RFC 5737) | ["203.0.113.11","203.0.113.163","203.0.113.232"] |
+| `{% ipv6 '3' %}` | IPv6 de documentação (RFC 3849) | ["2001:db8::2ec3","2001:db8::a1a","2001:db8::2e7"] |
+
+#### E-commerce
+
+| Tag | Descrição | Exemplo |
+|---|---|---|
+| `{% ean '3' %}` | EAN-13 com DV | ["5196385841309","9731316024046","2147222751230"] |
+| `{% sku '3' %}` | SKUs | ["SKU-79902","SKU-93471","SKU-62015"] |
+| `{% pedido '2' %}` | IDs de pedido | ["ORD-20261222-9083","ORD-20261222-4948"] |
+
+- A quantidade é sempre o último argumento: `{% cnpj 'numerico', '3' %}`, `{% email 'empresa.invalid', '2' %}`, `{% chaveNfe 'SP', '55', '2' %}`, `{% inscricaoEstadual 'MG', '2' %}` e `{% numeroCartao 'Visa', 'valid', '2' %}`.
 - Sem quantidade, ou com `1`, a tag devolve um valor único.
-- Os valores não se repetem, exceto quando a tag não tem opções suficientes, o que pode ocorrer em listas grandes de `primeiroNome` e `sobrenome`.
+- Os valores não se repetem, exceto quando a tag não tem opções suficientes, o que pode ocorrer em listas grandes de `primeiroNome`, `sobrenome`, `nomeSocial` e `razaoSocial`.
 - Quantidades fora de 1 a 100 resultam em erro.
 
 O Insomnia também tem uma tag nativa chamada `uuid`. Com o plugin instalado, a do plugin é usada no lugar dela, e `{% uuid 'v4' %}` continua gerando um UUID.
