@@ -144,11 +144,11 @@ test('POST /test-tags aceita listas somente nas tags com quantidade', async () =
   const response = await sendRequest(baseUrl, 'POST', '/test-tags', JSON.stringify(payload));
   assert.equal(response.statusCode, 200);
 
-  const invalid = { ...buildValidPayload(), cpf: [], uuid: ['a', ''], cnh: ['a', 'b'] };
+  const invalid = { ...buildValidPayload(), cpf: [], uuid: ['a', ''], genero: ['a', 'b'] };
   const invalidResponse = await sendRequest(baseUrl, 'POST', '/test-tags', JSON.stringify(invalid));
   assert.equal(invalidResponse.statusCode, 422);
   assert.ok(isRecord(invalidResponse.body));
-  assert.deepEqual([...(invalidResponse.body.invalidFields as string[])].sort(), ['cnh', 'cpf', 'uuid']);
+  assert.deepEqual([...(invalidResponse.body.invalidFields as string[])].sort(), ['cpf', 'genero', 'uuid']);
 });
 
 test('POST /test-tags rejeita JSON malformado', async () => {
