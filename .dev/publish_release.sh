@@ -3,7 +3,7 @@
 ###############################################################################
 # Script Name : publish_release.sh
 # Project     : insomnia-plugin-dados-falsos
-# Description : Prepara release, valida, empacota e envia branch/tag ao remoto.
+# Description : Prepara release, valida e envia branch/tag ao remoto.
 #               A publicação npm/GitHub é concluída pelo workflow disparado pela tag.
 #
 # Fluxo:
@@ -16,11 +16,13 @@
 #   7. Incrementa versão via npm.
 #   8. Atualiza referências de versão nos docs e fecha a versão no CHANGELOG.
 #   9. Valida testes e build antes de publicar.
-#  10. Gera o pacote NPM.
-#  11. Verifica conflitos de tag local/remota.
-#  12. Faz stage e commit da release.
-#  13. Cria (ou recria) tag Git local.
-#  14. Publica branch e tag atomicamente no remoto.
+#  10. Verifica conflitos de tag local/remota.
+#  11. Faz stage e commit da release.
+#  12. Cria (ou recria) tag Git local.
+#  13. Publica branch e tag atomicamente no remoto.
+#
+#   Se algo falhar ou for abortado entre as etapas 7 e 13, o script desfaz o
+#   que fez localmente: versão, docs, CHANGELOG, commit e tag.
 #
 # Uso:
 #   ./publish_release.sh                   → incrementa PATCH
@@ -48,6 +50,62 @@ BUMP="${1:-patch}"
 ###############################################################################
 
 trap 'echo "❌ Error on line $LINENO"; exit 1' ERR
+
+###############################################################################
+# DESFAZER A RELEASE LOCAL EM CASO DE FALHA
+#
+# A partir da ETAPA 7 o script altera arquivos e cria commit e tag.
+# Se algo falhar, ou a release for abortada, antes do push, tudo volta ao
+# estado anterior. O push é atômico: se falhar, o remoto não recebeu nada.
+# Depois dele, nada é desfeito, porque o remoto já tem a branch e a tag.
+###############################################################################
+
+ROLLBACK_ARMED=false
+START_HEAD=""
+TAG=""
+TAG_CREATED=false
+OLD_TAG_REF=""
+TOUCHED_FILES=()
+
+rollback() {
+    set +e
+    trap - ERR
+
+    echo
+    echo "↩️  Desfazendo as alterações locais da release..."
+
+    # Tag: restaura a anterior, se o script a apagou, ou remove a criada.
+    if [[ -n "$OLD_TAG_REF" ]]; then
+        git update-ref "refs/tags/$TAG" "$OLD_TAG_REF"
+        echo "   Tag $TAG restaurada como estava."
+    elif $TAG_CREATED; then
+        git tag -d "$TAG" >/dev/null
+        echo "   Tag $TAG removida."
+    fi
+
+    # Commit e arquivos: volta o HEAD e restaura só os arquivos que o script mexe.
+    if [[ "$(git rev-parse HEAD)" != "$START_HEAD" ]]; then
+        git reset --quiet "$START_HEAD"
+        echo "   Commit da release desfeito."
+    fi
+    git checkout --quiet "$START_HEAD" -- "${TOUCHED_FILES[@]}"
+    echo "   Arquivos restaurados: ${TOUCHED_FILES[*]}"
+
+    echo
+    echo "   Repositório local de volta ao estado anterior à release."
+    echo
+}
+
+on_exit() {
+    local status=$?
+    if [[ $status -ne 0 ]] && $ROLLBACK_ARMED; then
+        rollback
+    fi
+    exit "$status"
+}
+
+trap on_exit EXIT
+trap 'exit 130' INT TERM
 
 ###############################################################################
 # ETAPA 1 — Validação do Tipo de Incremento
@@ -146,6 +204,26 @@ fi
 
 OLD=$(node -p "require('./package.json').version")
 
+# Arquivos de documentação com referências de versão (ETAPA 8).
+FILES=(
+    README.md
+    DEVELOPMENT.md
+    CONTRIBUTING.md
+    TESTING.md
+    INSTALL.md
+    SECURITY.md
+    AGENTS.md
+    src/main.ts
+)
+
+# A partir daqui o script altera o repositório: arma o rollback.
+# Só entram na restauração os arquivos versionados que o script pode alterar.
+START_HEAD=$(git rev-parse HEAD)
+for f in "${FILES[@]}" package.json package-lock.json CHANGELOG.md; do
+    git cat-file -e "$START_HEAD:$f" 2>/dev/null && TOUCHED_FILES+=("$f")
+done
+ROLLBACK_ARMED=true
+
 ###############################################################################
 # ETAPA 7 — Incremento da Versão
 #
@@ -172,17 +250,6 @@ TAG="v$NEW"
 # Substitui as referências de versão nos arquivos listados.
 # package.json é tratado separadamente (npm version já o atualizou).
 ###############################################################################
-
-FILES=(
-    README.md
-    DEVELOPMENT.md
-    CONTRIBUTING.md
-    TESTING.md
-    INSTALL.md
-    SECURITY.md
-    AGENTS.md
-    src/main.ts
-)
 
 OLD_ESC="${OLD//./\\.}"
 SEMVER='[0-9]\+\.[0-9]\+\.[0-9]\+'
@@ -218,7 +285,7 @@ fs.writeFileSync('CHANGELOG.md', text.replace(/^## \[Unreleased\].*\$/m, '## [Un
 "
 
 ###############################################################################
-# ETAPA 9 — Validação e Geração do Pacote
+# ETAPA 9 — Validação: Testes e Build
 ###############################################################################
 
 echo
@@ -232,19 +299,7 @@ echo
 npm run build
 
 ###############################################################################
-# ETAPA 10 — Geração do Pacote NPM
-###############################################################################
-
-PACK_DIR=".packs"
-mkdir -p "$PACK_DIR"
-
-echo
-echo "📦 Gerando pacote npm..."
-echo
-PACKAGE=$(npm pack --pack-destination "$PACK_DIR")
-
-###############################################################################
-# ETAPA 11 — Verificação de Conflito da Tag
+# ETAPA 10 — Verificação de Conflito da Tag
 ###############################################################################
 
 LOCAL_TAG_EXISTS=false
@@ -275,7 +330,7 @@ if $LOCAL_TAG_EXISTS || $REMOTE_TAG_EXISTS; then
 fi
 
 ###############################################################################
-# ETAPA 12 — Stage e Commit da Release
+# ETAPA 11 — Stage e Commit da Release
 ###############################################################################
 
 for f in "${FILES[@]}"; do
@@ -294,22 +349,22 @@ else
 fi
 
 ###############################################################################
-# ETAPA 13 — Criação (ou Recriação) da Tag Local
+# ETAPA 12 — Criação (ou Recriação) da Tag Local
 ###############################################################################
 
 if $LOCAL_TAG_EXISTS; then
+    # Guarda a tag antiga para o rollback poder restaurá-la.
+    OLD_TAG_REF=$(git rev-parse "refs/tags/$TAG")
     git tag -d "$TAG"
 fi
 
 git tag "$TAG"
+TAG_CREATED=true
 
 ###############################################################################
-# ETAPA 14 — Publicação Atômica
+# ETAPA 13 — Publicação Atômica
 ###############################################################################
 
-echo
-echo "✅ Pacote criado:"
-echo "   $PACK_DIR/$PACKAGE"
 echo
 
 echo "🚀 Publicando branch $CURRENT_BRANCH e tag $TAG..."
@@ -322,6 +377,9 @@ else
         "refs/heads/$CURRENT_BRANCH:refs/heads/$CURRENT_BRANCH" \
         "refs/tags/$TAG:refs/tags/$TAG"
 fi
+
+# O remoto já recebeu branch e tag: a partir daqui não se desfaz nada.
+ROLLBACK_ARMED=false
 
 ###############################################################################
 # RESUMO FINAL
@@ -338,5 +396,4 @@ echo " ->  📦 Versão anterior : $OLD"
 echo " ->  📦 Nova versão     : $NEW"
 echo " ->  🏷️  Tag Git        : $TAG"
 echo " ->  🌿 Branch          : $CURRENT_BRANCH"
-echo " ->  📦 Pacote          : $PACK_DIR/$PACKAGE"
 echo
