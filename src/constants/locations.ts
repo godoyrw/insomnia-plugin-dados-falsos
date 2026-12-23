@@ -31,7 +31,7 @@ export const STREET_TYPES: string[] = [
   'Esplanada', 'Estação', 'Estradinha', 'Favela', 'Feira', 'Fonte', 'Ilha',
   'Loteamento', 'Mirante', 'Monumento', 'Outeiro', 'Passarela', 'Passeio',
   'Perimetral', 'Porto', 'Praia', 'Recanto', 'Rincão', 'Setor', 'Superquadra',
-  'Trecho', 'Trilha', 'Vale', 'Vereda', 'Via de Acesso'
+  'Trilha', 'Vale', 'Vereda', 'Via de Acesso'
 ];
 
 /**

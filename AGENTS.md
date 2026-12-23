@@ -24,7 +24,7 @@
 - **Linguagem**: TypeScript 5.0+
 - **Runtime**: Node.js 18+
 - **Build**: `npx tsc` (TypeScript Compiler)
-- **Testes**: 254 testes de geradores em `test/generators.test.ts`; 8 testes HTTP com `node:test` em `test/server/`
+- **Testes**: 256 testes de geradores em `test/generators.test.ts`; 8 testes HTTP com `node:test` em `test/server/`
 - **CI**: GitHub Actions em Node.js 18, 20, 22 e 24 (`.github/workflows/test.yml`)
 - **Gerenciador**: npm 10+
 - **Dependências de produção**: zero
@@ -123,10 +123,10 @@ Não usar em tags numéricas, booleanas ou que retornam JSON, pois os itens sair
 ## 5. TESTES
 
 - **Execução**: `npm test` = `check:consistency` + compilação de `test/generators.test.ts`
-  para `dist/insomnia-plugin-dados-falsos/` + execução dos 254 testes de geradores
+  para `dist/insomnia-plugin-dados-falsos/` + execução dos 256 testes de geradores
   + `test:server` (8 testes HTTP) + `test:sandbox` (2 testes), ambos via `tsx --test`.
 - **CI**: `npm test` em Node.js 18, 20, 22 e 24, mais typecheck, build e `check:package`
-- **Cobertura atual**: 254 testes, 100% de aprovação
+- **Cobertura atual**: 256 testes, 100% de aprovação
 - **Padrão**:
 
 ```typescript
@@ -157,7 +157,7 @@ test('minhaTag: deve ser válido em 1000 iterações', () => {
 | `npm install` | Instala devDependencies |
 | `npm run build` | Compila TypeScript para `dist/` |
 | `npm run dev` | Watch mode — recompila ao salvar |
-| `npm test` | Executa 254 testes dos geradores, 8 testes HTTP locais e 2 do sandbox |
+| `npm test` | Executa 256 testes dos geradores, 8 testes HTTP locais e 2 do sandbox |
 | `npm run test:terminal` | Executa e valida tags manualmente no terminal |
 | `npm run test:server` | Executa os testes HTTP do endpoint local |
 | `npm run test:sandbox` | Verifica as tags com as restrições do sandbox de plugins do Insomnia |
@@ -301,7 +301,7 @@ Toda alteração deve manter estes arquivos sincronizados:
 | Template Tags | 128 |
 | Generators | 37 |
 | Validadores exportados | 23 |
-| Testes | 254 de geradores + 8 HTTP do endpoint local |
+| Testes | 256 de geradores + 8 HTTP do endpoint local |
 | Taxa de aprovação | 100% |
 | Dependências de produção | 0 |
 | Performance média por gerador | < 0,01 ms |

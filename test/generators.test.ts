@@ -33,6 +33,13 @@ import { strict as assert } from 'node:assert';
 // ============================================================================
 
 import { CODIGO_UF_IBGE, DDD_CODES, STREET_TYPES, UF, TIMEZONES, LOCALIDADES } from '../src/constants/locations';
+import * as BANKING from '../src/constants/banking';
+import * as BUSINESS from '../src/constants/business';
+import * as COUNTRIES_MOD from '../src/constants/countries';
+import * as ENUMS from '../src/constants/enums';
+import * as HTTP from '../src/constants/http';
+import * as LOCATIONS from '../src/constants/locations';
+import * as NAMES from '../src/constants/names';
 import { COUNTRIES } from '../src/constants/countries';
 import { EMAIL_DOMAINS } from '../src/constants/names';
 import { CORPORATE_DOMAINS } from '../src/constants/business';
@@ -259,6 +266,19 @@ test('randInt: deve respeitar limites inclusivos em 1000 iterações', () => {
 
 test('pickRandom: deve lançar erro para lista vazia', () => {
   assert.throws(() => pickRandom([]), RangeError);
+});
+
+test('constantes: nenhum array de constantes deve repetir valores', () => {
+  // Um valor repetido pesa em dobro no sorteio e costuma ser erro de cadastro.
+  const modulos = { BANKING, BUSINESS, COUNTRIES_MOD, ENUMS, HTTP, LOCATIONS, NAMES };
+  for (const [modulo, exportados] of Object.entries(modulos)) {
+    for (const [nome, valor] of Object.entries(exportados)) {
+      if (!Array.isArray(valor)) continue;
+      const chaves = valor.map(item => JSON.stringify(item));
+      const repetidos = chaves.filter((chave, i) => chaves.indexOf(chave) !== i);
+      assert(repetidos.length === 0, `${modulo}.${nome} repete: ${repetidos.join(', ')}`);
+    }
+  }
 });
 
 // ============================================================================
@@ -1394,6 +1414,17 @@ test('pais: não deve conter números', () => {
 test('codigoPais: deve ser sigla ISO 3166-1 alpha-2 (2 letras maiúsculas)', () => {
   const v = genCountryCode();
   assert(/^[A-Z]{2}$/.test(v), `Código de país inválido: "${v}"`);
+});
+
+test('codigoPais: cada código ISO e cada nome devem aparecer em um só país', () => {
+  for (const campo of ['code', 'name'] as const) {
+    const vistos = new Set<string>();
+    COUNTRIES.forEach(pais => {
+      const chave = pais[campo].toLowerCase();
+      assert(!vistos.has(chave), `${campo} repetido: "${pais[campo]}"`);
+      vistos.add(chave);
+    });
+  }
 });
 
 test('codigoTelefonePais: deve começar com +', () => {

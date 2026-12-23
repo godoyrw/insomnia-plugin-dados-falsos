@@ -7,6 +7,14 @@ e este projeto segue [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+### Fixed
+- Países: removidas entradas repetidas, que pesavam em dobro no sorteio: Argélia (DZ) duplicada, "Médio Oriente" com o código de Montenegro (ME) e "São Marino" com o código de San Marino (SM). A lista passa de 240 para 237 países.
+- Países: VC corrigido para "São Vicente e Granadinas" e MP para "Ilhas Marianas do Norte".
+- Logradouros: "Trecho" aparecia duas vezes em `STREET_TYPES`.
+
+### Added
+- Testes: nenhum array de `src/constants/` pode repetir valores, e cada país precisa ter código ISO e nome únicos.
+
 ## [4.3.1] - 2026-12-22
 
 ### Added

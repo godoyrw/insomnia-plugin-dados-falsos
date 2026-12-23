@@ -6,11 +6,11 @@ Documentação completa sobre os testes de qualidade do plugin Dados Falsos.
 
 O projeto inclui uma suite de testes de qualidade que valida todos os geradores de dados. Os testes garantem que os dados gerados seguem os padrões brasileiros e formatos esperados.
 
-A suite cobre as 128 template tags do plugin com 254 testes de geradores, além de 8 testes HTTP para o endpoint local de integração. Os testes dos geradores verificam formato, regras de negócio e cenários de stress.
+A suite cobre as 128 template tags do plugin com 256 testes de geradores, além de 8 testes HTTP para o endpoint local de integração. Os testes dos geradores verificam formato, regras de negócio e cenários de stress.
 
 | Categoria | Escopo |
 |-----------|--------|
-| Utilitários | Aleatoriedade e seleção de valores |
+| Utilitários | Aleatoriedade, seleção de valores e constantes sem repetição |
 | Listas geradas | Argumento Quantidade, limites, repetição e validade de cada item |
 | Identidade | Nomes, documentos, gênero e datas |
 | Privacidade e LGPD | Registro de consentimento sintético para testes |
@@ -23,7 +23,7 @@ A suite cobre as 128 template tags do plugin com 254 testes de geradores, além 
 | Conteúdo | Cores, booleanos, textos e emoji |
 | E-commerce | SKU, EAN, pedido, quantidade e frete |
 | Geo e Rede | Latitude, longitude, IPv4 e IPv6 |
-| Países do Mundo | Nome, código, DDI, moeda e objeto completo |
+| Países do Mundo | Nome, código, DDI, moeda, objeto completo e unicidade de código e nome |
 | Saúde | Tipos sanguíneos, prontuário, CNS e conselhos profissionais |
 | PIS/PASEP | PIS com validação oficial |
 | Título de Eleitor | Título com validação oficial |
@@ -118,7 +118,7 @@ A opção experimental "Sandbox all plugin code" do Insomnia executa plugins iso
 
 ## Estrutura dos Testes
 
-Os 254 testes dos geradores estão em `test/generators.test.ts`. Os 8 testes HTTP do servidor local estão em `test/server/server.test.ts`.
+Os 256 testes dos geradores estão em `test/generators.test.ts`. Os 8 testes HTTP do servidor local estão em `test/server/server.test.ts`.
 
 ### Categorias de Testes
 
@@ -154,16 +154,16 @@ Os 254 testes dos geradores estão em `test/generators.test.ts`. Os 8 testes HTT
 ──────────────────────────────────────────────────
   Resultados
 ──────────────────────────────────────────────────
-  Total   254 testes
-  Passou  254
+  Total   256 testes
+  Passou  256
   Score   100%
 ──────────────────────────────────────────────────
 ```
 
 ### Detalhes dos Testes por Categoria
 
-**Utilitários (2 testes)**
-- randInt (1), pickRandom (1)
+**Utilitários (3 testes)**
+- randInt (1), pickRandom (1), constantes sem valores repetidos (1)
 
 **Listas geradas (8 testes)**
 - genLista (4), argumento Quantidade em cada tag com lista (4)
@@ -207,8 +207,8 @@ Os 254 testes dos geradores estão em `test/generators.test.ts`. Os 8 testes HTT
 **Geo e Rede (9 testes)**
 - latitude (2), longitude (2), ipv4 (4), ipv6 (1)
 
-**Países do Mundo (9 testes)**
-- pais (2), codigoPais (1), codigoTelefonePais (3), moedaPais (1), paisCompleto (2)
+**Países do Mundo (10 testes)**
+- pais (2), codigoPais (2), codigoTelefonePais (3), moedaPais (1), paisCompleto (2)
 
 **Saúde (10 testes)**
 - tipoSanguineo (2), numeroProntuario (1), numeroCNS (1), convenio (1), alergia (1)
