@@ -1,6 +1,6 @@
 {
   "name": "insomnia-plugin-dados-falsos",
-  "version": "4.3.1",
+  "version": "4.3.2",
   "description": "Gere dados sintéticos brasileiros com algoritmos oficiais (CPF, CNPJ, CNH, CNS, PIS, RG, UUID e muito mais) diretamente nas Template Tags do Insomnia.",
   "keywords": [
     "insomnia",
@@ -120,7 +120,7 @@
   },
   "insomnia": {
     "name": "Dados Falsos",
-    "version": "4.3.1",
+    "version": "4.3.2",
     "displayName": "Dados Falsos",
     "description": "Gere dados sintéticos brasileiros com algoritmos oficiais (CPF, CNPJ, CNH, CNS, PIS, RG, UUID e muito mais) diretamente nas Template Tags do Insomnia.",
     "publisher": {
