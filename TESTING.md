@@ -114,7 +114,7 @@ O servidor escuta apenas no loopback e limita o body a 64 KiB. Os testes automat
 npm run test:sandbox
 ```
 
-A opção experimental "Sandbox all plugin code" do Insomnia executa plugins isolados, com um `crypto` reduzido: sem `randomInt` e com `randomBytes` limitado a `toString`. Os 2 testes de `test/sandbox.test.ts` simulam essas restrições e executam todas as tags. Eles não usam o motor do aplicativo.
+A opção experimental "Sandbox all plugin code" do Insomnia executa plugins isolados, com um `crypto` reduzido: sem `randomInt` e com `randomBytes` limitado a `toString`. Os 2 testes de `test/sandbox.test.ts` simulam essas restrições e executam todas as tags. Eles não usam o motor do aplicativo. O comando compila o projeto e roda o teste sobre o JS de `dist/`, o mesmo código publicado no pacote.
 
 ## Estrutura dos Testes
 

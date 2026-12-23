@@ -13,7 +13,7 @@
   [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
   [![npm version](https://badge.fury.io/js/insomnia-plugin-dados-falsos.svg)](https://www.npmjs.com/package/insomnia-plugin-dados-falsos)
   [![npm downloads](https://img.shields.io/npm/dt/insomnia-plugin-dados-falsos.svg)](https://www.npmjs.com/package/insomnia-plugin-dados-falsos)
-  [![TypeScript](https://img.shields.io/badge/TypeScript-5.9.3-blue)](https://www.typescriptlang.org/)
+  [![TypeScript](https://img.shields.io/badge/TypeScript-7.1.2-blue)](https://www.typescriptlang.org/)
   [![Insomnia](https://img.shields.io/badge/Insomnia-Plugin-purple)](https://insomnia.rest/)
   ![100% Offline](https://img.shields.io/badge/100%25-Offline-2ea44f)
   ![LGPD Friendly](https://img.shields.io/badge/LGPD-Friendly-0052cc)
@@ -621,7 +621,7 @@ Para compilar ou contribuir:
 |-----------|--------|
 | Node.js | 18 ou superior |
 | npm | 10 ou superior |
-| TypeScript | 5.x (instalado pelo `npm ci`) |
+| TypeScript | 7.x (instalado pelo `npm ci`) |
 
 ## Desenvolvimento
 

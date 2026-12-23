@@ -101,22 +101,22 @@
     "clean": "rm -rf dist && find src test -name '*.js' ! -name 'check_consistency.js' -delete && find src test -name '*.d.ts' -delete",
     "prebuild": "npm run clean",
     "build": "npm run clean && tsc",
-    "typecheck": "tsc --noEmit && tsc --noEmit --target ES2020 --module commonjs --types node --strict --esModuleInterop --skipLibCheck test/server/server.ts test/server/server.test.ts",
+    "typecheck": "tsc --noEmit && tsc --noEmit --ignoreConfig --target ES2020 --module commonjs --types node --strict --esModuleInterop --skipLibCheck test/server/server.ts test/server/server.test.ts",
     "dev": "tsc --watch",
     "check:consistency": "node test/check_consistency.js",
     "check:package": "node .github/scripts/check-package.js",
-    "test": "npm run check:consistency && tsc test/generators.test.ts --outDir dist/insomnia-plugin-dados-falsos && node dist/insomnia-plugin-dados-falsos/test/generators.test.js && npm run test:server && npm run test:sandbox",
+    "test": "npm run check:consistency && tsc -p tsconfig.json && node dist/insomnia-plugin-dados-falsos/test/generators.test.js && npm run test:server && npm run test:sandbox",
     "test:server": "tsx --test test/server/server.test.ts",
-    "test:sandbox": "tsx --test test/sandbox.test.ts",
+    "test:sandbox": "tsc -p tsconfig.json && node --test dist/insomnia-plugin-dados-falsos/test/sandbox.test.js",
     "test:server:serve": "tsx test/server/server.ts",
     "test:terminal": "tsx test/terminal.ts",
-    "test:watch": "tsc test/generators.test.ts --outDir dist/insomnia-plugin-dados-falsos --watch",
+    "test:watch": "tsc -p tsconfig.json --watch",
     "test:stress": "tsx test/stress.test.ts"
   },
   "devDependencies": {
     "@types/node": "^20.0.0",
     "tsx": "^4.22.4",
-    "typescript": "^5.0.0"
+    "typescript": "^7.1.2"
   },
   "insomnia": {
     "name": "Dados Falsos",
