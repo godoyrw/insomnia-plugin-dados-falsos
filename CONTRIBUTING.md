@@ -77,7 +77,7 @@ git push origin feature/sua-feature
 
 O projeto é **minimalista** com 3 devDependencies:
 
-- **typescript** (^5.0.0): Compilador TypeScript
+- **typescript** (^7.1.2): Compilador TypeScript (nativo)
 - **@types/node** (^20.0.0): Tipos do Node.js para Buffer e module
 - **tsx** (^4.22.4): Execução direta de TypeScript em testes e scripts
 

@@ -6,6 +6,10 @@
  * um objeto que só tem `length` e `toString`. É uma simulação dessas restrições,
  * não o motor usado pelo aplicativo.
  *
+ * Roda a partir do JS compilado em `dist/` (`npm run test:sandbox` compila antes),
+ * o mesmo código publicado no pacote. O TypeScript 7 não tem API JS para
+ * transpilar os fontes aqui dentro.
+ *
  * @module test/sandbox
  */
 
@@ -15,7 +19,6 @@ import { existsSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { test } from 'node:test';
 import { createContext, runInContext } from 'node:vm';
-import { ModuleKind, ScriptTarget, transpileModule } from 'typescript';
 import type { TemplateTag } from '../src/types';
 import { validarCodigoBarrasBoleto, validarLinhaDigitavelBoleto } from '../src/generators/boleto';
 
@@ -42,21 +45,19 @@ function loadPluginInSandbox(): TemplateTag[] {
 
     const module = { exports: {} as Record<string, unknown> };
     cache.set(file, module);
-    const { outputText } = transpileModule(readFileSync(file, 'utf8'), {
-      compilerOptions: { module: ModuleKind.CommonJS, target: ScriptTarget.ES2020 }
-    });
+    const code = readFileSync(file, 'utf8');
     const localRequire = (id: string): unknown => {
       if (id === 'crypto' || id === 'node:crypto') return sandboxCrypto;
-      const local = resolve(dirname(file), `${id}.ts`);
+      const local = resolve(dirname(file), `${id}.js`);
       if (!id.startsWith('.') || !existsSync(local)) throw new Error(`Módulo indisponível no sandbox: ${id}`);
       return load(local);
     };
-    const wrapper = runInContext(`(function (module, exports, require) {${outputText}\n})`, context, { filename: file });
+    const wrapper = runInContext(`(function (module, exports, require) {${code}\n})`, context, { filename: file });
     wrapper(module, module.exports, localRequire);
     return module.exports;
   }
 
-  return load(resolve(__dirname, '../src/main.ts')).templateTags as TemplateTag[];
+  return load(resolve(__dirname, '../src/main.js')).templateTags as TemplateTag[];
 }
 
 const tags = loadPluginInSandbox();
