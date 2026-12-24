@@ -6,16 +6,13 @@
  * Os valores gerados seguem formatos comuns utilizados por bancos
  * brasileiros, porém não representam contas reais.
  *
- * Chaves Pix podem ser aleatórias, CPF, e-mail ou telefone no padrão E.164.
+ * As chaves Pix ficam em `generators/pix`.
  *
  * @module generators/bancario
  */
 
 import { pickRandom, randInt } from '../utils';
 import { ACCOUNT_TYPES, BANKS } from '../constants/banking';
-import { genCpf } from './cpf';
-import { genEmail, genCellphone } from './contact';
-import { genUuid } from './identifiers';
 
 /**
  * Gera uma agência bancária sintética.
@@ -66,54 +63,4 @@ export function genCodigoBanco(): string {
  */
 export function genTipoConta(): string {
   return pickRandom([...ACCOUNT_TYPES]);
-}
-
-/**
- * Gera uma chave Pix Aleatória no formato UUID v4.
- *
- * Conforme definido pelo Banco Central do Brasil,
- * a chave Pix aleatória é um UUID v4.
- *
- * @returns {string} Chave Pix Aleatória (UUID v4).
- * @example
- * genPixAleatoria() // "550e8400-e29b-41d4-a716-446655440000"
- */
-export function genPixAleatoria(): string {
-  return genUuid();
-}
-
-/**
- * Gera uma chave Pix CPF válida.
- * Reaproveita `genCpf`.
- *
- * @returns {string} CPF de 11 dígitos válido como chave Pix.
- * @example
- * genChavePixCpf() // "12345678909"
- */
-export function genChavePixCpf(): string {
-  return genCpf();
-}
-
-/**
- * Gera uma chave Pix de e-mail válida.
- * Reaproveita `genEmail`.
- *
- * @returns {string} E-mail válido como chave Pix.
- * @example
- * genChavePixEmail() // "ana.souza.1234@example.com"
- */
-export function genChavePixEmail(): string {
-  return genEmail();
-}
-
-/**
- * Gera uma chave Pix de telefone brasileiro no formato internacional E.164.
- * Reaproveita `genCellphone`.
- *
- * @returns {string} Telefone no formato +55XXXXXXXXXXX.
- * @example
- * genChavePixTelefone() // "+5511998765432"
- */
-export function genChavePixTelefone(): string {
-  return `+55${genCellphone().replace(/\D/g, '')}`;
 }

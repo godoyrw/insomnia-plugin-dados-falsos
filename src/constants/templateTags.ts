@@ -197,22 +197,19 @@ import { genChaveNfe } from '../generators/nfe';
 import { genInscricaoEstadual } from '../generators/inscricaoEstadual';
 
 // Importa geradores bancários
-import {
-  genAgencia,
-  genChavePixCpf,
-  genChavePixEmail,
-  genChavePixTelefone,
-  genCodigoBanco,
-  genConta,
-  genPixAleatoria,
-  genTipoConta
-} from '../generators/bancario';
+import { genAgencia, genCodigoBanco, genConta, genTipoConta } from '../generators/bancario';
 import {
   genBoletoCompleto,
   genCodigoBarrasBoleto,
   genLinhaDigitavelBoleto
 } from '../generators/boleto';
-import { genPixCopiaECola } from '../generators/pix';
+import {
+  genChavePixCpf,
+  genChavePixEmail,
+  genChavePixTelefone,
+  genPixAleatoria,
+  genPixCopiaECola
+} from '../generators/pix';
 
 // Importa geradores de educação
 import {
