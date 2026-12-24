@@ -146,8 +146,8 @@ As tags abaixo aceitam **Quantidade** (49 no total):
 
 | Tag | Descrição | Exemplo |
 |---|---|---|
-| `{% email 'empresa.invalid', '2' %}` | E-mails, com domínio opcional | ["karina.lima.8732@empresa.invalid","julio.queiroz.7728@empresa.invalid"] |
-| `{% emailCorporativo '2' %}` | E-mails corporativos | ["amelia.nascimento@souzatech.invalid","pedro.goncalves@corp.invalid"] |
+| `{% email 'empresa.example.com', '2' %}` | E-mails, com domínio opcional | ["karina.lima.8732@empresa.example.com","julio.queiroz.7728@empresa.example.com"] |
+| `{% emailCorporativo '2' %}` | E-mails corporativos | ["amelia.nascimento@souzatech.example.com","pedro.goncalves@corp.example.com"] |
 | `{% telefone '2' %}` | Telefones fixos | ["(61) 7107-6820","(31) 7519-1864"] |
 | `{% celular '2' %}` | Celulares | ["(99) 90104-3105","(82) 99503-3884"] |
 | `{% whatsapp '2' %}` | Números de WhatsApp | ["+55 89 93063-7585","+55 71 92695-2833"] |
@@ -186,7 +186,7 @@ As tags abaixo aceitam **Quantidade** (49 no total):
 | `{% sku '3' %}` | SKUs | ["SKU-79902","SKU-93471","SKU-62015"] |
 | `{% pedido '2' %}` | IDs de pedido | ["ORD-20261222-9083","ORD-20261222-4948"] |
 
-- A quantidade é sempre o último argumento: `{% cnpj 'numerico', '3' %}`, `{% email 'empresa.invalid', '2' %}`, `{% chaveNfe 'SP', '55', '2' %}`, `{% inscricaoEstadual 'MG', '2' %}` e `{% numeroCartao 'Visa', 'valid', '2' %}`.
+- A quantidade é sempre o último argumento: `{% cnpj 'numerico', '3' %}`, `{% email 'empresa.example.com', '2' %}`, `{% chaveNfe 'SP', '55', '2' %}`, `{% inscricaoEstadual 'MG', '2' %}` e `{% numeroCartao 'Visa', 'valid', '2' %}`.
 - Sem quantidade, ou com `1`, a tag devolve um valor único.
 - Os valores não se repetem, exceto quando a tag não tem opções suficientes, o que pode ocorrer em listas grandes de `primeiroNome`, `sobrenome`, `nomeSocial` e `razaoSocial`.
 - Quantidades fora de 1 a 100 resultam em erro.
@@ -281,7 +281,7 @@ A chave de NF-e tem UF, mês de emissão (últimos 24 meses), CNPJ do emitente e
 | `{% codigoBanco %}` | Banco no formato código FEBRABAN/COMPE e nome | 341 - Itaú Unibanco |
 | `{% tipoConta %}` | Tipo de conta: corrente, poupança ou pagamento | corrente |
 | `{% chavePixCpf %}` | Chave Pix CPF válida (11 dígitos) | 12345678909 |
-| `{% chavePixEmail %}` | Chave Pix de e-mail válida | ana.souza.1234@example.invalid |
+| `{% chavePixEmail %}` | Chave Pix de e-mail válida | ana.souza.1234@example.com |
 | `{% chavePixTelefone %}` | Chave Pix de telefone no formato E.164 | +5511998765432 |
 | `{% pixCopiaECola %}` | Pix copia e cola (BR Code estático) com chave aleatória e CRC16 | `00020126580014br.gov.bcb.pix0136...6304A1B2` |
 | `{% linhaDigitavel %}` | Linha digitável bancária sintética com 47 dígitos e DVs | `34198.80590 09681.458726 08761.537565 5 18710022749584` |
@@ -325,14 +325,14 @@ Os números Visa gerados evitam os prefixos Elo compartilhados; Mastercard inclu
 
 | Tag | Descrição | Exemplo |
 |---|---|---|
-| `{% email %}` | Email aleatório em domínio reservado não entregável | joao.silva.42@example.invalid |
-| `{% email 'suaempresa.invalid' %}` | Email em domínio explicitamente selecionado | joao@suaempresa.invalid |
+| `{% email %}` | Email aleatório em domínio reservado para testes | joao.silva.42@example.com |
+| `{% email 'suaempresa.example.com' %}` | Email em domínio explicitamente selecionado | joao@suaempresa.example.com |
 | `{% emailExemplo %}` | Email example.com | joao@example.com |
 | `{% telefone %}` | Telefone fixo | (11) 3333-4444 |
 | `{% celular %}` | Celular BR | (11) 91234-5678 |
 | `{% whatsapp %}` | WhatsApp +55 | +55 11 91234-5678 |
 
-`email` e `emailCorporativo` usam domínios `.invalid`, reservados para evitar entrega a caixas reais. Domínios customizados são entradas explícitas do usuário; use valores de teste nesses casos.
+`email` e `chavePixEmail` usam `example.com`, `example.net` e `example.org`; `emailCorporativo` usa subdomínios de `example.com`. São domínios reservados (RFC 2606): passam em validadores de formato e não pertencem a terceiros. Validadores que consultam o DNS (MX) ainda podem recusá-los. Domínios customizados são entradas explícitas do usuário; use valores de teste nesses casos.
 
 ### Endereço BR
 
@@ -395,7 +395,7 @@ Cada tag devolve um objeto JSON, por isso vai **sem** aspas ao redor:
 |---|---|---|
 | `{% razaoSocial %}` | Razão social | ACME LTDA |
 | `{% nomeFantasia %}` | Nome fantasia | ACME Tech |
-| `{% emailCorporativo %}` | Email corporativo sintético não entregável | contato@empresa.invalid |
+| `{% emailCorporativo %}` | Email corporativo sintético em domínio reservado | contato@empresa.example.com |
 | `{% cargo %}` | Cargo | Engenheiro de Software |
 | `{% departamento %}` | Departamento | Tecnologia |
 | `{% salario %}` | Salário mensal sintético em reais (R$ 1.500,00 a R$ 30.000,00) | 6500.75 |

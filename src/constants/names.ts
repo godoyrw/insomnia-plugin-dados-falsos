@@ -47,10 +47,9 @@ export const SOCIAL_HANDLES: string[] = [
   'eduardoferreira', 'feliperodrigues', 'gabrielaribeiro', 'henriquealves', 'isabelapereira'
 ];
 
-/** Domínios reservados para não direcionar e-mails sintéticos a caixas reais */
+/** Domínios reservados pela RFC 2606: passam em validadores de formato e não pertencem a terceiros */
 export const EMAIL_DOMAINS: string[] = [
-  'example.invalid', 'mail.invalid', 'empresa.invalid', 'teste.invalid',
-  'qa.invalid', 'dev.invalid'
+  'example.com', 'example.net', 'example.org'
 ];
 
 /** Gêneros e pronomes para dados demográficos (masculino, feminino, não-binário, prefiro não dizer) */

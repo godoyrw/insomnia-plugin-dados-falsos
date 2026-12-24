@@ -773,9 +773,10 @@ test('email: não deve ter espaços', () => {
 });
 
 test('email: domínio aleatório deve ser reservado para testes', () => {
-  assert(EMAIL_DOMAINS.every(domain => domain.endsWith('.invalid')), 'A lista contém domínio entregável');
+  const reservado = /^example\.(com|net|org)$/;
+  assert(EMAIL_DOMAINS.every(domain => reservado.test(domain)), 'A lista contém domínio não reservado');
   const v = genEmail();
-  assert(v.endsWith('.invalid'), `Email pode ser entregue a domínio real: "${v}"`);
+  assert(reservado.test(v.split('@')[1]), `Email pode pertencer a domínio real: "${v}"`);
 });
 
 test('email: domínio customizado explícito deve continuar funcionando', () => {
@@ -991,10 +992,10 @@ test('emailCorporativo: deve ter formato válido', () => {
   assert(validarEmail(v), `Email corporativo inválido: "${v}"`);
 });
 
-test('emailCorporativo: deve usar domínio não entregável para testes', () => {
-  assert(CORPORATE_DOMAINS.every(domain => domain.endsWith('.invalid')), 'A lista contém domínio entregável');
+test('emailCorporativo: deve usar domínio reservado para testes', () => {
+  assert(CORPORATE_DOMAINS.every(domain => domain.endsWith('.example.com')), 'A lista contém domínio não reservado');
   const v = genCorporateEmail();
-  assert(v.endsWith('.invalid'), `Email corporativo pode ser entregue: "${v}"`);
+  assert(v.endsWith('.example.com'), `Email corporativo pode pertencer a domínio real: "${v}"`);
 });
 
 test('cargo: deve ter pelo menos 2 caracteres', () => {
