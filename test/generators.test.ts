@@ -129,16 +129,7 @@ import { genChaveNfe, validarChaveNfe } from '../src/generators/nfe';
 import { genInscricaoEstadual, validarInscricaoEstadual } from '../src/generators/inscricaoEstadual';
 
 // Bancário
-import {
-  genAgencia,
-  genChavePixCpf,
-  genChavePixEmail,
-  genChavePixTelefone,
-  genCodigoBanco,
-  genConta,
-  genPixAleatoria,
-  genTipoConta
-} from '../src/generators/bancario';
+import { genAgencia, genCodigoBanco, genConta, genTipoConta } from '../src/generators/bancario';
 import {
   genBoletoCompleto,
   genCodigoBarrasBoleto,
@@ -146,7 +137,15 @@ import {
   validarCodigoBarrasBoleto,
   validarLinhaDigitavelBoleto
 } from '../src/generators/boleto';
-import { crc16Pix, genPixCopiaECola, validarPixCopiaECola } from '../src/generators/pix';
+import {
+  crc16Pix,
+  genChavePixCpf,
+  genChavePixEmail,
+  genChavePixTelefone,
+  genPixAleatoria,
+  genPixCopiaECola,
+  validarPixCopiaECola
+} from '../src/generators/pix';
 
 // Cartão de crédito
 import {

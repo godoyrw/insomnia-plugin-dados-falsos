@@ -50,9 +50,9 @@
 │       ├── medicalRecordNumber.ts   # Número de prontuário
 │       ├── professionalRegistration.ts  # Conselhos profissionais (CRM, CREA, OAB...)
 │       ├── tituloEleitor.ts         # Título de Eleitor
-│       ├── bancario.ts              # Dados bancários (agência, conta, pix)
+│       ├── bancario.ts              # Dados bancários (agência, conta, banco, tipo de conta)
 │       ├── boleto.ts                # Boletos sintéticos, linha digitável e validação
-│       ├── pix.ts                   # Pix copia e cola (BR Code) e CRC16
+│       ├── pix.ts                   # Chaves Pix, copia e cola (BR Code) e CRC16
 │       ├── education.ts             # Dados acadêmicos (instituição, curso, nível, status)
 │       └── creditCard.ts            # Cartões sintéticos, testes negativos e titular
 ├── test/
