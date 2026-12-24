@@ -20,10 +20,10 @@ import { genFirstName, genLastName } from './identity';
  * Um domínio customizado só é usado quando informado explicitamente.
  *
  * @param {string} [domainOpt] - Domínio customizado
- * @returns {string} Email no formato nome.sobrenome.token@dominio.invalid
+ * @returns {string} Email no formato nome.sobrenome.token@dominio
  * @example
- * genEmail()                   // "mariana.silva.4521@example.invalid"
- * genEmail('empresa.invalid')  // "joao.lima.8932@empresa.invalid"
+ * genEmail()                   // "mariana.silva.4521@example.com"
+ * genEmail('empresa.example.com')  // "joao.lima.8932@empresa.example.com"
  */
 export function genEmail(domainOpt?: string): string {
   const full = `${genFirstName()} ${genLastName()}`;

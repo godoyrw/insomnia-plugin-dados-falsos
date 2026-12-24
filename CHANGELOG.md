@@ -7,6 +7,9 @@ e este projeto segue [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+### Fixed
+- `email`, `emailCorporativo` e `chavePixEmail` não usam mais domínios `.invalid`, recusados por muitos validadores. Passam a usar `example.com`, `example.net` e `example.org`, e o `emailCorporativo`, subdomínios como `souzatech.example.com`. Todos são reservados e não pertencem a terceiros.
+
 ### Changed
 - Build e testes com TypeScript 7.1.2 (compilador nativo), no lugar do 5.9. O código gerado continua CommonJS ES2020 e o pacote não muda.
 - `npm test`, `test:watch` e `test:sandbox` compilam com `tsc -p tsconfig.json`; o `typecheck` de `test/server/` usa `--ignoreConfig`. O TypeScript 7 não aceita arquivos na linha de comando quando há `tsconfig.json`.

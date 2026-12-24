@@ -52,11 +52,11 @@ export function genCompanyFantasyName(): string {
 
 /**
  * Gera email corporativo com domínio reservado para testes.
- * Formato: primeiro.sobrenome@dominio.invalid
+ * Formato: primeiro.sobrenome@empresa.example.com
  *
  * @returns {string} Email corporativo
  * @example
- * genCorporateEmail() // "joao.silva@empresa.invalid"
+ * genCorporateEmail() // "joao.silva@empresa.example.com"
  */
 export function genCorporateEmail(): string {
   const first = slugifyEmailPart(genFirstName());
