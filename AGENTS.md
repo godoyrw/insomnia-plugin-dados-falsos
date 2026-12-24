@@ -177,7 +177,7 @@ test('minhaTag: deve ser válido em 1000 iterações', () => {
 
 - **CPF/CNPJ**: gerados com DV válido pelo algoritmo oficial da Receita Federal. CNPJ suporta formato alfanumérico 2026 e numérico tradicional.
 - **CNPJ na tag**: formato alfanumérico 2026 por padrão; permite selecionar o formato numérico tradicional.
-- **E-mails sintéticos**: `email` e `emailCorporativo` usam `.invalid`. Domínio customizado é escolha explícita.
+- **E-mails sintéticos**: `email` e `chavePixEmail` usam `example.com`, `example.net` e `example.org`; `emailCorporativo` usa subdomínios de `example.com`. São reservados (RFC 2606); não usar domínios que possam ter dono, como `mail.com`, nem `.invalid`, que validadores de formato recusam. Domínio customizado é escolha explícita.
 - **Telefones**: DDD sorteado exclusivamente da lista de códigos atribuídos no Plano de Numeração da Anatel.
 - **CNH**: dois dígitos verificadores pelo algoritmo CONTRAN/DENATRAN.
 - **RG**: dígito verificador pelo algoritmo SSP-SP.
