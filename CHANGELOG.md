@@ -7,6 +7,8 @@ e este projeto segue [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+## [4.3.3] - 2026-12-24
+
 ### Fixed
 - `email`, `emailCorporativo` e `chavePixEmail` não usam mais domínios `.invalid`, recusados por muitos validadores. Passam a usar `example.com`, `example.net` e `example.org`, e o `emailCorporativo`, subdomínios como `souzatech.example.com`. Todos são reservados e não pertencem a terceiros.
 
