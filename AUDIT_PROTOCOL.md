@@ -142,7 +142,7 @@ A segurança é um requisito arquitetural, não uma funcionalidade adicional.
 - Tratamento de entradas customizadas.
 - Ausência de dependências de produção.
 
-**Regras específicas por gerador** (e-mails `.invalid`, JWT estrutural, boletos não pagáveis, cartões sintéticos, dados de saúde fictícios, etc.) estão em `AGENTS.md` §7 — Regras de Negócio. Auditar contra aquela seção, não contra uma cópia local.
+**Regras específicas por gerador** (e-mails em domínios reservados, JWT estrutural, boletos não pagáveis, cartões sintéticos, dados de saúde fictícios, etc.) estão em `AGENTS.md` §7 — Regras de Negócio. Auditar contra aquela seção, não contra uma cópia local.
 
 Não apresente dados sintéticos como documentos ou credenciais reais emitidos por autoridades.
 

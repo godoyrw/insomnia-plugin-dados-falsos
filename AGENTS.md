@@ -24,7 +24,7 @@
 - **Linguagem**: TypeScript 7.1+ (compilador nativo; `tsc -p tsconfig.json`)
 - **Runtime**: Node.js 18+
 - **Build**: `npx tsc` (TypeScript Compiler)
-- **Testes**: 256 testes de geradores em `test/generators.test.ts`; 8 testes HTTP com `node:test` em `test/server/`
+- **Testes**: 259 testes de geradores em `test/generators.test.ts`; 8 testes HTTP com `node:test` em `test/server/`
 - **CI**: GitHub Actions em Node.js 18, 20, 22 e 24 (`.github/workflows/test.yml`)
 - **Gerenciador**: npm 10+
 - **Dependências de produção**: zero
@@ -124,11 +124,11 @@ Não usar em tags numéricas, booleanas ou que retornam JSON, pois os itens sair
 
 - **Execução**: `npm test` = `check:consistency` + compilação do projeto com
   `tsc -p tsconfig.json` para `dist/insomnia-plugin-dados-falsos/` + execução dos
-  256 testes de geradores + `test:server` (8 testes HTTP, via `tsx --test`) +
+  259 testes de geradores + `test:server` (8 testes HTTP, via `tsx --test`) +
   `test:sandbox` (2 testes, via `node --test` sobre o JS compilado: o TypeScript 7
   não tem API JS para transpilar dentro do teste).
 - **CI**: `npm test` em Node.js 18, 20, 22 e 24, mais typecheck, build e `check:package`
-- **Cobertura atual**: 256 testes, 100% de aprovação
+- **Cobertura atual**: 259 testes, 100% de aprovação
 - **Padrão**:
 
 ```typescript
@@ -159,7 +159,7 @@ test('minhaTag: deve ser válido em 1000 iterações', () => {
 | `npm install` | Instala devDependencies |
 | `npm run build` | Compila TypeScript para `dist/` |
 | `npm run dev` | Watch mode — recompila ao salvar |
-| `npm test` | Executa 256 testes dos geradores, 8 testes HTTP locais e 2 do sandbox |
+| `npm test` | Executa 259 testes dos geradores, 8 testes HTTP locais e 2 do sandbox |
 | `npm run test:terminal` | Executa e valida tags manualmente no terminal |
 | `npm run test:server` | Executa os testes HTTP do endpoint local |
 | `npm run test:sandbox` | Verifica as tags com as restrições do sandbox de plugins do Insomnia |
@@ -193,6 +193,7 @@ test('minhaTag: deve ser válido em 1000 iterações', () => {
 - **Pix copia e cola**: BR Code estático com campos TLV e CRC16-CCITT-FALSE. Usar sempre chave aleatória (UUID): chave de CPF, e-mail ou telefone sorteada poderia pertencer a alguém e receber um pagamento por engano.
 - **Boletos bancários**: código de barras com 44 dígitos e DV geral módulo 11; linha digitável com 47 dígitos, três DVs módulo 10 e DV geral. Fator de vencimento reiniciado em 1000 em 22/02/2025. O campo livre é aleatório, portanto os valores são estruturais e não pagáveis.
 - **Endereço completo**: sortear a cidade em `LOCALIDADES` e obter dela a UF e a faixa do CEP; nunca sortear esses campos separadamente. Uma cidade nova exige faixa de CEP conferida em mais de uma fonte. Não afirmar que o CEP existe nem que rua e bairro correspondem a ele.
+- **Registro acadêmico**: sortear o curso em `COURSES` e obter dele nível, duração e período; nunca sortear esses campos separadamente. Concluído fica no último semestre, e em curso, no ano atual. Direito, Enfermagem, Medicina, Odontologia e Psicologia não têm graduação EAD (Decreto 12.456/2025). Não afirmar que a instituição oferece o curso.
 - **Placas**: formato antigo `AAA9999` e Mercosul `AAA9A99` — letras sem I, O, Q.
 - **Aleatoriedade**: usar sempre `randInt`/`pickRandom`. O sandbox de plugins do Insomnia não oferece `randomInt`, e seu `randomBytes` só permite `toString`; não importar `node:crypto` nos geradores.
 - **UUID**: padrão RFC 4122 v4. A tag `uuid` sobrepõe a nativa do Insomnia com `priority: -1` e aceita `'v4'` e `'v1'`, os argumentos da nativa.
@@ -303,7 +304,7 @@ Toda alteração deve manter estes arquivos sincronizados:
 | Template Tags | 128 |
 | Generators | 37 |
 | Validadores exportados | 23 |
-| Testes | 256 de geradores + 8 HTTP do endpoint local |
+| Testes | 259 de geradores + 8 HTTP do endpoint local |
 | Taxa de aprovação | 100% |
 | Dependências de produção | 0 |
 | Performance média por gerador | < 0,01 ms |
@@ -314,7 +315,7 @@ Toda alteração deve manter estes arquivos sincronizados:
 > e de testes de geradores. A versão no topo deste arquivo e os demais números
 > desta tabela não são conferidos automaticamente.
 
-**Última atualização:** 2026-12-22
+**Última atualização:** 2026-12-30
 
 ---
 

@@ -7,6 +7,9 @@ e este projeto segue [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+### Changed
+- `registroAcademico` gera campos coerentes entre si: o nível combina com o curso, o semestre não passa da duração, registro concluído fica no último semestre e registro em curso é do ano atual. Direito, Enfermagem, Medicina, Odontologia e Psicologia não saem mais em EAD na graduação. Ensino Fundamental, Ensino Médio, Curso Técnico e Pós-Doutorado deixam de aparecer no registro, mas continuam em `nivelFormacao`. O formato do JSON não muda.
+
 ## [4.3.3] - 2026-12-24
 
 ### Fixed
