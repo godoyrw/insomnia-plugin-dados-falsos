@@ -6,7 +6,7 @@ Documentação completa sobre os testes de qualidade do plugin Dados Falsos.
 
 O projeto inclui uma suite de testes de qualidade que valida todos os geradores de dados. Os testes garantem que os dados gerados seguem os padrões brasileiros e formatos esperados.
 
-A suite cobre as 128 template tags do plugin com 256 testes de geradores, além de 8 testes HTTP para o endpoint local de integração. Os testes dos geradores verificam formato, regras de negócio e cenários de stress.
+A suite cobre as 128 template tags do plugin com 259 testes de geradores, além de 8 testes HTTP para o endpoint local de integração. Os testes dos geradores verificam formato, regras de negócio e cenários de stress.
 
 | Categoria | Escopo |
 |-----------|--------|
@@ -118,7 +118,7 @@ A opção experimental "Sandbox all plugin code" do Insomnia executa plugins iso
 
 ## Estrutura dos Testes
 
-Os 256 testes dos geradores estão em `test/generators.test.ts`. Os 8 testes HTTP do servidor local estão em `test/server/server.test.ts`.
+Os 259 testes dos geradores estão em `test/generators.test.ts`. Os 8 testes HTTP do servidor local estão em `test/server/server.test.ts`.
 
 ### Categorias de Testes
 
@@ -154,8 +154,8 @@ Os 256 testes dos geradores estão em `test/generators.test.ts`. Os 8 testes HTT
 ──────────────────────────────────────────────────
   Resultados
 ──────────────────────────────────────────────────
-  Total   256 testes
-  Passou  256
+  Total   259 testes
+  Passou  259
   Score   100%
 ──────────────────────────────────────────────────
 ```
@@ -168,11 +168,11 @@ Os 256 testes dos geradores estão em `test/generators.test.ts`. Os 8 testes HTT
 **Listas geradas (8 testes)**
 - genLista (4), argumento Quantidade em cada tag com lista (4)
 
-**Identidade, educação e documentos (55 testes)**
+**Identidade, educação e documentos (58 testes)**
 - nomeCompleto (2), primeiroNome (2), sobrenome (1), nomeSocial (1), usuario (2), nomeUsuario (2)
 - cpf (3), cnpj (6), cnh (3), rg (3), numeroProcesso (3), passaporte (1), ctps (1), cin (1)
 - dataNascimento (3), idade (2), genero (1)
-- instituicaoEnsino (2), curso (2), nivelFormacao (1), statusAcademico (1), periodoAcademico (1), semestreAcademico (1), anoAcademico (1), registroAcademico (1)
+- instituicaoEnsino (2), curso (2), nivelFormacao (1), statusAcademico (1), periodoAcademico (1), semestreAcademico (1), anoAcademico (1), registroAcademico (4)
 - pis (2), tituloEleitor (6)
 
 **Privacidade e LGPD (1 teste)**

@@ -445,7 +445,7 @@ export const templateTags: TemplateTag[] = [
   {
     name: 'registroAcademico',
     displayName: 'dados-falsos → registroAcademico',
-    description: 'Registro acadêmico completo',
+    description: 'Registro acadêmico em JSON com nível, semestre, ano e período coerentes com o curso e o status',
     args: [],
     run: async () => JSON.stringify(genEducation())
   },

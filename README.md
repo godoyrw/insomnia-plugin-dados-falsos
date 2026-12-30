@@ -20,7 +20,7 @@
   ![Zero Dependencies](https://img.shields.io/badge/0-Production%20Dependencies-2ea44f)
   ![Official Algorithms](https://img.shields.io/badge/Algorithms-Official-6f42c1)
   ![128 Template Tags](https://img.shields.io/badge/Template%20Tags-128-orange)
-  ![256 Tests](https://img.shields.io/badge/Tests-256%20Passing-success)
+  ![259 Tests](https://img.shields.io/badge/Tests-259%20Passing-success)
   [![Known Vulnerabilities](https://snyk.io/test/github/godoyrw/insomnia-plugin-dados-falsos/badge.svg)](https://snyk.io/test/github/godoyrw/insomnia-plugin-dados-falsos)
   [![Tests](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/test.yml/badge.svg)](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/test.yml)
   [![Release](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/release.yml/badge.svg)](https://github.com/godoyrw/insomnia-plugin-dados-falsos/actions/workflows/release.yml)
@@ -40,7 +40,7 @@ insomnia-plugin-dados-falsos
 
 Reinicie o Insomnia e confirme em **Preferences → Plugins**.
 
-Para instalar a partir do código-fonte ou desinstalar, veja o [INSTALL.md](INSTALL.md).
+Para instalar a partir do código-fonte ou desinstalar, veja o [INSTALL.md](docs/INSTALL.md).
 
 ## Uso rápido
 
@@ -319,7 +319,9 @@ Os números Visa gerados evitam os prefixos Elo compartilhados; Mastercard inclu
 | `{% periodoAcademico %}` | Período de estudo | Manhã |
 | `{% semestreAcademico %}` | Semestre acadêmico | 4º Semestre |
 | `{% anoAcademico %}` | Ano acadêmico | 2026 |
-| `{% registroAcademico %}` | Registro completo em JSON | `{...}` |
+| `{% registroAcademico %}` | Registro em JSON, com nível, semestre, ano e período coerentes com o curso e o status | `{"institution":"Universidade de Brasília (UnB)","course":"Direito","level":"Bacharelado","status":"Cursando","semester":"7º Semestre","year":2026,"period":"Noite"}` |
+
+No `registroAcademico`, a instituição é sorteada à parte e pode não oferecer o curso. As demais tags desta seção são independentes entre si; para campos que combinam, use o registro.
 
 ### Contato
 
@@ -636,8 +638,8 @@ npm test
 Guias para quem vai contribuir:
 
 - [CONTRIBUTING.md](CONTRIBUTING.md): fluxo de branches, commits e pull requests
-- [DEVELOPMENT.md](DEVELOPMENT.md): [estrutura do projeto](DEVELOPMENT.md#estrutura-do-projeto), arquitetura, comandos e como adicionar uma tag
-- [TESTING.md](TESTING.md): testes, terminal e servidor local para conferir as tags no Insomnia
+- [DEVELOPMENT.md](docs/DEVELOPMENT.md): [estrutura do projeto](docs/DEVELOPMENT.md#estrutura-do-projeto), arquitetura, comandos e como adicionar uma tag
+- [TESTING.md](docs/TESTING.md): testes, terminal e servidor local para conferir as tags no Insomnia
 
 ## Roadmap
 

@@ -691,6 +691,57 @@ test('registroAcademico: deve retornar objeto completo', () => {
   assert(typeof v.period === 'string' && v.period.length > 0, 'Período ausente');
 });
 
+test('registroAcademico: nível deve ser compatível com o curso', () => {
+  const tecnologos = [
+    'Análise e Desenvolvimento de Sistemas', 'Tecnologia da Informação', 'Segurança da Informação', 'Marketing',
+    'Design Gráfico', 'Logística', 'Recursos Humanos', 'Gestão Comercial', 'Gestão Financeira'
+  ];
+  const semMba = ['Medicina', 'Enfermagem', 'Odontologia', 'Direito', 'Pedagogia'];
+  for (let i = 0; i < 5000; i++) {
+    const { course, level } = genEducation();
+    const grau = tecnologos.includes(course) ? 'Tecnólogo' : course === 'Pedagogia' ? 'Licenciatura' : 'Bacharelado';
+    const niveis = [grau, 'Graduação', 'Pós-Graduação', 'Especialização'];
+    if (!semMba.includes(course)) niveis.push('MBA');
+    if (grau !== 'Tecnólogo') niveis.push('Mestrado', 'Doutorado');
+    assert(niveis.includes(level), `Combinação improvável: ${course} / ${level}`);
+  }
+});
+
+test('registroAcademico: semestre e ano devem respeitar duração e status', () => {
+  const pos: Record<string, number> = {
+    'Pós-Graduação': 3, 'Especialização': 3, MBA: 3, Mestrado: 4, Doutorado: 8
+  };
+  const cursos: Record<string, number> = {
+    Medicina: 12, Direito: 10, 'Engenharia Civil': 10, 'Administração': 8, Pedagogia: 8,
+    'Análise e Desenvolvimento de Sistemas': 5, 'Logística': 4
+  };
+  for (let i = 0; i < 5000; i++) {
+    const anoAntes = new Date().getFullYear();
+    const v = genEducation();
+    const contexto = JSON.stringify(v);
+    const semestre = Number(/^(\d+)º Semestre$/.exec(v.semester)?.[1]);
+    const duracao = pos[v.level] ?? cursos[v.course];
+    assert(semestre >= 1 && semestre <= (duracao ?? 10), `Semestre além da duração: ${contexto}`);
+    if (v.status === 'Concluído' && duracao) {
+      assert.equal(semestre, duracao, `Concluído fora do último semestre: ${contexto}`);
+    }
+    if (v.status === 'Cursando' || v.status === 'Em andamento') {
+      assert(v.year >= anoAntes && v.year <= new Date().getFullYear(), `Em curso fora do ano atual: ${contexto}`);
+    }
+  }
+});
+
+test('registroAcademico: graduação só presencial não deve sair em EAD', () => {
+  const presenciais = ['Direito', 'Medicina', 'Enfermagem', 'Odontologia', 'Psicologia'];
+  const graduacao = ['Bacharelado', 'Graduação'];
+  for (let i = 0; i < 5000; i++) {
+    const v = genEducation();
+    if (presenciais.includes(v.course) && graduacao.includes(v.level)) {
+      assert(v.period !== 'EAD', `Graduação vedada em EAD: ${JSON.stringify(v)}`);
+    }
+  }
+});
+
 test('pis: deve ter exatamente 11 dígitos numéricos', () => {
   const v = genPIS();
   assert(/^\d{11}$/.test(v), `PIS inválido: "${v}"`);

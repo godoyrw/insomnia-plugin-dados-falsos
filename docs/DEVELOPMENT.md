@@ -56,7 +56,7 @@
 │       ├── education.ts             # Dados acadêmicos (instituição, curso, nível, status)
 │       └── creditCard.ts            # Cartões sintéticos, testes negativos e titular
 ├── test/
-│   ├── generators.test.ts           # Suite de 256 testes (100%)
+│   ├── generators.test.ts           # Suite de 259 testes (100%)
 │   ├── stress.test.ts               # Teste de stress dos geradores
 │   ├── sandbox.test.ts              # Compatibilidade com o sandbox de plugins do Insomnia
 │   ├── terminal.ts                  # Runner interativo/direto das template tags
@@ -81,18 +81,20 @@
 │       ├── insomnia-plugin-dados-falsos-run.png
 │       ├── logo.png
 │       └── logo_full.png
+├── docs/
+│   ├── DEVELOPMENT.md               # Este arquivo
+│   ├── TESTING.md                   # Testes, terminal e servidor local
+│   ├── INSTALL.md                   # Instalação pelo código-fonte (vai no pacote npm)
+│   ├── AUDIT_PROTOCOL.md            # Protocolo de auditoria e evolução (antigo ABOUT.md)
+│   └── FEATURES.md                  # Backlog e entregas concluídas por versão
 ├── tsconfig.json
 ├── package.json
 ├── package-lock.json
 ├── README.md
 ├── CHANGELOG.md
 ├── CONTRIBUTING.md
-├── DEVELOPMENT.md                   # Este arquivo
-├── TESTING.md
-├── INSTALL.md
 ├── SECURITY.md
 ├── AGENTS.md                        # Contexto para agentes de IA (lido automaticamente)
-├── AUDIT_PROTOCOL.md                # Protocolo de auditoria e evolução (antigo ABOUT.md)
 └── LICENSE
 ```
 
@@ -110,7 +112,7 @@
 npm ci         # instala devDependencies de forma reproduzível (typescript, tsx, @types/node)
 npm run typecheck
 npm run build  # compila para dist/
-npm test       # executa 256 testes de geradores e 8 testes HTTP locais
+npm test       # executa 259 testes de geradores e 8 testes HTTP locais
 ```
 
 ## Comandos disponíveis
@@ -120,7 +122,7 @@ npm test       # executa 256 testes de geradores e 8 testes HTTP locais
 | `npm run typecheck` | `tsc --noEmit` no projeto + checagem estrita de `test/server/` |
 | `npm run build` | Compila TypeScript para `dist/` |
 | `npm run dev` | Watch mode — recompila ao salvar |
-| `npm test` | Executa `check:consistency`, os 256 testes de geradores, os 8 testes HTTP locais e os testes do sandbox |
+| `npm test` | Executa `check:consistency`, os 259 testes de geradores, os 8 testes HTTP locais e os testes do sandbox |
 | `npm run check:consistency` | Valida versão, contagem de tags e de testes contra o código |
 | `npm run test:terminal` | Explora e executa template tags no terminal |
 | `npm run test:server` | Executa os testes do endpoint local de tags |
@@ -208,8 +210,8 @@ import { genMeuDado } from '../generators/meuDado';
 
    - `README.md`: tabela da tag e contadores;
    - `test/server/body.txt`: campo da nova tag;
-   - `TESTING.md`: escopo e quantidade de testes;
-   - `DEVELOPMENT.md`, `AGENTS.md`, `CONTRIBUTING.md` e `AUDIT_PROTOCOL.md`
+   - `docs/TESTING.md`: escopo e quantidade de testes;
+   - `docs/DEVELOPMENT.md`, `AGENTS.md`, `CONTRIBUTING.md` e `docs/AUDIT_PROTOCOL.md`
      (este último só se o processo mudar): estrutura ou regras que
      tenham mudado;
    - `src/main.ts` e `package.json`: contadores ou descrição pública, quando

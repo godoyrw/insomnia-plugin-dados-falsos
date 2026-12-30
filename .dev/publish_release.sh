@@ -207,10 +207,10 @@ OLD=$(node -p "require('./package.json').version")
 # Arquivos de documentação com referências de versão (ETAPA 8).
 FILES=(
     README.md
-    DEVELOPMENT.md
+    docs/DEVELOPMENT.md
     CONTRIBUTING.md
-    TESTING.md
-    INSTALL.md
+    docs/TESTING.md
+    docs/INSTALL.md
     SECURITY.md
     AGENTS.md
     src/main.ts

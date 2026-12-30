@@ -31,7 +31,7 @@ git checkout -b feature/sua-feature
 > O fluxo do projeto é `development` → `production` direto. PRs devem apontar
 > para `development`. A branch `production` recebe apenas releases.
 
-5. **Faça suas mudanças** nos arquivos apropriados e atualize a documentação relevante em `README.md`, `DEVELOPMENT.md`, `TESTING.md`, `AGENTS.md` e `AUDIT_PROTOCOL.md` (este último só se o processo de trabalho mudar) quando adicionar ou alterar tags
+5. **Faça suas mudanças** nos arquivos apropriados e atualize a documentação relevante em `README.md`, `docs/DEVELOPMENT.md`, `docs/TESTING.md`, `AGENTS.md` e `docs/AUDIT_PROTOCOL.md` (este último só se o processo de trabalho mudar) quando adicionar ou alterar tags
 
 6. **Compile e teste**:
 
@@ -106,7 +106,7 @@ git commit -m "feat: adiciona tag para gerar placa"
 > **Não altere a versão do `package.json` em PRs.** O mantenedor atualiza a
 > versão e o `CHANGELOG.md` antes de criar a tag `v*`. O `release.yml` apenas
 > confere se a tag corresponde à versão e publica. Registre sua mudança em
-> `[Unreleased]` no `CHANGELOG.md`. Consulte `AUDIT_PROTOCOL.md` §10.
+> `[Unreleased]` no `CHANGELOG.md`. Consulte `docs/AUDIT_PROTOCOL.md` §10.
 
 ## Reportar Bugs
 
@@ -120,7 +120,7 @@ Abra uma issue descrevendo:
 
 ## Nova Template Tag
 
-Siga o passo a passo e o checklist em [DEVELOPMENT.md](DEVELOPMENT.md#adicionando-uma-nova-template-tag).
+Siga o passo a passo e o checklist em [DEVELOPMENT.md](docs/DEVELOPMENT.md#adicionando-uma-nova-template-tag).
 
 ## Licença
 
@@ -146,7 +146,7 @@ Quando seu PR for aceito:
 ## Dúvidas?
 
 - Abra uma issue com a tag `question`
-- Consulte a documentação em [DEVELOPMENT.md](DEVELOPMENT.md)
+- Consulte a documentação em [DEVELOPMENT.md](docs/DEVELOPMENT.md)
 - Veja exemplos no [README.md](README.md)
 
 Obrigado por contribuir! 🚀
