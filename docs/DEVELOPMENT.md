@@ -81,18 +81,20 @@
 │       ├── insomnia-plugin-dados-falsos-run.png
 │       ├── logo.png
 │       └── logo_full.png
+├── docs/
+│   ├── DEVELOPMENT.md               # Este arquivo
+│   ├── TESTING.md                   # Testes, terminal e servidor local
+│   ├── INSTALL.md                   # Instalação pelo código-fonte (vai no pacote npm)
+│   ├── AUDIT_PROTOCOL.md            # Protocolo de auditoria e evolução (antigo ABOUT.md)
+│   └── FEATURES.md                  # Backlog e entregas concluídas por versão
 ├── tsconfig.json
 ├── package.json
 ├── package-lock.json
 ├── README.md
 ├── CHANGELOG.md
 ├── CONTRIBUTING.md
-├── DEVELOPMENT.md                   # Este arquivo
-├── TESTING.md
-├── INSTALL.md
 ├── SECURITY.md
 ├── AGENTS.md                        # Contexto para agentes de IA (lido automaticamente)
-├── AUDIT_PROTOCOL.md                # Protocolo de auditoria e evolução (antigo ABOUT.md)
 └── LICENSE
 ```
 
@@ -208,8 +210,8 @@ import { genMeuDado } from '../generators/meuDado';
 
    - `README.md`: tabela da tag e contadores;
    - `test/server/body.txt`: campo da nova tag;
-   - `TESTING.md`: escopo e quantidade de testes;
-   - `DEVELOPMENT.md`, `AGENTS.md`, `CONTRIBUTING.md` e `AUDIT_PROTOCOL.md`
+   - `docs/TESTING.md`: escopo e quantidade de testes;
+   - `docs/DEVELOPMENT.md`, `AGENTS.md`, `CONTRIBUTING.md` e `docs/AUDIT_PROTOCOL.md`
      (este último só se o processo mudar): estrutura ou regras que
      tenham mudado;
    - `src/main.ts` e `package.json`: contadores ou descrição pública, quando

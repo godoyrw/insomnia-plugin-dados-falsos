@@ -40,7 +40,7 @@ insomnia-plugin-dados-falsos
 
 Reinicie o Insomnia e confirme em **Preferences → Plugins**.
 
-Para instalar a partir do código-fonte ou desinstalar, veja o [INSTALL.md](INSTALL.md).
+Para instalar a partir do código-fonte ou desinstalar, veja o [INSTALL.md](docs/INSTALL.md).
 
 ## Uso rápido
 
@@ -638,8 +638,8 @@ npm test
 Guias para quem vai contribuir:
 
 - [CONTRIBUTING.md](CONTRIBUTING.md): fluxo de branches, commits e pull requests
-- [DEVELOPMENT.md](DEVELOPMENT.md): [estrutura do projeto](DEVELOPMENT.md#estrutura-do-projeto), arquitetura, comandos e como adicionar uma tag
-- [TESTING.md](TESTING.md): testes, terminal e servidor local para conferir as tags no Insomnia
+- [DEVELOPMENT.md](docs/DEVELOPMENT.md): [estrutura do projeto](docs/DEVELOPMENT.md#estrutura-do-projeto), arquitetura, comandos e como adicionar uma tag
+- [TESTING.md](docs/TESTING.md): testes, terminal e servidor local para conferir as tags no Insomnia
 
 ## Roadmap
 

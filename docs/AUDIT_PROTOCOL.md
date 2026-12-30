@@ -25,7 +25,7 @@ Antes de uma auditoria ou de uma mudança ampla (arquitetura, regras de negócio
 3. Examine toda a estrutura de diretórios.
 4. Leia os arquivos TypeScript de `src/`.
 5. Analise todos os testes existentes.
-6. Leia `README.md`, `CHANGELOG.md`, `DEVELOPMENT.md`, `TESTING.md`, `INSTALL.md`, `CONTRIBUTING.md` e `SECURITY.md`.
+6. Leia `README.md`, `CHANGELOG.md`, `docs/DEVELOPMENT.md`, `docs/TESTING.md`, `docs/INSTALL.md`, `CONTRIBUTING.md` e `SECURITY.md`.
 7. Examine os workflows do GitHub Actions.
 8. Entenda o processo de build, testes, empacotamento e publicação no NPM.
 9. Identifique dependências, contratos, interfaces, regras de negócio e integrações com o Insomnia.
@@ -57,7 +57,7 @@ A contagem atual de template tags, a versão e o número de testes são validado
 
 ## 3. ARQUITETURA
 
-A estrutura de pastas detalhada está em `DEVELOPMENT.md`, seção "Estrutura do Projeto". Não duplicar aqui.
+A estrutura de pastas detalhada está em `docs/DEVELOPMENT.md`, seção "Estrutura do Projeto". Não duplicar aqui.
 
 **Princípios arquiteturais** (auditar contra estes):
 
@@ -223,7 +223,7 @@ Verifique a correspondência entre:
 - Estrutura de diretórios documentada.
 - Arquivos incluídos no pacote NPM.
 
-`npm run check:consistency` (`test/check_consistency.js`) já roda no CI e confere, a partir do código: tags registradas, documentadas e duplicadas, contagens de tags e de testes, versões, geradores listados, assets, aspas nos argumentos das tags, soma de testes por categoria no `TESTING.md` e campos de `test/server/body.txt`. `npm run check:package` confere o conteúdo do pacote.
+`npm run check:consistency` (`test/check_consistency.js`) já roda no CI e confere, a partir do código: tags registradas, documentadas e duplicadas, contagens de tags e de testes, versões, geradores listados, assets, aspas nos argumentos das tags, soma de testes por categoria no `docs/TESTING.md` e campos de `test/server/body.txt`. `npm run check:package` confere o conteúdo do pacote.
 
 Avalie as limitações dessas verificações. Ainda não são automáticas:
 

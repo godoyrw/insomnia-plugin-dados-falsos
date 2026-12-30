@@ -85,7 +85,7 @@
     "assets",
     "README.md",
     "CHANGELOG.md",
-    "INSTALL.md",
+    "docs/INSTALL.md",
     "LICENSE"
   ],
   "sideEffects": false,

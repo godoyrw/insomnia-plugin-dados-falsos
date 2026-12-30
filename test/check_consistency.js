@@ -61,8 +61,8 @@ if (unknownReadmeTags.length > 0) {
   failures.push(`README.md declara tags ausentes do catálogo: ${unknownReadmeTags.join(', ')}`);
 }
 
-// A árvore completa do projeto existe somente no DEVELOPMENT.md.
-const development = fs.readFileSync('DEVELOPMENT.md', 'utf8');
+// A árvore completa do projeto existe somente no docs/DEVELOPMENT.md.
+const development = fs.readFileSync('docs/DEVELOPMENT.md', 'utf8');
 const assetsTree = development.match(/^├── assets\/\n│   └── images\/\n((?:│       [├└]── [^\n]+\n)+)/m);
 const documentedAssets = assetsTree
   ? [...assetsTree[1].matchAll(/[├└]── ([^\n]+)/g)].map(match => match[1])
@@ -71,7 +71,7 @@ const missingAssets = imageAssets.filter(name => !documentedAssets.includes(name
 const unknownAssets = documentedAssets.filter(name => !imageAssets.includes(name));
 if (missingAssets.length > 0 || unknownAssets.length > 0) {
   failures.push(
-    `DEVELOPMENT.md assets/images inconsistente: faltando [${missingAssets.join(', ')}], ` +
+    `docs/DEVELOPMENT.md assets/images inconsistente: faltando [${missingAssets.join(', ')}], ` +
     `inexistentes [${unknownAssets.join(', ')}]`
   );
 }
@@ -108,14 +108,14 @@ function checkMentions(label, content, patterns, expected, unit) {
 }
 
 const docs = Object.fromEntries(
-  ['README.md', 'TESTING.md', 'DEVELOPMENT.md', 'AGENTS.md', 'INSTALL.md']
+  ['README.md', 'docs/TESTING.md', 'docs/DEVELOPMENT.md', 'AGENTS.md', 'docs/INSTALL.md']
     .map(label => [label, fs.readFileSync(label, 'utf8')])
 );
 
 checkMentions('src/main.ts', main, tagMentions, tagCount, 'tags');
 for (const [label, content] of Object.entries(docs)) {
   checkMentions(label, content, tagMentions, tagCount, 'tags');
-  if (label !== 'INSTALL.md') {
+  if (label !== 'docs/INSTALL.md') {
     checkMentions(label, content, testMentions, testCount, 'testes');
   }
 }
@@ -123,7 +123,7 @@ for (const [label, content] of Object.entries(docs)) {
 const generatorFiles = fs.readdirSync('src/generators').filter(name => name.endsWith('.ts'));
 const missingGenerators = generatorFiles.filter(name => !development.includes(`── ${name} `));
 if (missingGenerators.length > 0) {
-  failures.push(`DEVELOPMENT.md não lista estes geradores: ${missingGenerators.join(', ')}`);
+  failures.push(`docs/DEVELOPMENT.md não lista estes geradores: ${missingGenerators.join(', ')}`);
 }
 
 // Sem aspas, o Insomnia trata o argumento como variável, e a tag falha ou ignora a opção.
@@ -147,16 +147,16 @@ if (missingBodyTags.length > 0) {
   failures.push(`test/server/body.txt não tem estas tags: ${missingBodyTags.join(', ')}`);
 }
 
-// No TESTING.md, os itens devem somar o total da categoria, e as categorias, o total da suíte.
-const categories = [...docs['TESTING.md'].matchAll(/^\*\*(.+) \((\d+) testes?\)\*\*\n((?:- .*\n)+)/gm)];
+// No docs/TESTING.md, os itens devem somar o total da categoria, e as categorias, o total da suíte.
+const categories = [...docs['docs/TESTING.md'].matchAll(/^\*\*(.+) \((\d+) testes?\)\*\*\n((?:- .*\n)+)/gm)];
 const categoryTotal = categories.reduce((sum, [, , count]) => sum + Number(count), 0);
 if (categoryTotal !== testCount) {
-  failures.push(`TESTING.md: as categorias somam ${categoryTotal} testes; o código contém ${testCount}`);
+  failures.push(`docs/TESTING.md: as categorias somam ${categoryTotal} testes; o código contém ${testCount}`);
 }
 for (const [, name, count, items] of categories) {
   const total = [...items.matchAll(/\((\d+)\)/g)].reduce((sum, match) => sum + Number(match[1]), 0);
   if (total !== Number(count)) {
-    failures.push(`TESTING.md: "${name}" declara ${count} testes, mas os itens somam ${total}`);
+    failures.push(`docs/TESTING.md: "${name}" declara ${count} testes, mas os itens somam ${total}`);
   }
 }
 

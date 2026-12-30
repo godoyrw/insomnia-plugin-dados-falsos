@@ -79,7 +79,7 @@ Em qualquer campo de requisição use a sintaxe de template tag:
 {% uuid %}
 ```
 
-Veja no [README.md](README.md#template-tags) a lista completa de 128 tags e como usar argumentos e listas.
+Veja no [README.md](../README.md#template-tags) a lista completa de 128 tags e como usar argumentos e listas.
 
 ---
 
@@ -179,4 +179,4 @@ Reinicie o Insomnia.
 
 ---
 
-Veja também: [README.md](README.md) · [DEVELOPMENT.md](DEVELOPMENT.md) · [CONTRIBUTING.md](CONTRIBUTING.md)
+Veja também: [README.md](../README.md) · [DEVELOPMENT.md](DEVELOPMENT.md) · [CONTRIBUTING.md](../CONTRIBUTING.md)

@@ -8,7 +8,7 @@
 >
 > Este arquivo **não** define processo de trabalho, fases de auditoria, regras de
 > Git ou protocolo de comunicação com o desenvolvedor. Para isso, consulte
-> `AUDIT_PROTOCOL.md` (antigo `ABOUT.md`).
+> `docs/AUDIT_PROTOCOL.md` (antigo `ABOUT.md`).
 >
 > **Fonte de verdade para:** estrutura, contagens, versão, regras de negócio,
 > comandos, checklist de documentação.
@@ -43,10 +43,11 @@
 | `src/generators/` | Um arquivo por domínio, com o gerador e o validador (`cpf.ts`, `boleto.ts`) |
 | `test/` | Testes de geradores, stress e sandbox, runner de terminal e `check_consistency.js` |
 | `test/server/` | Endpoint local `POST /test-tags`, seus testes e o body de exemplo com todas as tags |
+| `docs/` | Desenvolvimento, testes, instalação, protocolo de auditoria e backlog (`FEATURES.md`) |
 | `.github/` | Workflows de CI e release, scripts de pacote e notas, Dependabot |
 | `dist/` | Código compilado (gerado — não versionar) |
 
-A árvore completa, arquivo por arquivo, está somente no `DEVELOPMENT.md`, seção "Estrutura do Projeto". Ao criar, renomear ou remover arquivos, atualize-a.
+A árvore completa, arquivo por arquivo, está somente no `docs/DEVELOPMENT.md`, seção "Estrutura do Projeto". Ao criar, renomear ou remover arquivos, atualize-a.
 
 ---
 
@@ -63,7 +64,7 @@ A árvore completa, arquivo por arquivo, está somente no `DEVELOPMENT.md`, seç
 3. Importar em `constants/templateTags.ts`.
 4. Adicionar objeto ao array `templateTags`.
 5. Adicionar testes em `test/generators.test.ts`.
-6. Atualizar `test/server/body.txt`, `README.md`, `DEVELOPMENT.md` e este arquivo.
+6. Atualizar `test/server/body.txt`, `README.md`, `docs/DEVELOPMENT.md` e este arquivo.
 
 **Regra de ouro:** zero dependências externas. O plugin funciona sem instalação adicional além do Node.js.
 
@@ -266,13 +267,14 @@ Toda alteração deve manter estes arquivos sincronizados:
 | Arquivo | O que atualizar |
 |---|---|
 | `README.md` | Tabela de tags, contadores, seção Gerar listas, benchmarks |
-| `DEVELOPMENT.md` | Árvore completa do projeto (única), arquitetura, comandos |
-| `TESTING.md` | Tabela de categorias/testes, detalhes por categoria |
+| `docs/DEVELOPMENT.md` | Árvore completa do projeto (única), arquitetura, comandos |
+| `docs/TESTING.md` | Tabela de categorias/testes, detalhes por categoria |
 | `CONTRIBUTING.md` | Padrões caso mudem |
 | `src/main.ts` | Descrição e contagem de tags no JSDoc |
 | `package.json` | `version` e `insomnia.version` |
 | `AGENTS.md` | Este arquivo — resumo das pastas, contagens, regras |
-| `AUDIT_PROTOCOL.md` | Processo, fases, regras de Git (só se o processo mudar) |
+| `docs/AUDIT_PROTOCOL.md` | Processo, fases, regras de Git (só se o processo mudar) |
+| `docs/FEATURES.md` | Backlog, entregas concluídas e tags por categoria |
 
 **Checklist mínimo para qualquer nova tag:**
 - [ ] Generator + validador implementados
@@ -324,9 +326,9 @@ Toda alteração deve manter estes arquivos sincronizados:
 Este arquivo é contexto factual do produto. Para processo de trabalho
 (fases de Discovery → Auditoria → Plano → Implementação → Validação),
 regras de Git, versionamento, priorização e padrão de comunicação,
-consulte `AUDIT_PROTOCOL.md`.
+consulte `docs/AUDIT_PROTOCOL.md`.
 
-**Não duplicar em `AUDIT_PROTOCOL.md`:** estrutura de pastas, contagens,
+**Não duplicar em `docs/AUDIT_PROTOCOL.md`:** estrutura de pastas, contagens,
 versão, comandos, regras de negócio. Essas informações vivem aqui.
 ---
 
