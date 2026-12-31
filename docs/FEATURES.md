@@ -1,6 +1,6 @@
 # Melhorias e funcionalidades
 
-Este documento separa funcionalidades já entregues de propostas ainda pendentes. A lista foi conferida com o catálogo de tags e os geradores do projeto em 30/12/2026, na versão 4.3.3. A prioridade indica ordem sugerida, não dependência técnica.
+Este documento separa funcionalidades já entregues de propostas ainda pendentes. A lista foi conferida com o catálogo de tags e os geradores do projeto em 31/12/2026, na versão 4.4.0. A prioridade indica ordem sugerida, não dependência técnica.
 
 ## Backlog priorizado
 
@@ -10,16 +10,12 @@ Nenhuma proposta pendente.
 
 Da entrega mais recente para a mais antiga. As versões das tags foram conferidas no catálogo de cada tag do Git; quando o `CHANGELOG.md` indica outra versão, vale o código. Versões só de metadados, documentação ou ajustes de publicação não entram aqui.
 
-### Ainda não publicado
-
-| Data | Entrega | Tags | Observações |
-|---|---|---|---|
-| 30/12/2026 | Dar coerência aos campos do registro acadêmico | `registroAcademico` | Nível, semestre, ano e período dependem do curso e do status. A instituição continua sorteada à parte e pode não oferecer o curso. Três testes novos (256 → 259 testes de geradores). |
-
 ### Versão 4 (dezembro de 2026)
 
 | Versão | Entrega | Tags | Observações |
 |---|---|---|---|
+| 4.4.0 (30/12) | Dar coerência aos campos do registro acadêmico | `registroAcademico` | Nível, semestre, ano e período dependem do curso e do status. A instituição continua sorteada à parte e pode não oferecer o curso. Três testes novos (256 → 259 testes de geradores). |
+| 4.4.0 (30/12) | Reunir os documentos de apoio em `docs/` | — | `DEVELOPMENT.md`, `TESTING.md`, `INSTALL.md` e `AUDIT_PROTOCOL.md` saíram da raiz, e o `FEATURES.md`, de `.dev/`. O pacote npm leva o `docs/INSTALL.md`. |
 | 4.3.3 (24/12) | Trocar domínios `.invalid` por reservados nos e-mails | `email`, `emailCorporativo`, `chavePixEmail` | Muitos validadores recusavam `.invalid`. Agora usam `example.com`, `example.net`, `example.org` e subdomínios de `example.com`, que não pertencem a terceiros. |
 | 4.3.3 (24/12) | Atualizar o TypeScript para a versão 7 | — | Da 5.9.3 para a 7.1.2, o compilador nativo. Os scripts compilam com `tsc -p tsconfig.json`, porque a 7 recusa arquivos na linha de comando quando há `tsconfig.json`. O teste do sandbox passou a carregar o JS de `dist/`, já que a 7 não tem `transpileModule`. |
 | 4.3.3 (24/12) | Reunir os geradores de chave Pix em `pix.ts` | `pixAleatoria`, `chavePixCpf`, `chavePixEmail`, `chavePixTelefone` | Refatoração, sem mudança nas tags. |
